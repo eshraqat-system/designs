@@ -1153,63 +1153,59 @@ slab([[0,top(0)],[XF,top(XF)],[RUN,0],[0,Z0]],-0.03,0.002,shadowM);
 // recessed plinth line
 box(0.04,XE,0,PL,-0.078,-0.06,plinthM);slab([[XE,0],[RUN-0.02,0],[XE,PL]],-0.078,0.018,plinthM);
 
-// fronts: entry door (bay 1), low door under the niches (bay 2), tall sloped door (bay 3), tail triangle
+// fronts: bay 1 tall door (hinged on the wall side), bay 2 door (hinged on its right), bay 3 sloped pull-out, tail triangle pull-out
 const fronts=[],doors=[];
-const ZB=0.60,NDP=0.30,XA=BAY,XB=2*BAY,XM=(XA+XB)/2,ZS=1.00;
+const XA=BAY,XB=2*BAY,XM=(XA+XB)/2;
 const door=(a,pts)=>{const g=new THREE.Group();g.position.x=a;root.add(g);fronts.push(slab(pts.map(([x,y])=>[x-a,y]),-T,T,off,g));doors.push(g);return g};
-// visible joints (4 mm shadow lines) so the doors read from outside
+// visible joints (4 mm shadow lines) so the fronts read from outside
 const jointM=M({color:0x5e564c,roughness:1});
 for(const x of [BAY,2*BAY,XF])box(x-0.002,x+0.002,PL,top(x)-0.002,-0.03,0.001,jointM);
 box(0.002,0.006,PL,top(0)-0.002,-0.03,0.001,jointM);
 const doorG=door(0,[[0.0015,PL+0.0015],[BAY-0.0015,PL+0.0015],[BAY-0.0015,top(BAY)-0.0015],[0.0015,top(0)-0.0015]]);
-door(XA,[[XA+0.0015,PL+0.0015],[XB-0.0015,PL+0.0015],[XB-0.0015,top(XB)-0.0015],[XA+0.0015,top(XA)-0.0015]]);
-fronts.push(slab([[XF+0.0015,PL+0.0015],[XE-0.003,PL+0.0015],[XF+0.0015,top(XF)-0.0015]],-T,T,off));
-// appliance cabinet (bay 2: two pull-out shelves + small fixed shelf) and tray drawer (bay 3)
-const CD=0.55,IW=BAY-T,SL=0.013,PW=IW-2*SL,PZ=[0.10,0.50],TZ=0.88,TL=RUN*(1-(TZ+0.22)/Z0)-BAY-T-0.01,ZD=top(XF);
-const Y0=-0.02-CD,Y1=-0.02;
-box(BAY,BAY+T,PL,top(BAY)-0.005,Y0,Y1,offIn);box(XB-T,XB,PL,top(XB)-0.005,Y0,Y1,offIn);box(XF-T,XF,PL,top(XF)-0.005,Y0,Y1,offIn);
-box(BAY+T,XB-T,PL,PL+T,Y0,Y1,offIn);box(XB,XF-T,PL,PL+T,Y0,Y1,offIn);
-box(BAY+T,BAY+T+TL,TZ-T,TZ,Y0+0.03,Y1-0.02,offIn);
-const blender=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.05,0.18,24),M({color:0xd5dde0,roughness:0.15,transparent:true,opacity:0.8}));blender.position.set(BAY+T+0.08,TZ+0.09,Y1-0.22);root.add(blender);
+door(XB,[[XA+0.0015,PL+0.0015],[XB-0.0015,PL+0.0015],[XB-0.0015,top(XB)-0.0015],[XA+0.0015,top(XA)-0.0015]]);
+// carcass 56 deep: sides, bottoms, one sloped back — everything within arm's reach
+const CD=0.56,SL=0.013,Y1=-T,Y0=Y1-CD;
+const B=[[T,BAY],[BAY+T,XB-T],[XB,XF-T]];
+for(const [a,b] of [[0,T],[BAY,BAY+T],[XB-T,XB],[XF-T,XF]])box(a,b,PL,top(a)-0.005,Y0,Y1,offIn);
+B.forEach(([a,b])=>box(a,b,PL,PL+T,Y0,Y1,offIn));
+slab([[0,PL],[XE,PL],[0,top(0)-0.005]],Y0-T,T,offIn);
+const cyl=(r,h,mat,x,y0,z,par)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,24),mat);m.position.set(x,y0+h/2,z);m.castShadow=true;(par||root).add(m);return m};
+// pull-out shelves on full-extension runners (low lip front and back)
 const pulls=[];
-PZ.forEach((z,i)=>{const g=new THREE.Group();root.add(g);pulls.push(g);const x0=BAY+T+SL;
- box(x0,x0+PW,z,z+T,Y0+0.03,Y1-0.02,offIn,g);box(x0,x0+PW,z+T,z+0.06,Y1-0.035,Y1-0.02,offIn,g);box(x0,x0+PW,z+T,z+0.06,Y0+0.03,Y0+0.045,offIn,g);
- if(i===0){const red=M({color:0xb23a2e,roughness:0.35});box(x0+0.12,x0+0.40,z+T,z+0.10,Y1-0.36,Y1-0.10,red,g);box(x0+0.30,x0+0.40,z+0.10,z+0.34,Y1-0.36,Y1-0.25,red,g);box(x0+0.14,x0+0.38,z+0.30,z+0.36,Y1-0.36,Y1-0.10,red,g);
-  const bw=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.07,0.15,24),M({color:0xc9c9c9,metalness:0.6,roughness:0.3}));bw.position.set(x0+0.22,z+0.17,Y1-0.23);bw.castShadow=true;g.add(bw)}
- else{const af=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.16,0.32,32),M({color:0x262626,roughness:0.4}));af.position.set(x0+0.20,z+T+0.16,Y1-0.25);af.castShadow=true;g.add(af);
-  box(x0+0.40,x0+0.66,z+T,z+0.12,Y1-0.40,Y1-0.10,M({color:0x8e2b22,roughness:0.4}),g)}});
-const drw=new THREE.Group();root.add(drw);const dx=XB+SL;
-fronts.push(box(XB+0.0015,XF-0.0015,PL+0.0015,ZD-0.0015,-T,0,off,drw));
-box(dx,dx+PW,PL+0.02,PL+0.02+T,Y0+0.03,-T,offIn,drw);
-box(dx,dx+T,PL+0.02,PL+0.30,Y0+0.03,-T,offIn,drw);box(dx+PW-T,dx+PW,PL+0.02,PL+0.30,Y0+0.03,-T,offIn,drw);box(dx,dx+PW,PL+0.02,PL+0.30,Y0+0.03,Y0+0.03+T,offIn,drw);
-const trayM=M({color:0x6d6d6d,metalness:0.5,roughness:0.4});
-for(let k=1;k<4;k++){const x=dx+k*PW/4;box(x-0.009,x+0.009,PL+0.02+T,PL+0.27,Y0+0.05,-T-0.02,offIn,drw);
- box(x-0.055,x-0.045,PL+0.04,PL+0.31,Y0+0.07,-T-0.04,trayM,drw);box(x-0.035,x-0.027,PL+0.04,PL+0.29,Y0+0.07,-T-0.04,trayM,drw)}
-fronts.push(slab([[XB+0.0015,ZD+0.0015],[XF-0.003,ZD+0.0015],[XB+0.0015,top(XB)-0.0015]],-T,T,off));
-
-// door jambs (seen when open) + posts between the doors
-box(0,0.01,PL,top(0),-0.12,-T,offIn);
-
-
-// inside: shelves on the back wall following the slope
-const SHD=0.35,SHL=y=>RUN*(1-(y+0.18)/Z0)-0.04;
-for(const y of [0.40,0.80,1.20])box(0.01,SHL(y),y-T,y,-VOID,-VOID+SHD,offIn);
-// hooks side (wall at x=0): vacuum, mop, ironing board
-const cyl=(r,h,mat,x,y0,z)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,20),mat);m.position.set(x,y0+h/2,z);m.castShadow=true;root.add(m);return m};
-const grey=M({color:0x6e6a66,roughness:0.4}),blue=M({color:0x3a6aa0,roughness:0.3,transparent:true,opacity:0.85});
-cyl(0.015,1.05,grey,0.05,0.12,-0.25);box(0.02,0.12,0.06,0.14,-0.30,-0.18,M({color:0x3a3a3a}));
-cyl(0.012,1.2,M({color:0x9b7d5b}),0.05,0.05,-0.40);box(0.02,0.10,0.04,0.07,-0.48,-0.32,M({color:0x5f8f6f}));
-box(0.01,0.05,0.10,1.30,-0.75,-0.40,M({color:0xb8c4cc,roughness:0.5}));
-// floor: water gallons, cartons, safe
-for(const [x,z] of [[0.95,-0.95],[1.25,-0.95],[0.95,-0.68]])cyl(0.135,0.48,blue,x,0,z);
-box(1.45,1.85,0,0.30,-1.15,-0.80,M({color:0xc4a77d}));box(1.50,1.80,0.30,0.52,-1.12,-0.85,M({color:0xb6996f}));
-box(0.45,0.80,0,0.32,-1.18,-0.88,M({color:0x2b2b2b,roughness:0.35}));
-// shelf items
-const tone=[0xd8cfc0,0x8f806d,0xe9e3da,0xb9ab97,0x5f574e];
-[[0.4,0.15,0.20],[0.9,0.30,0.22],[1.5,0.25,0.18],[2.1,0.20,0.15],[0.3,0.25,0.25],[0.95,0.32,0.20],[0.25,0.20,0.15]].forEach(([x,w,h],i)=>{const y=i<4?0.40:(i<6?0.80:1.20);if(x+w<SHL(y))box(x,x+w,y,y+h,-VOID+0.03,-VOID+0.30,M({color:tone[i%5]}))});
-// rechargeable motion lamps inside (glow when the door opens)
-const lampM=new THREE.MeshBasicMaterial({color:0x8a8478});
-const lamps=[[0.35,top(0.35)-0.03],[1.05,top(1.05)-0.03]].map(([x,y])=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.015,24),lampM);m.position.set(x,y,-0.5);root.add(m);const p=new THREE.PointLight(0xffd9a0,0,2.6,2);p.position.set(x,y-0.08,-0.5);root.add(p);return p});
+const pull=(i,z,fill)=>{const g=new THREE.Group();root.add(g);pulls.push(g);const x0=B[i][0]+SL,w=B[i][1]-B[i][0]-2*SL;
+ box(x0,x0+w,z,z+T,Y0+0.03,Y1-0.02,offIn,g);box(x0,x0+w,z+T,z+0.06,Y1-0.035,Y1-0.02,offIn,g);box(x0,x0+w,z+T,z+0.06,Y0+0.03,Y0+0.045,offIn,g);
+ fill(g,x0,z+T);return g};
+const red=M({color:0xb23a2e,roughness:0.35}),blk=M({color:0x262626,roughness:0.4}),steel=M({color:0xc9c9c9,metalness:0.6,roughness:0.3});
+// bay 1 — appliance tower: mixer / air fryer / grill / blender
+pull(0,0.10,(g,x,y)=>{box(x+0.12,x+0.40,y,y+0.08,Y1-0.36,Y1-0.10,red,g);box(x+0.30,x+0.40,y+0.08,y+0.32,Y1-0.36,Y1-0.25,red,g);box(x+0.14,x+0.40,y+0.28,y+0.35,Y1-0.36,Y1-0.10,red,g);cyl(0.08,0.15,steel,x+0.22,y+0.08,Y1-0.23,g)});
+pull(0,0.50,(g,x,y)=>{const m=cyl(0.14,0.30,blk,x+0.22,y,Y1-0.25,g);m.geometry=new THREE.CylinderGeometry(0.13,0.15,0.30,32);box(x+0.44,x+0.62,y,y+0.20,Y1-0.34,Y1-0.14,M({color:0xe8e4dc,roughness:0.4}),g)});
+pull(0,0.88,(g,x,y)=>{box(x+0.08,x+0.42,y,y+0.12,Y1-0.36,Y1-0.08,M({color:0x7d2a22,roughness:0.4}),g);box(x+0.09,x+0.41,y+0.12,y+0.13,Y1-0.35,Y1-0.09,blk,g)});
+pull(0,1.12,(g,x,y)=>{box(x+0.07,x+0.21,y,y+0.09,Y1-0.25,Y1-0.11,M({color:0x3a3a3a,roughness:0.3}),g);cyl(0.06,0.26,M({color:0xd5dde0,roughness:0.1,transparent:true,opacity:0.75}),x+0.14,y+0.09,Y1-0.18,g);box(x+0.30,x+0.42,y,y+0.26,Y1-0.24,Y1-0.12,M({color:0x3a3a3a}),g)});
+// bay 2 — pots and pantry pull-outs + small fixed shelf under the slope
+pull(1,0.10,(g,x,y)=>{cyl(0.13,0.17,steel,x+0.18,y,Y1-0.20,g);cyl(0.11,0.13,steel,x+0.48,y,Y1-0.20,g);cyl(0.12,0.10,M({color:0x9a9a9a,metalness:0.5,roughness:0.35}),x+0.30,y,Y1-0.44,g)});
+pull(1,0.50,(g,x,y)=>{[[0.06,0.22,0xd8cfc0],[0.24,0.22,0xc9b89c],[0.42,0.18,0xe0d6c6]].forEach(([d,h,c])=>box(x+d,x+d+0.14,y,y+h,Y1-0.20,Y1-0.06,M({color:c,roughness:0.5}),g));
+ [[0.06,0xb9ab97],[0.26,0xe9e3da]].forEach(([d,c])=>box(x+d,x+d+0.16,y,y+0.18,Y1-0.42,Y1-0.24,M({color:c,roughness:0.5}),g))});
+const TZ=0.88,TL=RUN*(1-(TZ+0.22)/Z0)-(BAY+T)-0.01;
+box(BAY+T,BAY+T+TL,TZ-T,TZ,Y0+0.03,Y1-0.02,offIn);
+[0.06,0.16,0.26].forEach((d,i)=>cyl(0.04,0.14-i*0.02,M({color:[0xe9e3da,0xb9ab97,0xd8cfc0][i],roughness:0.4}),BAY+T+d,TZ,Y1-0.15));
+// sloped pull-out (bay 3 + tail): front follows the stair slope, box behind rides on runners
+const sdraw=(a,b,front)=>{const g=new THREE.Group();root.add(g);fronts.push(slab(front,-T,T,off,g));
+ const y=PL+0.02,zb=Y0+0.03,zf=-T;
+ box(a,b,y,y+T,zb,zf,offIn,g);box(a,a+T,y,top(a)-0.03,zb,zf,offIn,g);box(b-T,b,y,top(b)-0.03,zb,zf,offIn,g);
+ slab([[a,y],[b,y],[b,top(b)-0.03],[a,top(a)-0.03]],zb,T,offIn,g);return g};
+const ZD=top(XF);
+const drw=sdraw(XB+SL,XF-T-SL,[[XB+0.0015,PL+0.0015],[XF-0.0015,PL+0.0015],[XF-0.0015,top(XF)-0.0015],[XB+0.0015,top(XB)-0.0015]]);
+{const dx=XB+SL,PW=XF-T-SL-dx,trayM=M({color:0x6d6d6d,metalness:0.5,roughness:0.4});
+ for(let k=1;k<4;k++){const x=dx+k*PW/4;box(x-0.009,x+0.009,PL+0.02+T,PL+0.27,Y0+0.05,-T-0.02,offIn,drw);
+  box(x-0.055,x-0.045,PL+0.04,PL+0.31,Y0+0.07,-T-0.04,trayM,drw);box(x-0.035,x-0.027,PL+0.04,PL+0.29,Y0+0.07,-T-0.04,trayM,drw)}
+ const TS=0.36,TSL=RUN*(1-(PL+TS+0.16)/Z0)-XB-0.02;
+ box(dx+0.01,dx+TSL,PL+TS,PL+TS+T,Y0+0.05,-T-0.03,offIn,drw);
+ [0xb23a2e,0xd8a03a,0x5f8f6f,0x8f806d,0xe9e3da].forEach((c,k)=>cyl(0.025,0.09,M({color:c,roughness:0.4}),dx+0.05+k*0.07,PL+TS+T,-T-0.10,drw))}
+const XT0=XF+SL,XT1=XF+0.36;
+const tl=sdraw(XT0,XT1,[[XF+0.0015,PL+0.0015],[XE-0.003,PL+0.0015],[XF+0.0015,top(XF)-0.0015]]);
+[0xc0c4c8,0xe8e2d6,0xb48a5a].forEach((c,k)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.025,0.30,20),M({color:c,roughness:0.4}));m.rotation.z=Math.PI/2;m.position.set((XT0+XT1)/2-0.02,PL+0.02+T+0.026,Y0+0.12+k*0.12);tl.add(m)});
+// (no walk-in any more — keep empty lamp hooks for the render loop)
+const lampM=new THREE.MeshBasicMaterial({color:0x8a8478}),lamps=[];
 
 // dimensions
 const dims=new THREE.Group();dims.visible=false;root.add(dims);
@@ -1217,14 +1213,14 @@ const lm=new THREE.LineBasicMaterial({color:0x7a3e12});
 const ln=(a,b)=>dims.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a),new THREE.Vector3(...b)]),lm));
 const tag=(t,p)=>{const c=document.createElement('canvas');c.width=320;c.height=120;const x=c.getContext('2d');x.fillStyle='rgba(255,253,249,.95)';x.beginPath();x.roundRect?x.roundRect(30,20,260,80,40):x.rect(30,20,260,80);x.fill();x.fillStyle='#4e4235';x.font='700 46px "IBM Plex Sans Arabic", sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,160,62);const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false}));s.scale.set(0.36,0.135,1);s.position.set(...p);s.renderOrder=9;dims.add(s)};
 const buildDims=()=>{const z=0.25;for(let i=0;i<4;i++){const a=i*BAY,b=Math.min(RUN,(i+1)*BAY);ln([a,0.01,z],[b,0.01,z]);tag('75 سم',[(a+b)/2,0.1,z])}
- tag('دولاب أجهزة',[XM,top(XM)+0.12,0.05]);
+ tag('دولاب أجهزة',[BAY/2,top(BAY/2)+0.12,0.05]);
  ln([-0.12,0,0.05],[-0.12,Z0,0.05]);tag('180 سم',[-0.36,Z0/2,0.05]);
- ln([RUN*0.42,0.02,0],[RUN*0.42,0.02,-VOID]);tag('عمق 120',[RUN*0.42+0.05,0.16,-VOID/2])};
+ ln([RUN*0.42,0.02,0.02],[RUN*0.42,0.02,-0.58]);tag('عمق 60',[RUN*0.42+0.05,0.16,-0.29])};
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(buildDims);
 
 // views (root is shifted, targets in world space)
 const ox=-RUN/2+0.2;
-const views={persp:[[2.3+ox,1.7,4.3],[1.3+ox,0.9,-0.3]],front:[[1.5+ox,1.0,4.6],[1.5+ox,0.9,-0.2]],side:[[3.9+ox,1.3,2.6],[1.0+ox,0.7,-0.3]],inside:[[1.05+ox,1.25,1.75],[0.4+ox,0.6,-0.9]]};
+const views={persp:[[2.3+ox,1.7,4.3],[1.3+ox,0.9,-0.3]],front:[[1.5+ox,1.0,4.6],[1.5+ox,0.9,-0.2]],side:[[3.9+ox,1.3,2.6],[1.0+ox,0.7,-0.3]],inside:[[1.75+ox,1.45,3.1],[1.2+ox,0.55,-0.25]]};
 let from=null,to=null,tFrom=null,tTo=null,k=1;
 // narrow (phone) screens: step the camera back so the whole stair fits the width
 const fit=v=>{const p=new THREE.Vector3(...views[v][0]),t=new THREE.Vector3(...views[v][1]);
@@ -1247,7 +1243,7 @@ document.getElementById('load').remove();
 const loop=()=>{requestAnimationFrame(loop);
  if(k<1&&to){k=Math.min(1,k+0.03);cam.position.lerpVectors(from,to,ease(k));ctl.target.lerpVectors(tFrom,tTo,ease(k))}
  if(open!==openTo){open+=Math.sign(openTo-open)*(reduce?1:0.03);open=Math.max(0,Math.min(1,open))}
- const e=ease(open);doors.forEach((g,i)=>g.rotation.y=-e*(i?1.5:1.75));drw.position.z=e*0.36;pulls.forEach(g=>g.position.z=e*0.30);
+ const e=ease(open);doors.forEach((g,i)=>g.rotation.y=i?e*1.57:-e*2.85);drw.position.z=e*0.36;tl.position.z=e*0.30;pulls.forEach(g=>g.position.z=e*0.30);
  lamps.forEach(p=>p.intensity=1.6*e);lampM.color.setRGB(0.54+0.46*e,0.52+0.38*e,0.47+0.2*e);
  if(xr!==xrTo){xr+=Math.sign(xrTo-xr)*(reduce?1:0.05);xr=Math.max(0,Math.min(1,xr))}
  off.transparent=xr>0;off.opacity=1-0.82*xr;off.depthWrite=xr<0.5;
