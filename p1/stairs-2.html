@@ -1163,17 +1163,33 @@ for(const x of [BAY,2*BAY,XF])box(x-0.002,x+0.002,PL,top(x)-0.002,-0.03,0.001,jo
 box(0.002,0.006,PL,top(0)-0.002,-0.03,0.001,jointM);
 const doorG=door(0,[[0.0015,PL+0.0015],[BAY-0.0015,PL+0.0015],[BAY-0.0015,top(BAY)-0.0015],[0.0015,top(0)-0.0015]]);
 door(XA,[[XA+0.0015,PL+0.0015],[XB-0.0015,PL+0.0015],[XB-0.0015,top(XB)-0.0015],[XA+0.0015,top(XA)-0.0015]]);
-door(XB,[[XB+0.0015,PL+0.0015],[XF-0.0015,PL+0.0015],[XF-0.0015,top(XF)-0.0015],[XB+0.0015,top(XB)-0.0015]]);
 fronts.push(slab([[XF+0.0015,PL+0.0015],[XE-0.003,PL+0.0015],[XF+0.0015,top(XF)-0.0015]],-T,T,off));
-// front shelves (depth 30) behind doors 2 and 3 — reached from outside
-const FSH=[[XA,XB,0.40],[XA,XB,0.80],[XB,XF,0.28]],FX=y=>RUN*(1-(y+0.15)/Z0);
-const tone2=[0xd8cfc0,0xb9ab97,0x8f806d,0xe0d6c6,0xc9b89c];
-FSH.forEach(([x0,x1,y],i)=>{const xe=Math.min(x1,FX(y))-0.01;box(x0+0.01,xe,y-T,y,-0.32,-0.02,offIn);
- box(x0+0.08,x0+0.30,y,y+0.20-0.04*i,-0.28,-0.06,M({color:tone2[i]}));if(xe-x0>0.5)box(x0+0.36,x0+0.52,y,y+0.14,-0.26,-0.08,M({color:tone2[i+1]}))});
-box(XB+0.08,XB+0.36,0,0.24,-0.34,-0.10,M({color:0xc4a77d}));
+// appliance cabinet (bay 2: two pull-out shelves + small fixed shelf) and tray drawer (bay 3)
+const CD=0.55,IW=BAY-T,SL=0.013,PW=IW-2*SL,PZ=[0.10,0.50],TZ=0.88,TL=RUN*(1-(TZ+0.22)/Z0)-BAY-T-0.01,ZD=top(XF);
+const Y0=-0.02-CD,Y1=-0.02;
+box(BAY,BAY+T,PL,top(BAY)-0.005,Y0,Y1,offIn);box(XB-T,XB,PL,top(XB)-0.005,Y0,Y1,offIn);box(XF-T,XF,PL,top(XF)-0.005,Y0,Y1,offIn);
+box(BAY+T,XB-T,PL,PL+T,Y0,Y1,offIn);box(XB,XF-T,PL,PL+T,Y0,Y1,offIn);
+box(BAY+T,BAY+T+TL,TZ-T,TZ,Y0+0.03,Y1-0.02,offIn);
+const blender=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.05,0.18,24),M({color:0xd5dde0,roughness:0.15,transparent:true,opacity:0.8}));blender.position.set(BAY+T+0.08,TZ+0.09,Y1-0.22);root.add(blender);
+const pulls=[];
+PZ.forEach((z,i)=>{const g=new THREE.Group();root.add(g);pulls.push(g);const x0=BAY+T+SL;
+ box(x0,x0+PW,z,z+T,Y0+0.03,Y1-0.02,offIn,g);box(x0,x0+PW,z+T,z+0.06,Y1-0.035,Y1-0.02,offIn,g);box(x0,x0+PW,z+T,z+0.06,Y0+0.03,Y0+0.045,offIn,g);
+ if(i===0){const red=M({color:0xb23a2e,roughness:0.35});box(x0+0.12,x0+0.40,z+T,z+0.10,Y1-0.36,Y1-0.10,red,g);box(x0+0.30,x0+0.40,z+0.10,z+0.34,Y1-0.36,Y1-0.25,red,g);box(x0+0.14,x0+0.38,z+0.30,z+0.36,Y1-0.36,Y1-0.10,red,g);
+  const bw=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.07,0.15,24),M({color:0xc9c9c9,metalness:0.6,roughness:0.3}));bw.position.set(x0+0.22,z+0.17,Y1-0.23);bw.castShadow=true;g.add(bw)}
+ else{const af=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.16,0.32,32),M({color:0x262626,roughness:0.4}));af.position.set(x0+0.20,z+T+0.16,Y1-0.25);af.castShadow=true;g.add(af);
+  box(x0+0.40,x0+0.66,z+T,z+0.12,Y1-0.40,Y1-0.10,M({color:0x8e2b22,roughness:0.4}),g)}});
+const drw=new THREE.Group();root.add(drw);const dx=XB+SL;
+fronts.push(box(XB+0.0015,XF-0.0015,PL+0.0015,ZD-0.0015,-T,0,off,drw));
+box(dx,dx+PW,PL+0.02,PL+0.02+T,Y0+0.03,-T,offIn,drw);
+box(dx,dx+T,PL+0.02,PL+0.30,Y0+0.03,-T,offIn,drw);box(dx+PW-T,dx+PW,PL+0.02,PL+0.30,Y0+0.03,-T,offIn,drw);box(dx,dx+PW,PL+0.02,PL+0.30,Y0+0.03,Y0+0.03+T,offIn,drw);
+const trayM=M({color:0x6d6d6d,metalness:0.5,roughness:0.4});
+for(let k=1;k<4;k++){const x=dx+k*PW/4;box(x-0.009,x+0.009,PL+0.02+T,PL+0.27,Y0+0.05,-T-0.02,offIn,drw);
+ box(x-0.055,x-0.045,PL+0.04,PL+0.31,Y0+0.07,-T-0.04,trayM,drw);box(x-0.035,x-0.027,PL+0.04,PL+0.29,Y0+0.07,-T-0.04,trayM,drw)}
+fronts.push(slab([[XB+0.0015,ZD+0.0015],[XF-0.003,ZD+0.0015],[XB+0.0015,top(XB)-0.0015]],-T,T,off));
+
 // door jambs (seen when open) + posts between the doors
 box(0,0.01,PL,top(0),-0.12,-T,offIn);
-for(const x of [BAY,2*BAY,XF])box(x-0.02,x+0.02,PL,top(x)-0.01,-0.10,-T,M({color:0xb9ad9b}));
+
 
 // inside: shelves on the back wall following the slope
 const SHD=0.35,SHL=y=>RUN*(1-(y+0.18)/Z0)-0.04;
@@ -1201,7 +1217,7 @@ const lm=new THREE.LineBasicMaterial({color:0x7a3e12});
 const ln=(a,b)=>dims.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a),new THREE.Vector3(...b)]),lm));
 const tag=(t,p)=>{const c=document.createElement('canvas');c.width=320;c.height=120;const x=c.getContext('2d');x.fillStyle='rgba(255,253,249,.95)';x.beginPath();x.roundRect?x.roundRect(30,20,260,80,40):x.rect(30,20,260,80);x.fill();x.fillStyle='#4e4235';x.font='700 46px "IBM Plex Sans Arabic", sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,160,62);const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false}));s.scale.set(0.36,0.135,1);s.position.set(...p);s.renderOrder=9;dims.add(s)};
 const buildDims=()=>{const z=0.25;for(let i=0;i<4;i++){const a=i*BAY,b=Math.min(RUN,(i+1)*BAY);ln([a,0.01,z],[b,0.01,z]);tag('75 سم',[(a+b)/2,0.1,z])}
- tag('رفوف عمق 30',[XM,top(XM)+0.12,0.05]);
+ tag('دولاب أجهزة',[XM,top(XM)+0.12,0.05]);
  ln([-0.12,0,0.05],[-0.12,Z0,0.05]);tag('180 سم',[-0.36,Z0/2,0.05]);
  ln([RUN*0.42,0.02,0],[RUN*0.42,0.02,-VOID]);tag('عمق 120',[RUN*0.42+0.05,0.16,-VOID/2])};
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(buildDims);
@@ -1231,7 +1247,7 @@ document.getElementById('load').remove();
 const loop=()=>{requestAnimationFrame(loop);
  if(k<1&&to){k=Math.min(1,k+0.03);cam.position.lerpVectors(from,to,ease(k));ctl.target.lerpVectors(tFrom,tTo,ease(k))}
  if(open!==openTo){open+=Math.sign(openTo-open)*(reduce?1:0.03);open=Math.max(0,Math.min(1,open))}
- const e=ease(open);doors.forEach((g,i)=>g.rotation.y=-e*(i?1.5:1.75));
+ const e=ease(open);doors.forEach((g,i)=>g.rotation.y=-e*(i?1.5:1.75));drw.position.z=e*0.36;pulls.forEach(g=>g.position.z=e*0.30);
  lamps.forEach(p=>p.intensity=1.6*e);lampM.color.setRGB(0.54+0.46*e,0.52+0.38*e,0.47+0.2*e);
  if(xr!==xrTo){xr+=Math.sign(xrTo-xr)*(reduce?1:0.05);xr=Math.max(0,Math.min(1,xr))}
  off.transparent=xr>0;off.opacity=1-0.82*xr;off.depthWrite=xr<0.5;
