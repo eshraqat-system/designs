@@ -1153,10 +1153,10 @@ const rug=new THREE.Mesh(new THREE.PlaneGeometry(1.9,1.2),M({color:0xd9cfc0,roug
 box(0.05,W-0.05,0,PL,0.05,D-0.05,dark);
 box(0,T,PL,ZC,0,D-0.02,off);box(W-T,W,PL,ZC,0,D-0.02,off);
 box(0,W,PL,PL+T,0,D-0.02,off);box(0,W,ZC-T,ZC,0,D-0.02,off);box(0,W,PL,ZC,0,0.008,off);
-for(const x of [0.53,1.06])box(x-T/2,x+T/2,PL,ZC,0,D-0.02,off);
-box(1.07,W-0.02,PL+CH/2,PL+CH/2+T,0.01,D-0.04,off);
-// pull-out bin behind the middle door
-box(0.62,0.97,PL+T+0.02,PL+T+0.47,0.04,D-0.06,M({color:0x5a5550,roughness:0.5}));
+for(const x of [0.60,1.20])box(x-T/2,x+T/2,PL,ZC,0,D-0.02,off);
+for(const f of [1/3,2/3])box(0.61,1.19,PL+CH*f,PL+CH*f+T,0.01,D-0.04,off);
+// water gallon in the empty left cabinet (hose comes down through a grommet in the top)
+{const g=new THREE.Mesh(new THREE.CylinderGeometry(0.135,0.135,0.49,32),new THREE.MeshStandardMaterial({color:0x9fc6e0,roughness:0.15,transparent:true,opacity:0.7}));g.position.set(0.30,PL+T+0.245,0.2);root.add(g)}
 
 // worktop clad in HD047 (no backsplash, wall paint behind)
 box(-0.01,W+0.01,ZC,ZT,0,D+0.02,marbleTop);
@@ -1180,13 +1180,13 @@ const pl=[];for(const [x,y,z] of [[0.5,2.2,0.5],[1.5,2.2,0.5],[0.5,1.86,0.25],[1
 // fronts: drawers slide, doors swing (flat NA117, push)
 const movers=[];
 const drawer=(x0,x1,y0,y1)=>{const g=new THREE.Group();root.add(g);box(x0+0.002,x1-0.002,y0+0.002,y1-0.002,D-0.02,D,off,g);box(x0+0.03,x1-0.03,y0+0.02,y1-0.03,0.08,D-0.02,M({color:0xddd6cb}),g);movers.push({g,kind:'d'})};
-let y=ZC;for(const h of [0.16,0.25,CH-0.41]){drawer(0,0.53,y-h,y);y-=h}
+let y=ZC;for(const h of [0.18,0.18,CH-0.36]){drawer(1.20,W,y-h,y);y-=h}
 const door=(x0,x1,hingeLeft)=>{const g=new THREE.Group();g.position.set(hingeLeft?x0:x1,0,D);root.add(g);const w=x1-x0-0.004;const m=new THREE.Mesh(new THREE.BoxGeometry(w,CH-0.004,T),off);m.castShadow=m.receiveShadow=true;m.position.set(hingeLeft?w/2+0.002:-w/2-0.002,PL+CH/2,-T/2);g.add(m);movers.push({g,kind:hingeLeft?'l':'r'})};
-door(0.53,1.06,false);door(1.06,1.53,true);door(1.53,W,false);
+door(0,0.60,true);door(0.60,1.20,false);
 
 // decor
 const cyl=(r1,r2,h,mat,x,y0,z)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,28),mat);m.position.set(x,y0+h/2,z);m.castShadow=m.receiveShadow=true;root.add(m);return m};
-box(0.30,0.62,ZT,ZT+0.34,0.03,0.33,black);box(0.36,0.56,ZT+0.06,ZT+0.20,0.33,0.34,steel);
+box(0.14,0.46,ZT,ZT+0.34,0.03,0.33,black);box(0.20,0.40,ZT+0.06,ZT+0.20,0.33,0.34,steel);
 cyl(0.06,0.07,0.38,M({color:0x3a3a3a,roughness:0.4}),0.86,ZT,0.18);
 box(1.20,1.60,ZT,ZT+0.025,0.06,0.32,M({color:0x3b332d,roughness:0.5}));
 const cup=M({color:0xffffff,roughness:0.3});for(const [x,z] of [[1.28,0.19],[1.38,0.19],[1.48,0.19]])cyl(0.035,0.028,0.075,cup,x,ZT+0.025,z);
