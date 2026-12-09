@@ -1163,7 +1163,7 @@ for(const f of [1/3,2/3])box(0.61,1.19,PL+CH*f,PL+CH*f+T,0.01,D-0.04,off);
 // worktop clad in HD047 (no backsplash, wall paint behind)
 box(-0.01,W+0.01,ZC,ZT,0,D+0.02,marbleTop);
 // NA117 frame, same depth as the base, LED inside its edge
-const CF=0.02; // 45° chamfer 2x2 cm on every lit front edge (client video)
+const CF=0.015; // 45° chamfer 1.5x1.5 cm on every lit front edge (client video)
 box(0,FT,ZT,ZF,0,D-CF,naV);box(0,FT-CF,ZT,ZF,D-CF,D,naV);box(W-FT,W,ZT,ZF,0,D-CF,naV);box(W-FT+CF,W,ZT,ZF,D-CF,D,naV);
 box(FT-0.001,W-FT+0.001,ZF-FT,ZF,0,D-CF,naH);box(FT-0.001,W-FT+0.001,ZF-FT+CF,ZF,D-CF,D,naH);
 const leds=[];
