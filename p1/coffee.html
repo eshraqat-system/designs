@@ -16,6 +16,7 @@ h2{font-size:22px;margin:0 0 14px}
 .stage{position:relative;height:clamp(400px,66vh,680px);border-radius:18px;overflow:hidden;background:#e7e1d8;border:1px solid var(--line)}
 .stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none;outline:none}
 .hint{position:absolute;bottom:12px;inset-inline-start:14px;background:rgba(43,36,29,.74);color:#fff;font-size:13px;padding:6px 12px;border-radius:99px;pointer-events:none;transition:opacity .4s}
+.cap{position:absolute;top:12px;inset-inline:14px;background:rgba(43,36,29,.82);color:#fff;font-size:14px;line-height:1.7;padding:8px 14px;border-radius:12px;pointer-events:none}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:#6e6357;font-size:15px}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .ctl button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
@@ -41,12 +42,13 @@ h2{font-size:22px;margin:0 0 14px}
 <p class="lead">حرّك التصميم بيدك، وافتح الأدراج والأبواب، وجرّب إضاءة المساء</p>
 </header>
 <main class="band" style="padding-top:0">
-<div class="stage" id="stage"><div class="load" id="load">جاري تجهيز التصميم…</div><div class="hint" id="hint">اسحب عشان تلفّ التصميم، وقرّب بإصبعين</div></div>
+<div class="stage" id="stage"><div class="load" id="load">جاري تجهيز التصميم…</div><div class="cap" id="cap" hidden>حرف الرف من تحت مقطوع على زاوية 45، والإضاءة ملزوقة عليه بدون بروفايل — تنزل على اللي تحت الرف. ونفس الشي في جوانب وسقف الإطار من داخل.</div><div class="hint" id="hint">اسحب عشان تلفّ التصميم، وقرّب بإصبعين</div></div>
 <div class="ctl" role="toolbar" aria-label="التحكم في العرض">
 <button data-v="persp" aria-pressed="true">منظور</button>
 <button data-v="front" aria-pressed="false">من الأمام</button>
 <button data-v="side" aria-pressed="false">من الجنب</button>
 <button data-v="close" aria-pressed="false">قرّب على الرفوف</button>
+<button data-v="led" aria-pressed="false">إضاءة 45° في حرف الرف</button>
 <span class="sep"></span>
 <button id="open" aria-pressed="false">افتح الأدراج والأبواب</button>
 <button id="night" aria-pressed="false">إضاءة المساء</button>
@@ -1161,13 +1163,31 @@ for(const f of [1/3,2/3])box(0.61,1.19,PL+CH*f,PL+CH*f+T,0.01,D-0.04,off);
 // worktop clad in HD047 (no backsplash, wall paint behind)
 box(-0.01,W+0.01,ZC,ZT,0,D+0.02,marbleTop);
 // NA117 frame, same depth as the base, LED inside its edge
-box(0,FT,ZT,ZF,0,D,naV);box(W-FT,W,ZT,ZF,0,D,naV);box(0,W,ZF-FT,ZF,0,D,naH);
+const CF=0.02; // 45° chamfer 2x2 cm on every lit front edge (client video)
+box(0,FT,ZT,ZF,0,D-CF,naV);box(0,FT-CF,ZT,ZF,D-CF,D,naV);box(W-FT,W,ZT,ZF,0,D-CF,naV);box(W-FT+CF,W,ZT,ZF,D-CF,D,naV);
+box(FT-0.001,W-FT+0.001,ZF-FT,ZF,0,D-CF,naH);box(FT-0.001,W-FT+0.001,ZF-FT+CF,ZF,D-CF,D,naH);
 const leds=[];
 const strip=(x0,x1,y0,y1,z0,z1)=>{const m=box(x0,x1,y0,y1,z0,z1,ledM);m.castShadow=false;leds.push(m)};
-strip(FT,FT+0.004,ZT+0.01,ZF-FT-0.01,D-0.03,D-0.02);strip(W-FT-0.004,W-FT,ZT+0.01,ZF-FT-0.01,D-0.03,D-0.02);
-strip(FT+0.01,W-FT-0.01,ZF-FT-0.004,ZF-FT,D-0.03,D-0.02);
+// chamfer face (wood) + COB strip glued on it, no profile
+const S2=Math.SQRT1_2,CW=CF*Math.SQRT2;
+const cham=(len,mat,cx,cy,cz,horiz,sgn)=>{
+ const mk=(w,m,off)=>{const g=horiz?new THREE.PlaneGeometry(len,w):new THREE.PlaneGeometry(w,len);const o=new THREE.Mesh(g,m);
+  if(horiz){o.rotation.x=Math.PI/4;o.position.set(cx,cy-off*S2,cz+off*S2)}else{o.rotation.y=sgn*Math.PI/4;o.position.set(cx+sgn*off*S2,cy,cz+off*S2)}
+  root.add(o);return o};
+ mk(CW,mat,0.0004);const l=mk(0.011,ledM,0.0012);leds.push(l)};
+cham(ZF-FT-ZT,naV,FT-CF/2,(ZT+ZF-FT)/2,D-CF/2,false,1);cham(ZF-FT-ZT,naV,W-FT+CF/2,(ZT+ZF-FT)/2,D-CF/2,false,-1);
+cham(W-2*FT,naH,W/2,ZF-FT+CF/2,D-CF/2,true);
 // shelves
-for(const y of [1.51,1.92]){box(FT,W-FT,y-0.04,y,0,0.30,naH);strip(FT+0.02,W-FT-0.02,y-0.045,y-0.04,0.27,0.285)}
+const SHY=[1.51,1.92];
+for(const y of SHY){box(FT,W-FT,y-0.04,y,0,0.30-CF,naH);box(FT,W-FT,y-0.04+CF,y,0.30-CF,0.30,naH);cham(W-2*FT,naH,W/2,y-0.04+CF/2,0.30-CF/2,true)}
+// warm wash the 45° strips throw on the wall, the worktop and the shelf below
+const grad=(vert)=>{const c=document.createElement('canvas');c.width=vert?8:256;c.height=vert?256:8;const g=c.getContext('2d'),gr=vert?g.createLinearGradient(0,0,0,256):g.createLinearGradient(0,0,256,0);gr.addColorStop(0,'rgba(255,200,130,1)');gr.addColorStop(0.3,'rgba(255,190,115,.5)');gr.addColorStop(1,'rgba(255,180,100,0)');g.fillStyle=gr;g.fillRect(0,0,c.width,c.height);return new THREE.CanvasTexture(c)};
+const glows=[];const gm=(t,o)=>{const m=new THREE.MeshBasicMaterial({map:t,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:o});glows.push([m,o]);return m};
+const tV=grad(true),tH=grad(false);
+const gp=(w,h,m,x,y,z,rx,ry)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);o.position.set(x,y,z);if(rx)o.rotation.x=rx;if(ry)o.rotation.y=ry;root.add(o)};
+for(const yTop of [...SHY.map(y=>y-0.04),ZF-FT]){gp(W-2*FT,0.34,gm(tV,0.32),W/2,yTop-0.17,0.003)}
+{const m=gm(tV,0.28);m.map=tV;for(const [y,z0] of [[ZT+0.001,0],[SHY[0]+0.001,0]]){const o=new THREE.Mesh(new THREE.PlaneGeometry(W-2*FT,z0===0?D:0.30),m);o.rotation.x=-Math.PI/2;o.position.set(W/2,y,(z0===0?D:0.30)/2);root.add(o)}}
+gp(0.30,ZF-FT-ZT,gm(tH,0.3),FT+0.15,(ZT+ZF-FT)/2,0.003);{const o=new THREE.Mesh(new THREE.PlaneGeometry(0.30,ZF-FT-ZT),gm(tH,0.3));o.rotation.y=Math.PI;o.position.set(W-FT-0.15,(ZT+ZF-FT)/2,0.0035);root.add(o)}
 // hidden LED under the worktop front edge
 strip(0.02,W-0.02,ZC-0.007,ZC-0.001,D+0.004,D+0.014);
 // warm wash the LED throws down on the fronts
@@ -1205,10 +1225,11 @@ const buildDims=()=>{const z=D+0.25;ln([0,0.01,z],[W,0.01,z]);tag('200 سم',[W/
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(buildDims);
 
 // views
-const views={persp:[[2.5,1.75,4.3],[0,1.15,0.2]],front:[[0,1.3,5.0],[0,1.2,0.2]],side:[[3.4,1.5,2.2],[0,1.15,0.2]],close:[[1.0,1.8,1.9],[0,1.65,0.2]]};
+const views={persp:[[2.5,1.75,4.3],[0,1.15,0.2]],front:[[0,1.3,5.0],[0,1.2,0.2]],side:[[3.4,1.5,2.2],[0,1.15,0.2]],close:[[1.0,1.8,1.9],[0,1.65,0.2]],led:[[-0.35,1.22,0.95],[-0.62,1.47,0.28]]};
 let from=null,to=null,tFrom=null,tTo=null,k=1;
 const go=v=>{from=cam.position.clone();to=new THREE.Vector3(...views[v][0]);tFrom=ctl.target.clone();tTo=new THREE.Vector3(...views[v][1]);k=reduce?1:0;if(reduce){cam.position.copy(to);ctl.target.copy(tTo)}
- document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))};
+ document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+ document.getElementById('cap').hidden=v!=='led';if(v==='led'&&!nightTo)nb.click()};
 document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
 let open=0,openTo=0,night=0,nightTo=0;
 const ob=document.getElementById('open');ob.addEventListener('click',()=>{openTo=openTo?0:1;ob.setAttribute('aria-pressed',!!openTo);ob.textContent=openTo?'سكّر الأدراج والأبواب':'افتح الأدراج والأبواب'});
@@ -1227,7 +1248,7 @@ const loop=()=>{requestAnimationFrame(loop);
   movers.forEach(m=>{if(m.kind==='d')m.g.position.z=e*0.38;else m.g.rotation.y=(m.kind==='l'?-1:1)*e*1.6})}
  if(night!==nightTo){night+=Math.sign(nightTo-night)*(reduce?1:0.04);night=Math.max(0,Math.min(1,night))}
  const n=0.25+0.75*night;hemi.intensity=0.72-0.5*night;sun.intensity=0.75-0.62*night;pl.forEach(p=>p.intensity=0.35+1.1*night);
- washM.opacity=(0.3+0.55*night)*(1-Math.min(1,open*6));ledM.color.setRGB(1,0.88,0.66).multiplyScalar(0.8+0.4*n);scene.background.copy(bgDay).lerp(bgNight,night);
+ washM.opacity=(0.3+0.55*night)*(1-Math.min(1,open*6));glows.forEach(([m,o])=>m.opacity=o*(0.35+0.85*night));ledM.color.setRGB(1,0.88,0.66).multiplyScalar(0.8+0.4*n);scene.background.copy(bgDay).lerp(bgNight,night);
  ctl.update();rnd.render(scene,cam)};
 loop();
 }
