@@ -70,6 +70,13 @@ section.band{padding-top:6px}
 <button id="clad" aria-pressed="false">شوف الجدار بدون تلبيس</button>
 
 </div>
+<div class="ctl" role="group" aria-label="لون الخشب" style="margin-top:10px"><span style="align-self:center;font-weight:600;color:#5a4c3d;margin-inline-end:4px">لون الخشب:</span>
+<button data-w="0" aria-pressed="true"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#c09f78;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>بلوط فاتح</button>
+<button data-w="1" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#dcc7a6;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>سنديان فاتح جداً</button>
+<button data-w="2" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#a87a4c;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>عسلي</button>
+<button data-w="3" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#b9ab98;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>رمادي خشبي</button>
+<button data-w="4" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#6b4a33;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>جوزي غامق</button>
+</div>
 </main>
 
 <script>/**
@@ -1153,9 +1160,9 @@ const marbleTex=()=>{const c=document.createElement('canvas');c.width=c.height=1
  for(let i=0;i<28;i++){g.strokeStyle=`rgba(${120+r()*40|0},${106+r()*30|0},${92+r()*30|0},${0.12+r()*0.3})`;g.lineWidth=0.6+r()*2.4;g.beginPath();let x=r()*1024,y=0;g.moveTo(x,y);while(y<1024){x+=(r()-0.42)*70;y+=18+r()*40;g.lineTo(x,y)}g.stroke()}
  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t};
 const marbleM=M({map:marbleTex(),roughness:0.3});
-const walnutV=M({map:woodTex('#c09f78','105,72,40',false,7),roughness:0.6});
-const walnutH=M({map:woodTex('#c09f78','105,72,40',true,11),roughness:0.6});
-const oakLight=woodTex('#c9a476','92,60,30',false,23),oakHoney=woodTex('#c6a983','110,80,48',false,31);const beige=M({map:oakHoney,roughness:0.55});const beigeH=M({map:woodTex('#c6a983','110,80,48',true,37),roughness:0.55});
+const woodReg=[];const walnutV=M({map:woodTex('#c09f78','105,72,40',false,7),roughness:0.6});
+const walnutH=M({map:woodTex('#c09f78','105,72,40',true,11),roughness:0.6});woodReg.push([walnutV,0,false,7],[walnutH,0,true,11]);
+const oakLight=woodTex('#c9a476','92,60,30',false,23),oakHoney=woodTex('#c6a983','110,80,48',false,31);const beige=M({map:oakHoney,roughness:0.55});const beigeH=M({map:woodTex('#c6a983','110,80,48',true,37),roughness:0.55});woodReg.push([beige,1,false,31],[beigeH,1,true,37]);
 const linen=M({color:0xcdb99c,roughness:0.9});
 const cladM=M({map:oakLight,roughness:0.6}),gapM=M({color:0x2a1f17,roughness:0.95}),skirtM=M({color:0x6b4a33,roughness:0.6});
 const paint=M({color:0xe4ddd2,roughness:0.95}),floorM=M({color:0xddd6cb,roughness:0.35});
@@ -1203,7 +1210,7 @@ const chairM=M({color:0xd5d0c8,roughness:1});for(const z of [-2.85,-2.15,-1.45])
 
 // ---------- wall cladding (بديل شيبورد): flat off-white panels ~60 cm, thin black joints, wood panels at ends and beside openings ----------
 const clad=new THREE.Group();scene.add(clad);
-const cream=M({color:0xece7de,roughness:0.7}),woodClad=M({map:woodTex('#c09f78','105,72,40',false,41),roughness:0.6}),jointM=M({color:0x111111,roughness:0.9});
+const cream=M({color:0xece7de,roughness:0.7}),woodClad=M({map:woodTex('#c09f78','105,72,40',false,41),roughness:0.6}),jointM=M({color:0x111111,roughness:0.9});woodReg.push([woodClad,0,false,41]);
 let cladWall=(g,L,holes)=>{const n=Math.max(1,Math.round(L/0.6)),p=L/n,G=0.004,JY=2.10;
  const minus=(a,b)=>{let s=[[a,b]];for(const [h0,h1] of holes){const nx=[];for(const [u0,u1] of s){if(u1<=h0||u0>=h1){nx.push([u0,u1]);continue}if(u0<h0)nx.push([u0,h0]);if(u1>h1)nx.push([h1,u1])}s=nx}return s.filter(([u0,u1])=>u1-u0>0.02)};
  for(let i=0;i<n;i++){const a=i*p,b=a+p;
@@ -1228,7 +1235,7 @@ cladWall(grp(clad,XR,0,-Math.PI/2),ZB,[]);
 // ---------- option 1: fixed TV wall in the spirit of the client's reference (flat, no fluting), on the 4.55 m wall ----------
 const optA=grp(scene,XR,0,-Math.PI/2);
 {const g=optA,uc=ZB/2,d0=0.022,HW=1.74,TOPY=UT,FR=0.04,CT=0.61;
- const creamDoor=M({color:0xd9d0c3,roughness:0.55}),oakDark=M({map:woodTex('#a9875f','85,58,32',false,53),roughness:0.6});
+ const creamDoor=M({color:0xd9d0c3,roughness:0.55}),oakDark=M({map:woodTex('#a9875f','85,58,32',false,53),roughness:0.6});woodReg.push([oakDark,2,false,53]);
  // full-width floating base: 5 cream doors, oak top, LED underneath
  box(g,uc-HW,uc+HW,0.20,0.58,d0,d0+0.44,inner);
  for(let k=0;k<5;k++){const u0=uc-HW+k*(2*HW)/5,u1=u0+(2*HW)/5;box(g,u0+0.002,u1-0.002,0.202,0.578,d0+0.44,d0+0.458,creamDoor)}
@@ -1330,6 +1337,14 @@ const go=v=>{const key=v==='tv'?(opt===1?'tvA':'tvB'):v;from=cam.position.clone(
 document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
 let dimsOn=false;
 const sb=document.getElementById('spin');
+const WOODS=[[['#c09f78','105,72,40'],['#c6a983','110,80,48'],['#a9875f','85,58,32']],
+ [['#dcc7a6','140,108,72'],['#e2d0b3','150,118,82'],['#c2a681','110,82,50']],
+ [['#a87a4c','70,42,18'],['#b88b5a','80,50,22'],['#8a6038','60,36,16']],
+ [['#b9ab98','80,70,58'],['#c4b8a6','90,80,66'],['#968874','60,52,42']],
+ [['#6b4a33','38,22,12'],['#7a5638','45,26,14'],['#4e3424','28,16,8']]];
+const setWood=i=>{for(const [m,k,rot,seed] of woodReg){const [c1,c2]=WOODS[i][k];if(m.map)m.map.dispose();m.map=woodTex(c1,c2,rot,seed);m.needsUpdate=true}
+ document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w==i))};
+document.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>setWood(+b.dataset.w)));
 const setOpt=o=>{opt=o;optA.visible=o===1;optB.visible=o===2;sb.hidden=o!==2;cap.textContent=capT[o];
  document.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.o===o));refreshDims();go('tv')};
 const refreshDims=()=>tagM.forEach(t=>t.visible=dimsOn);
