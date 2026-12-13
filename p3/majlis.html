@@ -77,7 +77,7 @@ section.band{padding-top:6px}
 <div class="opts">
 <div class="opt"><h3>الخيار 1 — الشاشة على الجدار الكبير (4.55 م)</h3><p>نفس فكرة الصورة اللي أرسلتها، على الجدار المقابل (4.55 م) اللي جنب فتحة السفرة</p>
 <ul>
-<li><span class="ok">✓</span> لوح بيج ورا الشاشة، وجنبه خشب بلوط فاتح، ورفوف منوّرة على الجنبين</li>
+<li><span class="ok">✓</span> إطار خشب بلوط كامل، لوح هادي ورا الشاشة، وعمودين خشب سادة بدل الشرايح، ونيشات رفوف منوّرة على الجنبين</li>
 <li><span class="ok">✓</span> وحدة معلّقة بضلف وتحتها إضاءة — تخزين زيادة</li>
 <li><span class="ok">✓</span> فتحة السفرة تبقى مفتوحة بالكامل</li>
 <li><span class="no">–</span> الشاشة تخدم المجلس بس</li>
@@ -86,7 +86,7 @@ section.band{padding-top:6px}
 <ul>
 <li><span class="ok">✓</span> شاشة وحدة تخدم المجلس والسفرة — تلفّها لأي جهة، والبارتشن ثابت</li>
 <li><span class="ok">✓</span> رفوف مفتوحة منوّرة فوق، ودولاب تحت، والسفرة تبان من بين الرفوف</li>
-<li><span class="ok">✓</span> الإضاءة في الرفوف تعطي جو للمكانين بالليل</li>
+<li><span class="ok">✓</span> إضاءة من الناحيتين: في الرفوف فوق، فوق الشاشة، على جنبين الشاشة، وتحت البارتشن على الأرض</li>
 <li><span class="no">–</span> لازم يبقى قدام الشاشة وورها حوالي 80 سم فاضية عشان تلف براحة</li>
 </ul></div>
 </div>
@@ -1257,25 +1257,32 @@ cladWall(grp(clad,XL,0,0),XR-XL,[[sL-XL,sR-XL],[oL-XL,oR-XL]]);
 cladWall(grp(clad,XL,ZB,Math.PI/2),ZB,[]);
 cladWall(grp(clad,XR,0,-Math.PI/2),ZB,[]);
 
-// ---------- option 1: the client's picture on the 4.45 m wall ----------
+// ---------- option 1: fixed TV wall in the spirit of the client's reference (flat, no fluting), on the 4.55 m wall ----------
 const optA=grp(scene,XR,0,-Math.PI/2);
-{const g=optA,uc=ZB/2,d0=0.022;
- box(g,uc-0.95,uc+0.95,0,UT,d0,d0+0.04,linen);
- for(const s of [-1,1]){const a=uc+s*0.95,b=uc+s*1.25;box(g,Math.min(a,b),Math.max(a,b),0,UT,d0,d0+0.06,walnutV);
-  const lo=Math.min(uc+s*1.25,uc+s*1.74),hi=Math.max(uc+s*1.25,uc+s*1.74);
-  box(g,lo,lo+0.03,0,UT,d0,d0+0.30,walnutV);box(g,hi-0.03,hi,0,UT,d0,d0+0.30,walnutV);box(g,lo,hi,UT-0.03,UT,d0,d0+0.30,walnutH);
-  box(g,lo+0.03,hi-0.03,0,UT,d0,d0+0.008,marbleM);box(g,lo+0.03,hi-0.03,0,0.08,d0+0.02,d0+0.27,darkM);
-  box(g,lo+0.032,hi-0.032,0.082,0.578,d0+0.28,d0+0.298,beige);box(g,lo+0.03,hi-0.03,0.58,0.61,d0+0.008,d0+0.30,walnutH);
-  for(const y of [1.05,1.50,1.95,UT-0.03]){if(y<UT-0.04)box(g,lo+0.03,hi-0.03,y-0.03,y,d0+0.008,d0+0.29,walnutH);strip(g,lo+0.04,hi-0.04,y-0.034,y-0.03,d0+0.25,d0+0.27);glowBack(g,lo+0.03,hi-0.03,y-0.03,d0+0.0085,0.34,0.34)}
+{const g=optA,uc=ZB/2,d0=0.022,HW=1.74,TOPY=UT,FR=0.04,CT=0.61;
+ const creamDoor=M({color:0xd9d0c3,roughness:0.55}),oakDark=M({map:woodTex('#a9875f','85,58,32',false,53),roughness:0.6});
+ // full-width floating base: 5 cream doors, oak top, LED underneath
+ box(g,uc-HW,uc+HW,0.20,0.58,d0,d0+0.44,inner);
+ for(let k=0;k<5;k++){const u0=uc-HW+k*(2*HW)/5,u1=u0+(2*HW)/5;box(g,u0+0.002,u1-0.002,0.202,0.578,d0+0.44,d0+0.458,creamDoor)}
+ box(g,uc-HW,uc+HW,0.58,CT,d0,d0+0.47,walnutH);strip(g,uc-HW+0.05,uc+HW-0.05,0.193,0.2,d0+0.38,d0+0.40);glowFlat(g,uc-HW,uc+HW,0.004,d0+0.02,d0+0.9,0.32);plight(g,uc,0.1,d0+0.5);
+ // outer oak frame from the top of the base to the head, head beam across the full width
+ box(g,uc-HW,uc-HW+FR,CT,TOPY,d0,d0+0.30,walnutV);box(g,uc+HW-FR,uc+HW,CT,TOPY,d0,d0+0.30,walnutV);box(g,uc-HW,uc+HW,TOPY-0.06,TOPY,d0,d0+0.30,walnutH);
+ // centre: soft greige panel behind the TV, LED wash from the head
+ box(g,uc-0.95,uc+0.95,CT,TOPY-0.06,d0,d0+0.03,linen);strip(g,uc-0.93,uc+0.93,TOPY-0.066,TOPY-0.06,d0+0.10,d0+0.12);glowBack(g,uc-0.95,uc+0.95,TOPY-0.06,d0+0.031,0.6,0.3);
+ for(const s of [-1,1]){
+  // flat oak column instead of the fluted strips (plain, darker oak)
+  const a=Math.min(uc+s*0.95,uc+s*1.25),b=Math.max(uc+s*0.95,uc+s*1.25);box(g,a,b,CT,TOPY-0.06,d0,d0+0.06,oakDark);
+  // lit open niche, oak back, 3 shelves + top, LED under every shelf
+  const lo=Math.min(uc+s*1.25,uc+s*(HW-FR)),hi=Math.max(uc+s*1.25,uc+s*(HW-FR));
+  box(g,lo,hi,CT,TOPY-0.06,d0,d0+0.01,walnutV);
+  for(const y of [1.10,1.55,2.00,TOPY-0.06]){if(y<TOPY-0.07)box(g,lo,hi,y-0.03,y,d0+0.01,d0+0.28,walnutH);strip(g,lo+0.01,hi-0.01,y-0.034,y-0.03,d0+0.24,d0+0.26);glowBack(g,lo,hi,y-0.03,d0+0.011,0.34,0.36)}
   plight(g,(lo+hi)/2,1.4,d0+0.22);
-  const vm=[M({color:0xf1ece4,roughness:0.5}),M({color:0x3b332d,roughness:0.5}),M({color:0xc9b79c,roughness:0.6})];
-  [[0.61,0.2,0],[1.05,0.14,1],[1.50,0.22,2],[1.95,0.12,0]].forEach(([y,h,i],k)=>cyl(g,0.05,0.045,h,vm[i],(lo+hi)/2+(k%2?0.06:-0.06),y,d0+0.15));
-  for(let i=0;i<4;i++)box(g,lo+0.06+i*0.035,lo+0.09+i*0.035,1.50,1.50+0.22-i*0.015,d0+0.04,d0+0.24,M({color:[0xd8cfc0,0x8f806d,0xe9e3da,0x3b332d][i]}))}
- const lo=uc-1.25,hi=uc+1.25;
- box(g,lo,hi,0.20,0.58,d0+0.06,d0+0.44,beigeH);for(let k=1;k<4;k++){const u=lo+k*(hi-lo)/4;box(g,u-0.002,u+0.002,0.205,0.575,d0+0.44,d0+0.442,gapM,1)}
- box(g,lo,hi,0.58,0.61,d0+0.06,d0+0.46,walnutH);strip(g,lo+0.05,hi-0.05,0.193,0.2,d0+0.38,d0+0.40);glowFlat(g,lo,hi,0.004,d0+0.02,d0+0.85,0.3);plight(g,uc,0.1,d0+0.5);
- box(g,uc-0.725,uc+0.725,1.30-0.415,1.30+0.415,d0+0.045,d0+0.075,screenM);
- cyl(g,0.05,0.06,0.22,M({color:0xf1ece4,roughness:0.5}),uc-0.8,0.61,d0+0.25);box(g,uc+0.6,uc+0.85,0.61,0.66,d0+0.15,d0+0.35,M({color:0x3b332d}));
+  const vm=[M({color:0xf1ece4,roughness:0.5}),M({color:0x8c7a66,roughness:0.5}),M({color:0xc9b79c,roughness:0.6})],green=M({color:0x6f8a5a,roughness:0.9});
+  [[CT,0.2,0],[1.10,0.14,1],[1.55,0.22,2],[2.00,0.12,0]].forEach(([y,h,i],k)=>cyl(g,0.05,0.045,h,vm[i],(lo+hi)/2+(k%2?0.07:-0.07),y,d0+0.15));
+  {const p=new THREE.Mesh(new THREE.SphereGeometry(0.09,12,10),green);p.position.set((lo+hi)/2-0.05,2.12,d0+0.15);g.add(p)}
+  for(let i=0;i<4;i++)box(g,lo+0.05+i*0.035,lo+0.08+i*0.035,1.55,1.55+0.22-i*0.015,d0+0.04,d0+0.24,M({color:[0xd8cfc0,0x8f806d,0xe9e3da,0x3b332d][i]}))}
+ box(g,uc-0.725,uc+0.725,1.30-0.415,1.30+0.415,d0+0.035,d0+0.065,screenM);
+ cyl(g,0.05,0.06,0.22,M({color:0xf1ece4,roughness:0.5}),uc-0.8,CT,d0+0.25);box(g,uc+0.6,uc+0.85,CT,CT+0.05,d0+0.15,d0+0.35,M({color:0x3b332d}));
  tag(g,'عرض الوحدة 3.48 م',[uc,2.62,0.35]);tag(g,'شاشة 65 بوصة',[uc,1.82,0.3])}
 
 // ---------- option 2: fixed walnut partition filling the whole 2.18 x 2.49 opening; only the TV rotates ----------
@@ -1298,6 +1305,10 @@ for(let c=0;c<3;c++)for(const [yb,yt] of [[1.69,2.05],[2.09,oH-FT2]]){const a0=o
 for(const [u,y,m,h] of [[0.37,1.69,0,0.22],[1.09,2.09,1,0.16],[1.80,1.69,2,0.14],[0.37,2.09,1,0.12]]){cyl(optB,0.05,0.045,h,[M({color:0xf1ece4,roughness:0.5}),M({color:0x3b332d,roughness:0.5}),M({color:0xc9b79c,roughness:0.6})][m],oL+u,y,pc)}
 for(const u of [tw0/2,W2-tw0/2])cyl(optB,0.045,0.05,0.2,M({color:0xf1ece4,roughness:0.5}),oL+u,0.64,pc);
 plight(optB,oL+W2/2,2.3,0.35);plight(optB,oL+W2/2,1.9,-0.6);
+for(const [z0,z1] of [[pz1-0.04,pz1-0.02],[pz0+0.02,pz0+0.04]]){strip(optB,oL+tw0+0.02,oL+tw1-0.02,1.644,1.65,z0,z1);
+ for(const u of [FT2+0.01,tw0-0.05,tw1+0.044,W2-FT2-0.016])strip(optB,oL+u,oL+u+0.006,0.66,1.63,z0,z1)}
+glowFlat(optB,oL+0.04,oR-0.04,0.004,pz1,pz1+0.6,0.3);{const p=new THREE.Mesh(new THREE.PlaneGeometry(W2-0.08,0.6),gm(0.3));p.rotation.x=-Math.PI/2;p.rotation.z=Math.PI;p.position.set(oL+W2/2,0.004,pz0-0.3);optB.add(p)}
+strip(optB,oL+0.06,oR-0.06,0.055,0.06,pz1-0.035,pz1-0.03);strip(optB,oL+0.06,oR-0.06,0.055,0.06,pz0+0.03,pz0+0.035);
 // rotating TV on a top/bottom pivot inside the window
 const pX=oL+W2/2,pZ=pc;
 cyl(optB,0.012,0.012,0.12,black,pX,0.64,pZ);cyl(optB,0.012,0.012,0.12,black,pX,1.53,pZ);
