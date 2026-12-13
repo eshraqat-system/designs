@@ -77,6 +77,24 @@ section.band{padding-top:6px}
 <button data-w="3" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#b9ab98;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>رمادي خشبي</button>
 <button data-w="4" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#6b4a33;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>جوزي غامق</button>
 </div>
+<div class="ctl" role="group" aria-label="لون الضلف" style="margin-top:10px"><span style="align-self:center;font-weight:600;color:#5a4c3d;margin-inline-end:4px">لون الضلف:</span>
+<button data-d="0" aria-pressed="true"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:linear-gradient(90deg,#d9d0c3 50%,#c6a983 50%);vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>الأساسي</button>
+<button data-d="1" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#eeeae3;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>أبيض</button>
+<button data-d="2" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#e0d2bd;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>بيج</button>
+<button data-d="3" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#c9c2b6;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>جريج</button>
+<button data-d="4" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#8f8c86;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>رمادي</button>
+<button data-d="5" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#4a4845;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>رمادي غامق</button>
+<button data-d="6" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#7d8a70;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>أخضر زيتي</button>
+<button data-d="7" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#c6a983;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>زي الخشب</button>
+</div>
+<div class="ctl" role="group" aria-label="لون التلبيس" style="margin-top:10px"><span style="align-self:center;font-weight:600;color:#5a4c3d;margin-inline-end:4px">لون التلبيس:</span>
+<button data-c="0" aria-pressed="true"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#ece7de;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>أوف وايت</button>
+<button data-c="1" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#f6f4f0;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>أبيض</button>
+<button data-c="2" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#e2d5c2;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>بيج</button>
+<button data-c="3" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#cfc8bd;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>جريج</button>
+<button data-c="4" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#a9a6a1;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>رمادي</button>
+<button data-c="5" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#6b6966;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>رمادي غامق</button>
+</div>
 </main>
 
 <script>/**
@@ -1182,8 +1200,9 @@ const glowBack=(par,a,b,yTop,d,h,o)=>{const p=new THREE.Mesh(new THREE.PlaneGeom
 const glowFlat=(par,a,b,y,d0,d1,o)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(b-a,d1-d0),gm(o||0.26));p.rotation.x=-Math.PI/2;p.position.set((a+b)/2,y,(d0+d1)/2);par.add(p)};
 const pl=[];const plight=(par,x,y,z)=>{const p=new THREE.PointLight(0xffc77a,0,1.6,2);p.position.set(x,y,z);par.add(p);pl.push(p)};
 const movers=[];
-const drawerF=(par,a,b,y0,y1)=>{const g=new THREE.Group();par.add(g);box(g,a+0.0015,b-0.0015,y0+0.0015,y1-0.0015,0.432,0.45,beigeH);box(g,a+0.03,b-0.03,y0+0.02,y1-0.05,0.05,0.432,inner);movers.push({g,kind:'d'})};
-const door2=(par,a,b,y0,y1,dz)=>{const m=(a+b)/2;for(const [x0,x1,left] of [[a,m,true],[m,b,false]]){const g=new THREE.Group();g.position.set(left?x0:x1,0,dz);par.add(g);const w=x1-x0-0.003;const d=new THREE.Mesh(new THREE.BoxGeometry(w,y1-y0-0.003,0.018),beige);d.castShadow=d.receiveShadow=true;d.position.set(left?w/2+0.0015:-w/2-0.0015,(y0+y1)/2,-0.009);g.add(d);movers.push({g,s:left?-1:1})}};
+const drawerF=(par,a,b,y0,y1)=>{const g=new THREE.Group();par.add(g);box(g,a+0.0015,b-0.0015,y0+0.0015,y1-0.0015,0.432,0.45,doorMH);box(g,a+0.03,b-0.03,y0+0.02,y1-0.05,0.05,0.432,inner);movers.push({g,kind:'d'})};
+const doorM=M({map:woodTex('#c6a983','110,80,48',false,61),roughness:0.55}),doorMH=M({map:woodTex('#c6a983','110,80,48',true,67),roughness:0.55}),doorTV=M({color:0xd9d0c3,roughness:0.55});
+const door2=(par,a,b,y0,y1,dz)=>{const m=(a+b)/2;for(const [x0,x1,left] of [[a,m,true],[m,b,false]]){const g=new THREE.Group();g.position.set(left?x0:x1,0,dz);par.add(g);const w=x1-x0-0.003;const d=new THREE.Mesh(new THREE.BoxGeometry(w,y1-y0-0.003,0.018),doorM);d.castShadow=d.receiveShadow=true;d.position.set(left?w/2+0.0015:-w/2-0.0015,(y0+y1)/2,-0.009);g.add(d);movers.push({g,s:left?-1:1})}};
 const tagM=[];const tag=(par,t,p)=>{const c=document.createElement('canvas');c.width=420;c.height=120;const x=c.getContext('2d');x.fillStyle='rgba(255,253,249,.95)';x.beginPath();x.roundRect?x.roundRect(20,20,380,80,40):x.rect(20,20,380,80);x.fill();x.fillStyle='#4e4235';x.font='700 44px "IBM Plex Sans Arabic", sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,210,62);const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false}));s.scale.set(0.5,0.143,1);s.position.set(...p);s.renderOrder=9;s.visible=false;par.add(s);tagM.push(s);return s};
 
 // ---------- room (metres; majlis z>0, dining z<0; partition wall at z=0) ----------
@@ -1234,27 +1253,26 @@ cladWall(grp(clad,XR,0,-Math.PI/2),ZB,[]);
 
 // ---------- option 1: fixed TV wall in the spirit of the client's reference (flat, no fluting), on the 4.55 m wall ----------
 const optA=grp(scene,XR,0,-Math.PI/2);
-{const g=optA,uc=ZB/2,d0=0.022,HW=1.74,TOPY=UT,FR=0.04,CT=0.61;
- const creamDoor=M({color:0xd9d0c3,roughness:0.55}),oakDark=M({map:woodTex('#a9875f','85,58,32',false,53),roughness:0.6});woodReg.push([oakDark,2,false,53]);
+{const g=optA,uc=ZB/2,d0=0.022,HW=1.74,TOPY=H,FR=0,CT=0.61;
+ const creamDoor=doorTV,oakDark=M({map:woodTex('#a9875f','85,58,32',false,53),roughness:0.6});woodReg.push([oakDark,2,false,53]);
  // full-width floating base: 5 cream doors, oak top, LED underneath
  box(g,uc-HW,uc+HW,0.20,0.58,d0,d0+0.44,inner);
  for(let k=0;k<5;k++){const u0=uc-HW+k*(2*HW)/5,u1=u0+(2*HW)/5;box(g,u0+0.002,u1-0.002,0.202,0.578,d0+0.44,d0+0.458,creamDoor)}
  box(g,uc-HW,uc+HW,0.58,CT,d0,d0+0.47,walnutH);strip(g,uc-HW+0.05,uc+HW-0.05,0.193,0.2,d0+0.38,d0+0.40);glowFlat(g,uc-HW,uc+HW,0.004,d0+0.02,d0+0.9,0.32);plight(g,uc,0.1,d0+0.5);
- // outer oak frame from the top of the base to the head, head beam across the full width
- box(g,uc-HW,uc-HW+FR,CT,TOPY,d0,d0+0.30,walnutV);box(g,uc+HW-FR,uc+HW,CT,TOPY,d0,d0+0.30,walnutV);box(g,uc-HW,uc+HW,TOPY-0.06,TOPY,d0,d0+0.30,walnutH);
  // centre: soft greige panel behind the TV, LED wash from the head
- box(g,uc-0.95,uc+0.95,CT,TOPY-0.06,d0,d0+0.03,linen);strip(g,uc-0.93,uc+0.93,TOPY-0.066,TOPY-0.06,d0+0.10,d0+0.12);glowBack(g,uc-0.95,uc+0.95,TOPY-0.06,d0+0.031,0.6,0.3);
+ box(g,uc-0.95,uc+0.95,CT,TOPY,d0,d0+0.03,linen);strip(g,uc-0.93,uc+0.93,TOPY-0.006,TOPY,d0+0.06,d0+0.08);glowBack(g,uc-0.95,uc+0.95,TOPY,d0+0.031,0.7,0.3);
  for(const s of [-1,1]){
   // flat oak column instead of the fluted strips (plain, darker oak)
-  const a=Math.min(uc+s*0.95,uc+s*1.25),b=Math.max(uc+s*0.95,uc+s*1.25);box(g,a,b,CT,TOPY-0.06,d0,d0+0.06,oakDark);
+  const a=Math.min(uc+s*0.95,uc+s*1.25),b=Math.max(uc+s*0.95,uc+s*1.25);box(g,a,b,CT,TOPY,d0,d0+0.06,oakDark);
   // lit open niche, oak back, 3 shelves + top, LED under every shelf
   const lo=Math.min(uc+s*1.25,uc+s*(HW-FR)),hi=Math.max(uc+s*1.25,uc+s*(HW-FR));
-  box(g,lo,hi,CT,TOPY-0.06,d0,d0+0.01,walnutV);
-  for(const y of [1.10,1.55,2.00,TOPY-0.06]){if(y<TOPY-0.07)box(g,lo,hi,y-0.03,y,d0+0.01,d0+0.28,walnutH);strip(g,lo+0.01,hi-0.01,y-0.034,y-0.03,d0+0.24,d0+0.26);glowBack(g,lo,hi,y-0.03,d0+0.011,0.34,0.36)}
+  const T2=0.018;box(g,lo,lo+T2,CT,TOPY,d0,d0+0.30,walnutV);box(g,hi-T2,hi,CT,TOPY,d0,d0+0.30,walnutV);
+  box(g,lo+T2,hi-T2,CT,TOPY,d0,d0+0.01,walnutV);box(g,lo+T2,hi-T2,TOPY-0.03,TOPY,d0+0.01,d0+0.30,walnutH);
+  for(const y of [1.10,1.55,2.00,2.40,TOPY-0.03]){if(y<TOPY-0.04)box(g,lo+T2,hi-T2,y-0.03,y,d0+0.01,d0+0.28,walnutH);strip(g,lo+T2+0.005,hi-T2-0.005,y-0.034,y-0.03,d0+0.24,d0+0.26);glowBack(g,lo+T2,hi-T2,y-0.03,d0+0.011,0.34,0.36)}
   plight(g,(lo+hi)/2,1.4,d0+0.22);
   const vm=[M({color:0xf1ece4,roughness:0.5}),M({color:0x8c7a66,roughness:0.5}),M({color:0xc9b79c,roughness:0.6})],green=M({color:0x6f8a5a,roughness:0.9});
   [[CT,0.2,0],[1.10,0.14,1],[1.55,0.22,2],[2.00,0.12,0]].forEach(([y,h,i],k)=>cyl(g,0.05,0.045,h,vm[i],(lo+hi)/2+(k%2?0.07:-0.07),y,d0+0.15));
-  {const p=new THREE.Mesh(new THREE.SphereGeometry(0.09,12,10),green);p.position.set((lo+hi)/2-0.05,2.12,d0+0.15);g.add(p)}
+  {const p=new THREE.Mesh(new THREE.SphereGeometry(0.09,12,10),green);p.position.set((lo+hi)/2-0.05,2.49,d0+0.15);g.add(p)}
   for(let i=0;i<4;i++)box(g,lo+0.05+i*0.035,lo+0.08+i*0.035,1.55,1.55+0.22-i*0.015,d0+0.04,d0+0.24,M({color:[0xd8cfc0,0x8f806d,0xe9e3da,0x3b332d][i]}))}
  box(g,uc-0.725,uc+0.725,1.30-0.415,1.30+0.415,d0+0.035,d0+0.065,screenM);
  cyl(g,0.05,0.06,0.22,M({color:0xf1ece4,roughness:0.5}),uc-0.8,CT,d0+0.25);box(g,uc+0.6,uc+0.85,CT,CT+0.05,d0+0.15,d0+0.35,M({color:0x3b332d}));
@@ -1342,7 +1360,19 @@ const WOODS=[[['#c09f78','105,72,40'],['#c6a983','110,80,48'],['#a9875f','85,58,
  [['#a87a4c','70,42,18'],['#b88b5a','80,50,22'],['#8a6038','60,36,16']],
  [['#b9ab98','80,70,58'],['#c4b8a6','90,80,66'],['#968874','60,52,42']],
  [['#6b4a33','38,22,12'],['#7a5638','45,26,14'],['#4e3424','28,16,8']]];
-const setWood=i=>{for(const [m,k,rot,seed] of woodReg){const [c1,c2]=WOODS[i][k];if(m.map)m.map.dispose();m.map=woodTex(c1,c2,rot,seed);m.needsUpdate=true}
+let curWood=0,curDoor=0;
+const DOORS=[null,0xeeeae3,0xe0d2bd,0xc9c2b6,0x8f8c86,0x4a4845,0x7d8a70,'wood'];
+const setTex=(m,c,rot,seed)=>{if(m.map)m.map.dispose();m.map=c?woodTex(c[0],c[1],rot,seed):null;m.color.set(0xffffff);m.needsUpdate=true};
+const applyDoors=()=>{const d=DOORS[curDoor],w=WOODS[curWood][1];
+ if(d===null){setTex(doorM,w,false,61);setTex(doorMH,w,true,67);setTex(doorTV,null);doorTV.color.set(0xd9d0c3)}
+ else if(d==='wood'){setTex(doorM,w,false,61);setTex(doorMH,w,true,67);setTex(doorTV,w,true,71)}
+ else for(const m of [doorM,doorMH,doorTV]){setTex(m,null);m.color.set(d)}
+ document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==curDoor))};
+const CLADS=[0xece7de,0xf6f4f0,0xe2d5c2,0xcfc8bd,0xa9a6a1,0x6b6966];
+const setClad=i=>{cream.color.set(CLADS[i]);document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==i))};
+document.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>{curDoor=+b.dataset.d;applyDoors()}));
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>setClad(+b.dataset.c)));
+const setWood=i=>{curWood=i;applyDoors();for(const [m,k,rot,seed] of woodReg){const [c1,c2]=WOODS[i][k];if(m.map)m.map.dispose();m.map=woodTex(c1,c2,rot,seed);m.needsUpdate=true}
  document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w==i))};
 document.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>setWood(+b.dataset.w)));
 const setOpt=o=>{opt=o;optA.visible=o===1;optB.visible=o===2;sb.hidden=o!==2;cap.textContent=capT[o];
