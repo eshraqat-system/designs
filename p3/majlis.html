@@ -75,7 +75,7 @@ section.band{padding-top:6px}
 <section class="band">
 <h2>قارن بين الخيارين</h2>
 <div class="opts">
-<div class="opt"><h3>الخيار 1 — الشاشة على الجدار الكبير (4.55 م)</h3><p>نفس فكرة الصورة اللي أرسلتها، على الجدار اللي طوله 4.55 م</p>
+<div class="opt"><h3>الخيار 1 — الشاشة على الجدار الكبير (4.55 م)</h3><p>نفس فكرة الصورة اللي أرسلتها، على الجدار المقابل (4.55 م) اللي جنب فتحة السفرة</p>
 <ul>
 <li><span class="ok">✓</span> لوح بيج ورا الشاشة، وجنبه خشب جوزي، ورفوف منوّرة على الجنبين</li>
 <li><span class="ok">✓</span> وحدة معلّقة بضلف وتحتها إضاءة — تخزين زيادة</li>
@@ -94,7 +94,7 @@ section.band{padding-top:6px}
 </section>
 
 <section class="band">
-<h2>ركن القهوة بين العمودين</h2>
+<h2>ركنين القهوة في المجلس — بين العمودين</h2>
 <div class="split">
 <div class="cell"><b>تحت</b><span>دولاب بضلفتين لأغراض الضيافة</span></div>
 <div class="cell"><b>السطح</b><span>على ارتفاع 90 سم لمكينة القهوة والغلاية، مع أفياش فوقه</span></div>
@@ -1221,18 +1221,19 @@ const H=2.71,XL=-3.1,XR=3.09,ZB=4.55,oL=0.35,oR=2.53,oH=2.49,sL=-2.9,sR=-1.9,DZ=
 box(scene,XL-0.15,XR+0.15,-0.02,0,DZ-0.15,ZB,floorM,1);
 for(const [a,b] of [[XL,sL],[sR,oL],[oR,XR]])box(scene,a,b,0,H,-PT,0,paint);
 for(const [a,b] of [[sL,sR],[oL,oR]])box(scene,a,b,oH,H,-PT,0,paint);
-box(scene,XL-0.15,XL,0,H,0,ZB,paint);
+box(scene,XL-0.15,XL,0,H,0,ZB,paint);box(scene,XR,XR+0.15,0,H,0,ZB,paint);
 box(scene,DL-0.15,XR+0.15,0,H,DZ-0.15,DZ,paint);box(scene,DL-0.15,DL,0,H,DZ,-PT,paint);box(scene,XR,XR+0.15,0,H,DZ,-PT,paint);
 box(scene,sL-0.15,sR+0.15,0,H,-1.35,-1.2,M({color:0xc9bfb0}));box(scene,sL-0.15,sL,0,H,-1.2,-PT,paint);box(scene,sR,sR+0.15,0,H,-1.2,-PT,paint);
 const stepM=M({color:0xe3dccf,roughness:0.4});for(let i=0;i<4;i++)box(scene,sL,sR,0,0.17*(i+1),-1.2,-0.25-0.24*i,stepM);
 box(scene,1.0,1.9,2.15,2.45,DZ,DZ+0.22,white); // AC in the dining room
 // majlis furniture
-const rug=new THREE.Mesh(new THREE.PlaneGeometry(3.0,2.2),M({color:0xd9cfc0,roughness:1}));rug.rotation.x=-Math.PI/2;rug.position.set(0.2,0.003,2.3);rug.receiveShadow=true;scene.add(rug);
+const rug=new THREE.Mesh(new THREE.PlaneGeometry(3.0,2.2),M({color:0xd9cfc0,roughness:1}));rug.rotation.x=-Math.PI/2;rug.position.set(0.9,0.003,2.3);rug.receiveShadow=true;scene.add(rug);
 const sofa=(x0,x1,z0,z1,back)=>{box(scene,x0,x1,0.1,0.44,z0,z1,sofaM);
- if(back==='x1'){box(scene,x1-0.22,x1,0.44,0.88,z0,z1,sofaM);box(scene,x0,x1,0.44,0.62,z0,z0+0.16,sofaM);box(scene,x0,x1,0.44,0.62,z1-0.16,z1,sofaM);for(let z=z0+0.5;z<z1-0.3;z+=0.7)box(scene,x1-0.36,x1-0.22,0.44,0.78,z-0.22,z+0.22,cushM)}
+ if(back==='x0'){box(scene,x0,x0+0.22,0.44,0.88,z0,z1,sofaM);box(scene,x0,x1,0.44,0.62,z0,z0+0.16,sofaM);box(scene,x0,x1,0.44,0.62,z1-0.16,z1,sofaM);for(let z=z0+0.5;z<z1-0.3;z+=0.7)box(scene,x0+0.22,x0+0.36,0.44,0.78,z-0.22,z+0.22,cushM)}
+ else if(back==='x1'){box(scene,x1-0.22,x1,0.44,0.88,z0,z1,sofaM);box(scene,x0,x1,0.44,0.62,z0,z0+0.16,sofaM);box(scene,x0,x1,0.44,0.62,z1-0.16,z1,sofaM);for(let z=z0+0.5;z<z1-0.3;z+=0.7)box(scene,x1-0.36,x1-0.22,0.44,0.78,z-0.22,z+0.22,cushM)}
  else{box(scene,x0,x1,0.44,0.88,z1-0.22,z1,sofaM);box(scene,x0,x0+0.16,0.44,0.62,z0,z1,sofaM);box(scene,x1-0.16,x1,0.44,0.62,z0,z1,sofaM);for(let x=x0+0.5;x<x1-0.3;x+=0.7)box(scene,x-0.22,x+0.22,0.44,0.78,z1-0.36,z1-0.22,cushM)}};
-sofa(2.2,3.05,0.9,3.7,'x1');sofa(-1.6,1.4,3.55,4.4,'z1');
-box(scene,-0.4,0.8,0.36,0.42,2.0,2.6,M({color:0xe9e4dc,roughness:0.25}));box(scene,-0.3,0.7,0,0.36,2.1,2.5,darkM);
+sofa(-1.05,-0.2,1.0,3.4,'x0');sofa(-1.6,1.4,3.55,4.4,'z1');
+box(scene,0.4,1.6,0.36,0.42,2.0,2.6,M({color:0xe9e4dc,roughness:0.25}));box(scene,0.5,1.5,0,0.36,2.1,2.5,darkM);
 // dining table + chairs
 box(scene,0.8,1.8,0.72,0.76,-3.25,-1.05,M({color:0xe1dbd1,roughness:0.4}));for(const [x,z] of [[0.86,-3.19],[1.74,-3.19],[0.86,-1.11],[1.74,-1.11]])box(scene,x-0.03,x+0.03,0,0.72,z-0.03,z+0.03,M({color:0xe1dbd1}));
 const chairM=M({color:0xd5d0c8,roughness:1});for(const z of [-2.85,-2.15,-1.45])for(const [x,s] of [[0.58,-1],[2.02,1]]){box(scene,x-0.22,x+0.22,0.42,0.5,z-0.22,z+0.22,chairM);box(scene,x+s*0.18,x+s*0.24,0.5,1.0,z-0.22,z+0.22,chairM)}
@@ -1248,13 +1249,11 @@ const cladWall=(g,L,holes)=>{const n=Math.max(1,Math.round(L/0.6)),p=L/n,G=0.004
   for(const [u0,u1] of minus(a,b)){box(g,u0,u1,0,H,0,0.004,jointM,1);box(g,u0+G,u1-G,0.005,JY-G,0.004,0.022,mat);box(g,u0+G,u1-G,JY+G,H-0.003,0.004,0.022,mat)}
   for(const [h0,h1] of holes){const u0=Math.max(a,h0),u1=Math.min(b,h1);if(u1-u0>0.02){box(g,u0,u1,oH,H,0,0.004,jointM,1);box(g,u0+G,u1-G,oH+G,H-0.003,0.004,0.022,mat)}}}};
 cladWall(grp(clad,XL,0,0),XR-XL,[[sL-XL,sR-XL],[oL-XL,oR-XL]]);
-cladWall(grp(clad,XL,ZB,Math.PI/2),ZB,[]);
-cladWall(grp(clad,XR,-PT,Math.PI),XR-DL,[[XR-oR,XR-oL]]);
-cladWall(grp(clad,DL,DZ,0),XR-DL,[]);
-cladWall(grp(clad,DL,-PT,Math.PI/2),-PT-DZ,[]);
+const CW0=(ZB-3.80)/2;cladWall(grp(clad,XL,ZB,Math.PI/2),ZB,[[CW0,ZB-CW0]]);
+cladWall(grp(clad,XR,0,-Math.PI/2),ZB,[]);
 
 // ---------- option 1: the client's picture on the 4.45 m wall ----------
-const optA=grp(scene,XL,ZB,Math.PI/2);
+const optA=grp(scene,XR,0,-Math.PI/2);
 {const g=optA,uc=ZB/2,d0=0.022;
  box(g,uc-0.95,uc+0.95,0,UT,d0,d0+0.04,linen);
  for(const s of [-1,1]){const a=uc+s*0.95,b=uc+s*1.25;box(g,Math.min(a,b),Math.max(a,b),0,UT,d0,d0+0.06,walnutV);
@@ -1303,7 +1302,7 @@ tag(optB,'الفتحة 2.18 × 2.49',[(oL+oR)/2,2.62,0.3]);tag(optB,'شاشة 65
 {const m=new THREE.Mesh(new THREE.PlaneGeometry(1.6,0.8),new THREE.MeshBasicMaterial({color:0xd8a64e,transparent:true,opacity:0.3,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(pX,0.006,pz1+0.4);m.visible=false;optB.add(m);tagM.push(m)}
 
 // ---------- coffee corners between the columns (dining room right wall) ----------
-const cw=grp(scene,XR,DZ,-Math.PI/2),ND=0.45;
+const cw=grp(scene,XL,ZB-(ZB-3.80)/2,Math.PI/2),ND=0.45;
 box(cw,0,0.19,0,2.55,0,ND,paint);box(cw,3.61,3.80,0,2.55,0,ND,paint);
 box(cw,1.49,2.30,0,2.55,0,ND,paint);box(cw,1.49,2.30,0,2.55,ND,ND+0.018,beige);
 box(cw,0,3.80,2.55,H,0,ND,paint);
@@ -1326,9 +1325,9 @@ niche(0.19,1.49,true);niche(2.30,3.61,false);
 tag(cw,'130 سم',[0.84,2.35,0.75]);tag(cw,'131 سم',[2.955,2.35,0.75]);tag(cw,'ارتفاع 2.55',[1.9,2.35,0.75]);tag(cw,'سطح على 90 سم',[0.84,0.98,0.85]);
 
 // ---------- UI ----------
-const views={room:[[-0.6,4.4,9.8],[0,1.1,0.4]],tvA:[[0.9,1.45,2.3],[XL,1.25,2.225]],tvB:[[1.7,1.45,3.4],[pX,1.15,-0.1]],din:[[1.15,1.55,-3.7],[1.3,1.15,0]],cof:[[-0.27,1.5,-2.1],[XR,1.35,-2.1]]};
+const views={room:[[0.2,4.6,9.8],[0,1.1,0.8]],tvA:[[-0.9,1.45,2.275],[XR,1.25,2.275]],tvB:[[1.7,1.45,3.4],[pX,1.15,-0.1]],din:[[1.15,1.55,-3.7],[1.3,1.15,0]],cof:[[0.6,1.5,2.275],[XL,1.35,2.275]]};
 let opt=1,from=null,to=null,tFrom=null,tTo=null,k=1;
-const capT={1:'الخيار 1: نفس فكرة صورتك على الجدار الكبير (4.55 م). الشاشة للمجلس، وفتحة السفرة تبقى مفتوحة.',2:'الخيار 2: بارتشن خشب يقفل فتحة السفرة كاملة (2.18 × 2.49)، والشاشة 65 بوصة في نصه هي بس اللي تلف — للمجلس أو للسفرة.'};
+const capT={1:'الخيار 1: نفس فكرة صورتك على الجدار المقابل (4.55 م) جنب فتحة السفرة. الشاشة للمجلس، وفتحة السفرة تبقى مفتوحة.',2:'الخيار 2: بارتشن خشب يقفل فتحة السفرة كاملة (2.18 × 2.49)، والشاشة 65 بوصة في نصه هي بس اللي تلف — للمجلس أو للسفرة.'};
 const cap=document.getElementById('cap');
 const go=v=>{const key=v==='tv'?(opt===1?'tvA':'tvB'):v;from=cam.position.clone();to=new THREE.Vector3(...views[key][0]);tFrom=ctl.target.clone();tTo=new THREE.Vector3(...views[key][1]);k=reduce?1:0;if(reduce){cam.position.copy(to);ctl.target.copy(tTo)}
  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))};
