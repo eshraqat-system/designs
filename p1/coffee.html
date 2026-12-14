@@ -1142,7 +1142,7 @@ const dark=M({color:0x8f806d}),black=M({color:0x1e1e1e,roughness:0.35}),steel=M(
 const ledM=new THREE.MeshBasicMaterial({color:0xffe2a8});
 
 // all sizes in metres, x 0..2 across, y up, z out of the wall (wall at z=0)
-const ZTOP=3.28,W=2,D=0.397,PL=0.10,ZT=0.90,TOP=0.036,ZC=ZT-TOP,CH=ZC-PL,ZB=1.47,FT=0.04,ZF=2.35,T=0.018;
+const ZTOP=3.28,W=2,D=0.397,PL=0.10,ZT=0.90,TOP=0.036,ZC=ZT-TOP,CH=ZC-PL,ZB=1.47,FT=0.04,ZF=ZTOP,T=0.018;
 const root=new THREE.Group();root.position.x=-W/2;scene.add(root);
 const box=(x0,x1,y0,y1,z0,z1,mat,par)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),mat);m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);m.castShadow=m.receiveShadow=true;(par||root).add(m);return m};
 
@@ -1165,8 +1165,6 @@ box(-0.01,W+0.01,ZC,ZT,0,D+0.02,marbleTop);
 // NA117 frame, same depth as the base, LED inside its edge
 const CF=0.015; // 45° chamfer 1.5x1.5 cm on every lit front edge (client video)
 box(0,FT,ZT,ZF,0,D-CF,naV);box(0,FT-CF,ZT,ZF,D-CF,D,naV);box(W-FT,W,ZT,ZF,0,D-CF,naV);box(W-FT+CF,W,ZT,ZF,D-CF,D,naV);
-box(0,FT,ZF,ZTOP,0,D,naV);box(W-FT,W,ZF,ZTOP,0,D,naV);box(FT,W-FT,ZF,ZTOP,0,0.008,naV);box(FT,W-FT,ZTOP-0.018,ZTOP,0,D-0.018,naH);box(W/2-0.009,W/2+0.009,ZF,ZTOP,0,D-0.018,naV);
-for(const [a,b] of [[FT,W/2],[W/2,W-FT]])box(a+0.0015,b-0.0015,ZF+0.0015,ZTOP-0.0115,D-0.018,D,naV);
 {const ceil=new THREE.Mesh(new THREE.PlaneGeometry(9,7),M({color:0xf7f5f1,roughness:0.9}));ceil.rotation.x=Math.PI/2;ceil.position.set(0,ZTOP,3.4);scene.add(ceil)}
 box(FT-0.001,W-FT+0.001,ZF-FT,ZF,0,D-CF,naH);box(FT-0.001,W-FT+0.001,ZF-FT+CF,ZF,D-CF,D,naH);
 const leds=[];
@@ -1181,7 +1179,7 @@ const cham=(len,mat,cx,cy,cz,horiz,sgn)=>{
 cham(ZF-FT-ZT,naV,FT-CF/2,(ZT+ZF-FT)/2,D-CF/2,false,1);cham(ZF-FT-ZT,naV,W-FT+CF/2,(ZT+ZF-FT)/2,D-CF/2,false,-1);
 cham(W-2*FT,naH,W/2,ZF-FT+CF/2,D-CF/2,true);
 // shelves
-const SHY=[1.51,1.92];
+const SHY=[1.51,1.92,2.33,2.74];
 for(const y of SHY){box(FT,W-FT,y-0.04,y,0,0.30-CF,naH);box(FT,W-FT,y-0.04+CF,y,0.30-CF,0.30,naH);cham(W-2*FT,naH,W/2,y-0.04+CF/2,0.30-CF/2,true)}
 // warm wash the 45° strips throw on the wall, the worktop and the shelf below
 const grad=(vert)=>{const c=document.createElement('canvas');c.width=vert?8:256;c.height=vert?256:8;const g=c.getContext('2d'),gr=vert?g.createLinearGradient(0,0,0,256):g.createLinearGradient(0,0,256,0);gr.addColorStop(0,'rgba(255,200,130,1)');gr.addColorStop(0.3,'rgba(255,190,115,.5)');gr.addColorStop(1,'rgba(255,180,100,0)');g.fillStyle=gr;g.fillRect(0,0,c.width,c.height);return new THREE.CanvasTexture(c)};
@@ -1223,8 +1221,8 @@ const lm=new THREE.LineBasicMaterial({color:0x7a3e12});
 const ln=(a,b)=>dims.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a),new THREE.Vector3(...b)]),lm));
 const tag=(t,p)=>{const c=document.createElement('canvas');c.width=320;c.height=120;const x=c.getContext('2d');x.fillStyle='rgba(255,253,249,.95)';x.beginPath();x.roundRect?x.roundRect(30,20,260,80,40):x.rect(30,20,260,80);x.fill();x.fillStyle='#4e4235';x.font='700 46px "IBM Plex Sans Arabic", sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,160,62);const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false}));s.scale.set(0.36,0.135,1);s.position.set(...p);s.renderOrder=9;dims.add(s)};
 const buildDims=()=>{const z=D+0.25;ln([0,0.01,z],[W,0.01,z]);tag('200 سم',[W/2,0.1,z]);
- const x=W+0.14;ln([x,0,D],[x,ZT,D]);tag('90 سم',[x+0.2,ZT/2,D]);ln([x,ZT,D],[x,ZF,D]);tag('235 سم',[x+0.2,(ZT+ZF)/2,D]);
- ln([x,ZT,0],[x,ZT,D]);ln([x,ZF,D],[x,ZTOP,D]);tag('للسقف 328',[x+0.24,(ZF+ZTOP)/2,D]);tag('عمق 39.7',[x+0.22,ZT+0.12,D/2])};
+ const x=W+0.14;ln([x,0,D],[x,ZT,D]);tag('90 سم',[x+0.2,ZT/2,D]);ln([x,ZT,D],[x,ZF,D]);tag('238 سم — للسقف 328',[x+0.2,(ZT+ZF)/2,D]);
+ ln([x,ZT,0],[x,ZT,D]);tag('عمق 39.7',[x+0.22,ZT+0.12,D/2])};
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(buildDims);
 
 // views
