@@ -1171,7 +1171,8 @@ const drawer=(par,x0,x1,y0,y1,inner)=>{const g=new THREE.Group();par.add(g);cons
 
 // clothes (no exact items: neutral shapes)
 const palette=[0xc9b8a6,0x8c7b6b,0xe6ddd1,0x5b6470,0xb8a1a7,0xd7cbb8,0x6f604f,0xa9b3a5];
-const hang=(par,x0,x1,yRail,len,n)=>{box(x0,x1,yRail-0.012,yRail+0.012,D/2-0.012,D/2+0.012,rail,par);
+const hang=(par,x0,x1,yRail,len,n)=>{box(x0,x1,yRail-0.012,yRail+0.012,D/2-0.015,D/2+0.015,blk,par);{const l=box(x0+0.01,x1-0.01,yRail-0.016,yRail-0.011,D/2-0.01,D/2+0.01,ledM,par);l.castShadow=false;leds.push(l)}
+ for(const xx of [x0+(x1-x0)*0.3,x0+(x1-x0)*0.7]){const p=new THREE.PointLight(0xffc77a,0,1.1,2);p.position.set(xx,yRail-0.06,D/2);par.add(p);plights.push(p)}
  for(let i=0;i<n;i++){const x=x0+0.05+i*(x1-x0-0.1)/(n-1);const l=len*(0.75+0.25*((i*7)%5)/4);
   box(x-0.012,x+0.012,yRail-0.05,yRail-0.01,D/2-0.2,D/2+0.2,M({color:0x8a7a68}),par);
   box(x-0.016,x+0.016,yRail-0.05-l,yRail-0.05,D/2-0.21,D/2+0.21,M({color:palette[(i*3)%palette.length],roughness:0.95}),par)}};
@@ -1209,6 +1210,18 @@ const gc=document.createElement('canvas');gc.width=256;gc.height=8;{const g=gc.g
 const glowM=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(gc),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:0});
 for(const [g,a] of [[w1,1.009],[w2,0.018]]){const p=new THREE.Mesh(new THREE.PlaneGeometry(0.47,H-ZD-0.06),glowM);p.position.set(a+0.236,(ZD+H)/2,SK+0.012);g.add(p)}
 
+// floating plinth (light on the floor) + up-light on the cornice
+const radial=(soft)=>{const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,64);gr.addColorStop(0,'rgba(255,195,120,1)');gr.addColorStop(soft,'rgba(255,190,110,.35)');gr.addColorStop(1,'rgba(255,180,100,0)');g.fillStyle=gr;g.fillRect(0,0,256,64);
+ const e=g.createLinearGradient(0,0,256,0);e.addColorStop(0,'rgba(0,0,0,1)');e.addColorStop(0.08,'rgba(0,0,0,0)');e.addColorStop(0.92,'rgba(0,0,0,0)');e.addColorStop(1,'rgba(0,0,0,1)');g.globalCompositeOperation='destination-out';g.fillStyle=e;g.fillRect(0,0,256,64);return new THREE.CanvasTexture(c)};
+const fT=radial(0.35),floorGlow=[];
+for(const g of [w1,w2]){const l=box(0.05,WW-0.05,0.004,0.012,D-0.055,D-0.045,ledM,g);l.castShadow=false;leds.push(l);
+ const m=new THREE.MeshBasicMaterial({map:fT,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:0});floorGlow.push(m);
+ const p=new THREE.Mesh(new THREE.PlaneGeometry(WW+0.1,0.55),m);p.rotation.x=-Math.PI/2;p.position.set(WW/2,0.002,D-0.05+0.27);g.add(p);
+ const t=box(0.04,WW-0.04,H,H+0.008,D-0.08,D-0.06,ledM,g);t.castShadow=false;leds.push(t)}
+const topGlow=new THREE.MeshBasicMaterial({map:radial(0.5),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:0});
+{const p=new THREE.Mesh(new THREE.PlaneGeometry(2*WW+0.2,CEIL-H),topGlow);p.position.set(X0+WW,(H+CEIL)/2,0.113);p.rotation.z=Math.PI;root.add(p);
+ const q=new THREE.Mesh(new THREE.PlaneGeometry(2*WW+0.2,0.6),topGlow);q.rotation.x=Math.PI/2;q.position.set(X0+WW,CEIL-0.002,0.4);root.add(q)}
+
 // colours (flat pre-finished MDF)
 const COLS={white:[0xf2f0eb,0xf2f0eb],grey:[0xd9d7d2,0xd9d7d2],beige:[0xe6dccb,0xe6dccb],oak:[0xd2b48c,0xd2b48c],mix:[0xf2f0eb,0xc9a77e]};
 document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{const c=COLS[b.dataset.c];bodyM.color.set(c[0]);doorM.color.set(c[1]);
@@ -1238,7 +1251,7 @@ const loop=()=>{requestAnimationFrame(loop);
   movers.forEach(m=>{if(m.kind==='d')m.g.position.z=ease(open)*0.4;else if(m.kind==='di')m.g.position.z=ed*0.36;else m.g.rotation.y=(m.kind==='l'?-1:1)*e*1.7})}
  if(sep!==sepTo){sep+=Math.sign(sepTo-sep)*(reduce?1:0.025);sep=Math.max(0,Math.min(1,sep));w1.position.x=X0-0.6*ease(sep)}
  if(night!==nightTo){night+=Math.sign(nightTo-night)*(reduce?1:0.04);night=Math.max(0,Math.min(1,night))}
- hemi.intensity=0.75-0.45*night;sun.intensity=0.7-0.55*night;plights.forEach(p=>p.intensity=0.2+2.2*night);
+ topGlow.opacity=0.1+0.85*night;floorGlow.forEach(m=>m.opacity=0.1+0.9*night);hemi.intensity=0.75-0.45*night;sun.intensity=0.7-0.55*night;plights.forEach(p=>p.intensity=0.2+2.2*night);
  glowM.opacity=0.12+0.75*night;ledM.color.setRGB(1,0.85,0.63).multiplyScalar(0.8+0.6*night);scene.background.copy(bgDay).lerp(bgNight,night);
  ctl.update();rnd.render(scene,cam)};
 loop();
