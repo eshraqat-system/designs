@@ -53,10 +53,6 @@ section.band{padding-top:6px}
 <p class="lead">تصميم مبدئي — جرّبه على راحتك، والتفاصيل نتفق عليها لما نجتمع.</p>
 </header>
 <main class="band" style="padding-top:0">
-<div class="seg" role="group" aria-label="اختر الخيار">
-<button data-o="1" aria-pressed="true">الخيار 1 — الشاشة على الجدار</button>
-<button data-o="2" aria-pressed="false">الخيار 2 — بارتشن والشاشة تلف</button>
-</div>
 <div class="stage" id="stage"><div class="load" id="load">جاري تجهيز التصميم…</div><div class="cap" id="cap"></div><div class="hint" id="hint">اسحب عشان تلفّ التصميم، وقرّب بإصبعين</div></div>
 <div class="ctl" role="toolbar" aria-label="التحكم في العرض">
 <button data-v="room" aria-pressed="true">المجلس كامل</button>
@@ -64,36 +60,11 @@ section.band{padding-top:6px}
 <button data-v="din" aria-pressed="false">من السفرة</button>
 <button data-v="cof" aria-pressed="false">ركن القهوة</button>
 <span class="sep"></span>
-<button id="spin" aria-pressed="false" hidden>لفّ الشاشة للسفرة</button>
-<button id="open" aria-pressed="false">افتح الضلف والأدراج</button>
+<button id="spin" aria-pressed="false">لفّ الشاشة للسفرة</button>
+<button id="open" aria-pressed="false">افتح الضلف</button>
 <button id="night" aria-pressed="false">إضاءة المساء</button>
 <button id="clad" aria-pressed="false">شوف الجدار بدون تلبيس</button>
 
-</div>
-<div class="ctl" role="group" aria-label="لون الخشب" style="margin-top:10px"><span style="align-self:center;font-weight:600;color:#5a4c3d;margin-inline-end:4px">لون الخشب:</span>
-<button data-w="0" aria-pressed="true"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#c09f78;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>بلوط فاتح</button>
-<button data-w="1" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#dcc7a6;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>سنديان فاتح جداً</button>
-<button data-w="2" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#a87a4c;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>عسلي</button>
-<button data-w="3" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#b9ab98;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>رمادي خشبي</button>
-<button data-w="4" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#6b4a33;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>جوزي غامق</button>
-</div>
-<div class="ctl" role="group" aria-label="لون الضلف" style="margin-top:10px"><span style="align-self:center;font-weight:600;color:#5a4c3d;margin-inline-end:4px">لون الضلف:</span>
-<button data-d="0" aria-pressed="true"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:linear-gradient(90deg,#d9d0c3 50%,#c6a983 50%);vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>الأساسي</button>
-<button data-d="1" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#eeeae3;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>أبيض</button>
-<button data-d="2" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#e0d2bd;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>بيج</button>
-<button data-d="3" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#c9c2b6;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>جريج</button>
-<button data-d="4" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#8f8c86;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>رمادي</button>
-<button data-d="5" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#4a4845;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>رمادي غامق</button>
-<button data-d="6" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#7d8a70;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>أخضر زيتي</button>
-<button data-d="7" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#c6a983;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>زي الخشب</button>
-</div>
-<div class="ctl" role="group" aria-label="لون التلبيس" style="margin-top:10px"><span style="align-self:center;font-weight:600;color:#5a4c3d;margin-inline-end:4px">لون التلبيس:</span>
-<button data-c="0" aria-pressed="true"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#ece7de;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>أوف وايت</button>
-<button data-c="1" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#f6f4f0;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>أبيض</button>
-<button data-c="2" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#e2d5c2;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>بيج</button>
-<button data-c="3" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#cfc8bd;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>جريج</button>
-<button data-c="4" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#a9a6a1;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>رمادي</button>
-<button data-c="5" aria-pressed="false"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#6b6966;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.2)"></i>رمادي غامق</button>
 </div>
 </main>
 
@@ -1153,7 +1124,7 @@ section.band{padding-top:6px}
 <script>
 {
 const stage=document.getElementById('stage');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash.includes('snap');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xe7e1d8);
 const cam=new THREE.PerspectiveCamera(40,1,0.05,80);
 const rnd=new THREE.WebGLRenderer({antialias:true});
@@ -1178,9 +1149,13 @@ const marbleTex=()=>{const c=document.createElement('canvas');c.width=c.height=1
  for(let i=0;i<28;i++){g.strokeStyle=`rgba(${120+r()*40|0},${106+r()*30|0},${92+r()*30|0},${0.12+r()*0.3})`;g.lineWidth=0.6+r()*2.4;g.beginPath();let x=r()*1024,y=0;g.moveTo(x,y);while(y<1024){x+=(r()-0.42)*70;y+=18+r()*40;g.lineTo(x,y)}g.stroke()}
  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t};
 const marbleM=M({map:marbleTex(),roughness:0.3});
-const woodReg=[];const walnutV=M({map:woodTex('#c09f78','105,72,40',false,7),roughness:0.6});
-const walnutH=M({map:woodTex('#c09f78','105,72,40',true,11),roughness:0.6});woodReg.push([walnutV,0,false,7],[walnutH,0,true,11]);
-const oakLight=woodTex('#c9a476','92,60,30',false,23),oakHoney=woodTex('#c6a983','110,80,48',false,31);const beige=M({map:oakHoney,roughness:0.55});const beigeH=M({map:woodTex('#c6a983','110,80,48',true,37),roughness:0.55});woodReg.push([beige,1,false,31],[beigeH,1,true,37]);
+const woodReg=[];const walnutV=M({map:woodTex('#d8d0c3','140,124,104',false,7),roughness:0.6});
+const walnutH=M({map:woodTex('#d8d0c3','140,124,104',true,11),roughness:0.6});
+const nutV=M({map:woodTex('#6e4528','38,18,6',false,13),roughness:0.5}),nutH=M({map:woodTex('#6e4528','38,18,6',true,17),roughness:0.5});
+const linenTex=()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#dcd6cb';g.fillRect(0,0,512,512);let s=3;const r=()=>(s=(s*9301+49297)%233280)/233280;
+ for(let i=0;i<512;i+=2){g.fillStyle=`rgba(120,108,92,${0.03+r()*0.07})`;g.fillRect(0,i,512,1);g.fillStyle=`rgba(255,255,255,${0.03+r()*0.06})`;g.fillRect(i,0,1,512)}
+ const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1,3);return t};woodReg.push([walnutV,0,false,7],[walnutH,0,true,11]);
+const oakLight=woodTex('#c9a476','92,60,30',false,23),oakHoney=woodTex('#c6a983','110,80,48',false,31);const beige=walnutV;const beigeH=walnutH;woodReg.push([beige,1,false,31],[beigeH,1,true,37]);
 const linen=M({color:0xcdb99c,roughness:0.9});
 const cladM=M({map:oakLight,roughness:0.6}),gapM=M({color:0x2a1f17,roughness:0.95}),skirtM=M({color:0x6b4a33,roughness:0.6});
 const paint=M({color:0xe4ddd2,roughness:0.95}),floorM=M({color:0xddd6cb,roughness:0.35});
@@ -1201,7 +1176,7 @@ const glowFlat=(par,a,b,y,d0,d1,o)=>{const p=new THREE.Mesh(new THREE.PlaneGeome
 const pl=[];const plight=(par,x,y,z)=>{const p=new THREE.PointLight(0xffc77a,0,1.6,2);p.position.set(x,y,z);par.add(p);pl.push(p)};
 const movers=[];
 const drawerF=(par,a,b,y0,y1)=>{const g=new THREE.Group();par.add(g);box(g,a+0.0015,b-0.0015,y0+0.0015,y1-0.0015,0.432,0.45,doorMH);box(g,a+0.03,b-0.03,y0+0.02,y1-0.05,0.05,0.432,inner);movers.push({g,kind:'d'})};
-const doorM=M({map:woodTex('#c6a983','110,80,48',false,61),roughness:0.55}),doorMH=M({map:woodTex('#c6a983','110,80,48',true,67),roughness:0.55}),doorTV=M({color:0xd9d0c3,roughness:0.55});
+const doorM=M({map:woodTex('#d8d0c3','140,124,104',false,61),roughness:0.55}),doorMH=M({map:woodTex('#d8d0c3','140,124,104',true,67),roughness:0.55}),doorTV=M({color:0xd9d0c3,roughness:0.55});
 const door2=(par,a,b,y0,y1,dz)=>{const m=(a+b)/2;for(const [x0,x1,left] of [[a,m,true],[m,b,false]]){const g=new THREE.Group();g.position.set(left?x0:x1,0,dz);par.add(g);const w=x1-x0-0.003;const d=new THREE.Mesh(new THREE.BoxGeometry(w,y1-y0-0.003,0.018),doorM);d.castShadow=d.receiveShadow=true;d.position.set(left?w/2+0.0015:-w/2-0.0015,(y0+y1)/2,-0.009);g.add(d);movers.push({g,s:left?-1:1})}};
 const tagM=[];const tag=(par,t,p)=>{const c=document.createElement('canvas');c.width=420;c.height=120;const x=c.getContext('2d');x.fillStyle='rgba(255,253,249,.95)';x.beginPath();x.roundRect?x.roundRect(20,20,380,80,40):x.rect(20,20,380,80);x.fill();x.fillStyle='#4e4235';x.font='700 44px "IBM Plex Sans Arabic", sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,210,62);const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false}));s.scale.set(0.5,0.143,1);s.position.set(...p);s.renderOrder=9;s.visible=false;par.add(s);tagM.push(s);return s};
 
@@ -1214,7 +1189,7 @@ box(scene,XL-0.15,XL,0,H,0,ZB,paint);box(scene,XR,XR+0.15,0,H,0,ZB,paint);
 box(scene,DL-0.15,XR+0.15,0,H,DZ-0.15,DZ,paint);box(scene,DL-0.15,DL,0,H,DZ,-PT,paint);box(scene,XR,XR+0.15,0,H,DZ,-PT,paint);
 box(scene,sL-0.15,sR+0.15,0,H,-1.35,-1.2,M({color:0xc9bfb0}));box(scene,sL-0.15,sL,0,H,-1.2,-PT,paint);box(scene,sR,sR+0.15,0,H,-1.2,-PT,paint);
 const stepM=M({color:0xe3dccf,roughness:0.4});for(let i=0;i<4;i++)box(scene,sL,sR,0,0.17*(i+1),-1.2,-0.25-0.24*i,stepM);
-box(scene,1.0,1.9,2.15,2.45,DZ,DZ+0.22,white); // AC in the dining room
+box(scene,1.0,1.9,2.15,2.45,DZ+0.022,DZ+0.24,white); // AC in the dining room
 // majlis furniture
 const rug=new THREE.Mesh(new THREE.PlaneGeometry(3.0,2.2),M({color:0xd9cfc0,roughness:1}));rug.rotation.x=-Math.PI/2;rug.position.set(0.9,0.003,2.3);rug.receiveShadow=true;scene.add(rug);
 const sofa=(x0,x1,z0,z1,back)=>{box(scene,x0,x1,0.1,0.44,z0,z1,sofaM);
@@ -1229,18 +1204,17 @@ const chairM=M({color:0xd5d0c8,roughness:1});for(const z of [-2.85,-2.15,-1.45])
 
 // ---------- wall cladding (بديل شيبورد): flat off-white panels ~60 cm, thin black joints, wood panels at ends and beside openings ----------
 const clad=new THREE.Group();scene.add(clad);
-const cream=M({color:0xece7de,roughness:0.7}),woodClad=M({map:woodTex('#c09f78','105,72,40',false,41),roughness:0.6}),jointM=M({color:0x111111,roughness:0.9});woodReg.push([woodClad,0,false,41]);
+const cream=M({map:linenTex(),roughness:0.85}),woodClad=M({map:woodTex('#c09f78','105,72,40',false,41),roughness:0.6}),jointM=M({color:0x111111,roughness:0.9});woodReg.push([woodClad,0,false,41]);
 let cladWall=(g,L,holes)=>{const n=Math.max(1,Math.round(L/0.6)),p=L/n,G=0.004,JY=2.10;
  const minus=(a,b)=>{let s=[[a,b]];for(const [h0,h1] of holes){const nx=[];for(const [u0,u1] of s){if(u1<=h0||u0>=h1){nx.push([u0,u1]);continue}if(u0<h0)nx.push([u0,h0]);if(u1>h1)nx.push([h1,u1])}s=nx}return s.filter(([u0,u1])=>u1-u0>0.02)};
  for(let i=0;i<n;i++){const a=i*p,b=a+p;
-  const wood=i===0||i===n-1||holes.some(([h0,h1])=>(b>h0-p*0.5&&a<h0)||(a<h1+p*0.5&&b>h1));
+  const wood=false;
   const mat=wood?woodClad:cream;
   for(const [u0,u1] of minus(a,b)){box(g,u0,u1,0,H,0,0.004,jointM,1);box(g,u0+G,u1-G,0.045,JY-G,0.004,0.022,mat);box(g,u0+G,u1-G,JY+G,H-0.003,0.004,0.022,mat)}
   for(const [h0,h1] of holes){const u0=Math.max(a,h0),u1=Math.min(b,h1);if(u1-u0>0.02){box(g,u0,u1,oH,H,0,0.004,jointM,1);box(g,u0+G,u1-G,oH+G,H-0.003,0.004,0.022,mat)}}}};
 const cladWall0=cladWall;cladWall=(g,L,holes)=>{cladWall0(g,L,holes);const E=0.012;box(g,0,E,0,H,0.004,0.026,jointM,1);box(g,L-E,L,0,H,0.004,0.026,jointM,1);for(const [h0,h1] of holes){box(g,h0-E,h0,0,oH+E,0.004,0.026,jointM,1);box(g,h1,h1+E,0,oH+E,0.004,0.026,jointM,1);box(g,h0-E,h1+E,oH,oH+E,0.004,0.026,jointM,1)}};
 cladWall(grp(clad,XL,0,0),XR-XL,[[sL-XL,sR-XL],[oL-XL,oR-XL]]);
-cladWall(grp(clad,XL,ZB,Math.PI/2),ZB,[]);
-cladWall(grp(clad,XR,0,-Math.PI/2),ZB,[]);
+cladWall(grp(clad,DL,DZ,0),XR-0.45-DL,[]); // dining wall facing the TV partition (up to the coffee corner)
 
 // curtain box (oak, hidden LED) on the window at the end of the left wall + protection rail behind the sofa
 {const z0=3.1,z1=ZB,cbx=XL+0.022;box(scene,cbx,cbx+0.22,2.48,H,z0,z1,walnutH);box(scene,cbx+0.2,cbx+0.22,2.40,2.48,z0,z1,walnutV);
@@ -1249,34 +1223,7 @@ cladWall(grp(clad,XR,0,-Math.PI/2),ZB,[]);
  for(let zz=z0+0.02,k=0;zz<z1-0.06;zz+=0.07,k++)box(scene,cbx+0.05+(k%2)*0.025,cbx+0.07+(k%2)*0.025,0.01,2.47,zz,zz+0.075,sheer);
  for(const [a0,a1] of [[z0+0.02,z0+0.38],[z1-0.38,z1-0.02]])for(let zz=a0,k=0;zz<a1-0.04;zz+=0.06,k++)box(scene,cbx+0.11+(k%2)*0.03,cbx+0.135+(k%2)*0.03,0.01,2.47,zz,zz+0.065,drape);
  plight(scene,cbx+0.3,2.2,(z0+z1)/2);
- box(scene,XL+0.022,XL+0.04,0.80,0.88,0.5,2.9,walnutH)}
-
-// ---------- option 1: fixed TV wall in the spirit of the client's reference (flat, no fluting), on the 4.55 m wall ----------
-const optA=grp(scene,XR,0,-Math.PI/2);
-{const g=optA,uc=ZB/2,d0=0.022,HW=1.74,TOPY=H,FR=0,CT=0.61;
- const creamDoor=doorTV,oakDark=M({map:woodTex('#a9875f','85,58,32',false,53),roughness:0.6});woodReg.push([oakDark,2,false,53]);
- // full-width floating base: 5 cream doors, oak top, LED underneath
- box(g,uc-HW,uc+HW,0.20,0.58,d0,d0+0.44,inner);
- for(let k=0;k<5;k++){const u0=uc-HW+k*(2*HW)/5,u1=u0+(2*HW)/5;box(g,u0+0.002,u1-0.002,0.202,0.578,d0+0.44,d0+0.458,creamDoor)}
- box(g,uc-HW,uc+HW,0.58,CT,d0,d0+0.47,walnutH);strip(g,uc-HW+0.05,uc+HW-0.05,0.193,0.2,d0+0.38,d0+0.40);glowFlat(g,uc-HW,uc+HW,0.004,d0+0.02,d0+0.9,0.32);plight(g,uc,0.1,d0+0.5);
- // centre: soft greige panel behind the TV, LED wash from the head
- box(g,uc-0.95,uc+0.95,CT,TOPY,d0,d0+0.03,linen);strip(g,uc-0.93,uc+0.93,TOPY-0.006,TOPY,d0+0.06,d0+0.08);glowBack(g,uc-0.95,uc+0.95,TOPY,d0+0.031,0.7,0.3);
- for(const s of [-1,1]){
-  // flat oak column instead of the fluted strips (plain, darker oak)
-  const a=Math.min(uc+s*0.95,uc+s*1.25),b=Math.max(uc+s*0.95,uc+s*1.25);box(g,a,b,CT,TOPY,d0,d0+0.06,oakDark);
-  // lit open niche, oak back, 3 shelves + top, LED under every shelf
-  const lo=Math.min(uc+s*1.25,uc+s*(HW-FR)),hi=Math.max(uc+s*1.25,uc+s*(HW-FR));
-  const T2=0.018;box(g,lo,lo+T2,CT,TOPY,d0,d0+0.30,walnutV);box(g,hi-T2,hi,CT,TOPY,d0,d0+0.30,walnutV);
-  box(g,lo+T2,hi-T2,CT,TOPY,d0,d0+0.01,walnutV);box(g,lo+T2,hi-T2,TOPY-0.03,TOPY,d0+0.01,d0+0.30,walnutH);
-  for(const y of [1.10,1.55,2.00,2.40,TOPY-0.03]){if(y<TOPY-0.04)box(g,lo+T2,hi-T2,y-0.03,y,d0+0.01,d0+0.28,walnutH);strip(g,lo+T2+0.005,hi-T2-0.005,y-0.034,y-0.03,d0+0.24,d0+0.26);glowBack(g,lo+T2,hi-T2,y-0.03,d0+0.011,0.34,0.36)}
-  plight(g,(lo+hi)/2,1.4,d0+0.22);
-  const vm=[M({color:0xf1ece4,roughness:0.5}),M({color:0x8c7a66,roughness:0.5}),M({color:0xc9b79c,roughness:0.6})],green=M({color:0x6f8a5a,roughness:0.9});
-  [[CT,0.2,0],[1.10,0.14,1],[1.55,0.22,2],[2.00,0.12,0]].forEach(([y,h,i],k)=>cyl(g,0.05,0.045,h,vm[i],(lo+hi)/2+(k%2?0.07:-0.07),y,d0+0.15));
-  {const p=new THREE.Mesh(new THREE.SphereGeometry(0.09,12,10),green);p.position.set((lo+hi)/2-0.05,2.49,d0+0.15);g.add(p)}
-  for(let i=0;i<4;i++)box(g,lo+0.05+i*0.035,lo+0.08+i*0.035,1.55,1.55+0.22-i*0.015,d0+0.04,d0+0.24,M({color:[0xd8cfc0,0x8f806d,0xe9e3da,0x3b332d][i]}))}
- box(g,uc-0.725,uc+0.725,1.30-0.415,1.30+0.415,d0+0.035,d0+0.065,screenM);
- cyl(g,0.05,0.06,0.22,M({color:0xf1ece4,roughness:0.5}),uc-0.8,CT,d0+0.25);box(g,uc+0.6,uc+0.85,CT,CT+0.05,d0+0.15,d0+0.35,M({color:0x3b332d}));
- tag(g,'عرض الوحدة 3.48 م',[uc,2.62,0.35]);tag(g,'شاشة 65 بوصة',[uc,1.82,0.3])}
+ }
 
 // ---------- option 2: fixed walnut partition filling the whole 2.18 x 2.49 opening; only the TV rotates ----------
 const optB=new THREE.Group();scene.add(optB);
@@ -1285,10 +1232,12 @@ const P=(u0,u1,y0,y1,mat,z0,z1)=>box(optB,oL+u0,oL+u1,y0,y1,z0===undefined?pz0:z
 const W2=oR-oL,FT2=0.04;
 P(0,FT2,0,oH);P(W2-FT2,W2,0,oH);P(0,W2,oH-FT2,oH,walnutH);P(FT2,W2-FT2,0,0.06,darkM,pz0+0.03,pz1-0.03);
 P(FT2,W2-FT2,0.60,0.64,walnutH);P(FT2,W2-FT2,1.65,1.69,walnutH);
-// bottom: closed cabinet in the middle (doors on both faces), open voids at the sides
-const cb0=0.70,cb1=W2-0.70;P(cb0-0.02,cb0,0.06,0.60);P(cb1,cb1+0.02,0.06,0.60);P(cb0,cb1,0.06,0.08,walnutH);
-for(const [z0,z1] of [[pz1-0.018,pz1],[pz0,pz0+0.018]])P(cb0+0.002,cb1-0.002,0.082,0.598,walnutV,z0,z1);
-P(cb0+(cb1-cb0)/2-0.002,cb0+(cb1-cb0)/2+0.002,0.09,0.59,gapM,pz1,pz1+0.002);
+// bottom: two open shelves through both faces, LED under each
+P(FT2,W2-FT2,0.31,0.33,walnutH);
+for(const yt of [0.31,0.60]){strip(optB,oL+FT2+0.01,oR-FT2-0.01,yt-0.006,yt,pz1-0.04,pz1-0.02);strip(optB,oL+FT2+0.01,oR-FT2-0.01,yt-0.006,yt,pz0+0.02,pz0+0.04)}
+{const bk=[0xd8cfc0,0x8f806d,0xe9e3da,0x3b332d,0xb9ab97];for(let i=0;i<6;i++)box(optB,oL+0.15+i*0.035,oL+0.18+i*0.035,0.33,0.33+0.21-i*0.01,pc-0.1,pc+0.1,M({color:bk[i%5]}));
+ box(optB,oR-0.55,oR-0.2,0.06,0.25,pc-0.14,pc+0.14,M({color:0xb79c78,roughness:1}));box(optB,oL+0.3,oL+0.65,0.06,0.22,pc-0.14,pc+0.14,M({color:0xcfc3b1,roughness:1}));
+ cyl(optB,0.06,0.05,0.18,M({color:0x3b332d,roughness:0.5}),oR-0.45,0.33,pc)}
 // TV band: window 1.60 wide in the middle, open niches at the sides
 const tw0=(W2-1.60)/2,tw1=W2-tw0;P(tw0-0.04,tw0,0.64,1.65);P(tw1,tw1+0.04,0.64,1.65);
 // top: open grid 3 x 2 with LED in the top of every cell
@@ -1306,7 +1255,10 @@ strip(optB,oL+0.06,oR-0.06,0.055,0.06,pz1-0.035,pz1-0.03);strip(optB,oL+0.06,oR-
 const pX=oL+W2/2,pZ=pc;
 cyl(optB,0.012,0.012,0.12,black,pX,0.64,pZ);cyl(optB,0.012,0.012,0.12,black,pX,1.53,pZ);
 const spin=new THREE.Group();spin.position.set(pX,0,pZ);optB.add(spin);
-box(spin,-0.725,0.725,1.145-0.415,1.145+0.415,0.0,0.03,screenM);box(spin,-0.715,0.715,1.145-0.405,1.145+0.405,-0.022,0.0,walnutV);
+box(spin,-0.725,0.725,1.145-0.415,1.145+0.415,0.0,0.03,screenM);
+box(spin,-0.735,0.735,0.68,1.145+0.425,-0.085,0.0,walnutV);box(spin,-0.735,0.735,0.68,0.728,0.0,0.03,M({color:0x2b2b2d,roughness:1}));
+for(let x=-0.7;x<0.7;x+=0.02)box(spin,x,x+0.006,0.688,0.72,0.03,0.032,M({color:0x1a1a1a,roughness:1}),1);
+box(spin,-0.70,0.70,1.40,1.50,-0.087,-0.085,M({color:0x2b2b2d,roughness:1}));
 tag(optB,'الفتحة 2.18 × 2.49',[(oL+oR)/2,2.62,0.3]);tag(optB,'شاشة 65 بوصة',[pX,1.82,0.4]);tag(optB,'خلّي 80 سم فاضية',[pX,0.3,0.6]);
 {const m=new THREE.Mesh(new THREE.PlaneGeometry(1.6,0.8),new THREE.MeshBasicMaterial({color:0xd8a64e,transparent:true,opacity:0.3,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(pX,0.006,pz1+0.4);m.visible=false;optB.add(m);tagM.push(m)}
 
@@ -1315,42 +1267,36 @@ const cw=grp(scene,XR,DZ,-Math.PI/2),ND=0.45;
 box(cw,0,0.19,0,2.55,0,ND,paint);box(cw,3.61,3.80,0,2.55,0,ND,paint);
 box(cw,1.49,2.30,0,2.55,0,ND,paint);box(cw,1.49,2.30,0,2.55,ND,ND+0.018,beige);
 box(cw,0,3.80,2.55,H,0,ND,paint);
-const niche=(u0,u1,coffee)=>{const T=0.018,a=u0+T,b=u1-T,m=(a+b)/2;
+const niche=(u0,u1,coffee)=>{const T=0.018,a=u0+T,b=u1-T,m=(a+b)/2,UD=0.35,NB=1.52,NT=1.85;
  box(cw,u0,a,0,2.55,0,ND,beige);box(cw,b,u1,0,2.55,0,ND,beige);
  box(cw,a,b,0,0.10,0.03,ND-0.04,darkM);box(cw,a,b,0.10,0.118,0,ND-0.02,inner);box(cw,a,b,0.10,0.87,0,0.01,inner);
- box(cw,a,b,0.87,0.90,0,ND+0.01,stone);
- // open zone: light marble back, two oak shelves with LED under the front edge + LED up both sides
- box(cw,a,b,0.90,1.85,0,0.012,marbleM);
- for(const y of [1.33,1.60]){box(cw,a,b,y-0.035,y,0.012,0.27,walnutH);strip(cw,a+0.01,b-0.01,y-0.039,y-0.035,0.24,0.26);glowBack(cw,a,b,y-0.035,0.013,0.3,0.3)}
- for(const [x0,x1] of [[a,a+0.006],[b-0.006,b]])strip(cw,x0,x1,0.90,1.85,ND-0.05,ND-0.035);
- // upper cabinet: centre divider + one shelf each side
- box(cw,a,b,1.85,1.868,0,ND-0.02,inner);box(cw,a,b,1.85,2.55,0,0.01,inner);box(cw,m-0.009,m+0.009,1.868,2.55,0.01,ND-0.04,inner);box(cw,a,b,2.20,2.218,0.01,ND-0.04,inner);
- strip(cw,a+0.01,b-0.01,1.843,1.85,ND-0.06,ND-0.04);glowBack(cw,a,b,1.85,0.013,0.45,0.3);glowFlat(cw,a,b,0.902,0.012,ND,0.24);
+ // walnut worktop (inlay) + light marble splash
+ box(cw,a,b,0.87,0.90,0,ND+0.01,nutH);box(cw,a,b,0.90,NB,0,0.012,marbleM);
+ // lower: storage only — two doors, one shelf, no divider (big pots)
+ box(cw,a,b,0.48,0.498,0.01,ND-0.04,inner);door2(cw,a,b,0.10,0.87,ND);
+ // open walnut box under the upper cabinet (cups / fenjans): LED inside its head + LED under it onto the worktop
+ box(cw,a,b,NB,NB+0.03,0,UD,nutH);box(cw,a,b,NT-0.03,NT,0,UD,nutH);box(cw,a,a+0.03,NB,NT,0,UD,nutV);box(cw,b-0.03,b,NB,NT,0,UD,nutV);
+ box(cw,a+0.03,b-0.03,NB+0.03,NT-0.03,0,0.012,walnutV);
+ strip(cw,a+0.04,b-0.04,NT-0.036,NT-0.03,UD-0.05,UD-0.035);glowBack(cw,a+0.03,b-0.03,NT-0.03,0.013,0.26,0.36);glowFlat(cw,a+0.03,b-0.03,NB+0.031,0.012,UD,0.3);
+ strip(cw,a+0.02,b-0.02,NB-0.006,NB,UD-0.05,UD-0.035);glowBack(cw,a,b,NB,0.013,0.55,0.32);glowFlat(cw,a,b,0.902,0.012,ND,0.3);
+ // upper cabinet 1.85 → 2.55, depth 35
+ box(cw,a,b,NT,2.55,0,0.01,inner);box(cw,m-0.009,m+0.009,NT,2.55,0.01,UD-0.02,inner);box(cw,a,b,2.20,2.218,0.01,UD-0.02,inner);box(cw,a,b,NT,2.55,UD-0.001,UD,inner);
+ door2(cw,a,b,NT,2.55,UD+0.018);
  for(const x of [a+0.14,b-0.24])box(cw,x,x+0.1,1.04,1.11,0.012,0.02,white);
- door2(cw,a,b,1.85,2.55,ND);
- const cup=M({color:0xffffff,roughness:0.3}),vase=M({color:0x8c7a66,roughness:0.5}),glass=new THREE.MeshStandardMaterial({color:0xe8e2d6,roughness:0.1,transparent:true,opacity:0.6}),box2=M({color:0xd9cdb8,roughness:0.8});
- if(coffee){
-  // lower: two doors; inside a divider, an internal drawer for capsules on the left, a shelf for cups/trays on the right
-  box(cw,m-0.009,m+0.009,0.118,0.87,0.01,ND-0.04,inner);
-  box(cw,a+0.02,m-0.03,0.66,0.80,0.03,ND-0.07,box2);box(cw,a,m-0.009,0.48,0.498,0.01,ND-0.04,inner);box(cw,m+0.009,b,0.48,0.498,0.01,ND-0.04,inner);
-  door2(cw,a,b,0.10,0.87,ND);
-  box(cw,a+0.12,a+0.42,0.90,1.24,0.06,0.36,black);box(cw,a+0.18,a+0.36,0.96,1.10,0.36,0.37,M({color:0x9b9b9b,roughness:0.3,metalness:0.6}));cyl(cw,0.06,0.07,0.24,M({color:0x3a3a3a,roughness:0.4}),a+0.6,0.90,0.2);
-  for(let i=0;i<4;i++)cyl(cw,0.035,0.028,0.075,cup,a+0.2+i*0.1,1.33,0.12);for(let i=0;i<3;i++)cyl(cw,0.045,0.045,0.16,vase,b-0.4+i*0.13,1.60,0.12);
- }else{
-  // lower: three drawers for dates, snacks and spices
-  for(const [y0,y1] of [[0.62,0.87],[0.36,0.62],[0.10,0.36]])drawerF(cw,a,b,y0,y1);
-  for(let i=0;i<5;i++)cyl(cw,0.06,0.06,0.2,glass,a+0.15+i*0.2,0.90,0.18);for(let i=0;i<4;i++)cyl(cw,0.05,0.05,0.18,glass,a+0.2+i*0.25,1.33,0.12);for(let i=0;i<3;i++)cyl(cw,0.04,0.035,0.12,cup,b-0.5+i*0.15,1.60,0.12);
- }
- plight(cw,(a+b)/2,1.2,0.3);plight(cw,(a+b)/2,1.75,0.3)};
+ const cup=M({color:0xffffff,roughness:0.3}),glass=new THREE.MeshStandardMaterial({color:0xe8e2d6,roughness:0.1,transparent:true,opacity:0.6}),pot=M({color:0xb9b3aa,roughness:0.3,metalness:0.6}),dark=M({color:0x3a3a3a,roughness:0.4});
+ for(let i=0;i<6;i++)cyl(cw,0.032,0.026,0.065,cup,a+0.12+i*0.09,NB+0.03,0.15);for(let i=0;i<4;i++)cyl(cw,0.035,0.035,0.11,glass,b-0.42+i*0.09,NB+0.03,0.15);
+ if(coffee){box(cw,a+0.12,a+0.42,0.90,1.24,0.06,0.36,black);box(cw,a+0.18,a+0.36,0.96,1.10,0.36,0.37,M({color:0x9b9b9b,roughness:0.3,metalness:0.6}));cyl(cw,0.06,0.07,0.24,dark,a+0.6,0.90,0.2);cyl(cw,0.16,0.14,0.36,pot,b-0.28,0.90,0.22)}
+ else{cyl(cw,0.2,0.17,0.42,pot,a+0.32,0.90,0.23);cyl(cw,0.14,0.12,0.3,pot,a+0.75,0.90,0.22);cyl(cw,0.07,0.09,0.28,dark,b-0.2,0.90,0.2)}
+ plight(cw,(a+b)/2,1.2,0.3);plight(cw,(a+b)/2,1.68,0.2)};
 niche(0.19,1.49,true);niche(2.30,3.61,false);
 tag(cw,'130 سم',[0.84,2.35,0.75]);tag(cw,'131 سم',[2.955,2.35,0.75]);tag(cw,'ارتفاع 2.55',[1.9,2.35,0.75]);tag(cw,'سطح على 90 سم',[0.84,0.98,0.85]);
 
 // ---------- UI ----------
-const views={room:[[0.2,4.6,9.8],[0,1.1,0.8]],tvA:[[-0.9,1.45,2.275],[XR,1.25,2.275]],tvB:[[1.7,1.45,3.4],[pX,1.15,-0.1]],din:[[1.15,1.55,-3.7],[1.3,1.15,0]],cof:[[-0.27,1.5,-2.1],[XR,1.35,-2.1]]};
+const views={room:[[0.2,4.6,9.8],[0,1.1,0.8]],tvB:[[1.7,1.45,3.4],[pX,1.15,-0.1]],din:[[1.15,1.55,-3.7],[1.3,1.15,0]],cof:[[-0.27,1.5,-2.1],[XR,1.35,-2.1]]};
 let opt=1,from=null,to=null,tFrom=null,tTo=null,k=1;
 const capT={1:'الخيار 1 — الشاشة على الجدار',2:'الخيار 2 — بارتشن والشاشة تلف'};
 const cap=document.getElementById('cap');
-const go=v=>{const key=v==='tv'?(opt===1?'tvA':'tvB'):v;from=cam.position.clone();to=new THREE.Vector3(...views[key][0]);tFrom=ctl.target.clone();tTo=new THREE.Vector3(...views[key][1]);k=reduce?1:0;if(reduce){cam.position.copy(to);ctl.target.copy(tTo)}
+const go=v=>{const key=v==='tv'?'tvB':v;from=cam.position.clone();to=new THREE.Vector3(...views[key][0]);tFrom=ctl.target.clone();tTo=new THREE.Vector3(...views[key][1]);k=reduce?1:0;if(reduce){cam.position.copy(to);ctl.target.copy(tTo)}
  dinF.visible=v!=='cof';document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))};
 document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
 let dimsOn=false;
@@ -1375,13 +1321,13 @@ document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>
 const setWood=i=>{curWood=i;applyDoors();for(const [m,k,rot,seed] of woodReg){const [c1,c2]=WOODS[i][k];if(m.map)m.map.dispose();m.map=woodTex(c1,c2,rot,seed);m.needsUpdate=true}
  document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w==i))};
 document.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>setWood(+b.dataset.w)));
-const setOpt=o=>{opt=o;optA.visible=o===1;optB.visible=o===2;sb.hidden=o!==2;cap.textContent=capT[o];
+const setOpt=o=>{opt=o;optB.visible=true;sb.hidden=o!==2;cap.textContent=capT[o];
  document.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.o===o));refreshDims();go('tv')};
 const refreshDims=()=>tagM.forEach(t=>t.visible=dimsOn);
 document.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>setOpt(+b.dataset.o)));
 let open=0,openTo=0,night=0,nightTo=0,sp=0,spTo=0;
 sb.addEventListener('click',()=>{spTo=spTo?0:1;sb.setAttribute('aria-pressed',!!spTo);sb.textContent=spTo?'لفّ الشاشة للمجلس':'لفّ الشاشة للسفرة';if(spTo&&!reduce)go('din')});
-const ob=document.getElementById('open');ob.addEventListener('click',()=>{openTo=openTo?0:1;ob.setAttribute('aria-pressed',!!openTo);ob.textContent=openTo?'سكّر الضلف والأدراج':'افتح الضلف والأدراج';if(openTo)go('cof')});
+const ob=document.getElementById('open');ob.addEventListener('click',()=>{openTo=openTo?0:1;ob.setAttribute('aria-pressed',!!openTo);ob.textContent=openTo?'سكّر الضلف':'افتح الضلف';if(openTo)go('cof')});
 const nb=document.getElementById('night');nb.addEventListener('click',()=>{nightTo=nightTo?0:1;nb.setAttribute('aria-pressed',!!nightTo);nb.textContent=nightTo?'إضاءة النهار':'إضاءة المساء'});
 const cb=document.getElementById('clad');cb.addEventListener('click',()=>{clad.visible=!clad.visible;cb.setAttribute('aria-pressed',!clad.visible);cb.textContent=clad.visible?'شوف الجدار بدون تلبيس':'رجّع التلبيس'});
 const dm=document.getElementById('dims');if(dm)dm.addEventListener('click',()=>{dimsOn=!dimsOn;dm.setAttribute('aria-pressed',dimsOn);refreshDims()});
@@ -1389,7 +1335,7 @@ ctl.addEventListener('start',()=>{k=1;document.getElementById('hint').style.opac
 const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;rnd.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<600?55:40;cam.updateProjectionMatrix()};
 const ro=new ResizeObserver(size);ro.observe(stage);size();
 cam.position.set(...views.room[0]);ctl.target.set(...views.room[1]);
-optB.visible=false;sb.hidden=true;cap.textContent=capT[1];
+optB.visible=true;sb.hidden=false;cap.textContent='';cap.hidden=true;
 const ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
 const bgDay=new THREE.Color(0xe7e1d8),bgNight=new THREE.Color(0x3a332c);
 document.getElementById('load').remove();
@@ -1403,6 +1349,7 @@ const loop=()=>{requestAnimationFrame(loop);
  glows.forEach(([m,o])=>m.opacity=o*(0.35+0.85*night));ledM.color.setRGB(1,0.88,0.66).multiplyScalar(0.8+0.4*n);scene.background.copy(bgDay).lerp(bgNight,night);
  ctl.update();rnd.render(scene,cam)};
 loop();
+{const h=location.hash;const v=(h.match(/v=(\w+)/)||[])[1];if(v)go(v);if(h.includes('open'))ob.click();if(h.includes('night'))nb.click();if(h.includes('spin'))sb.click()}
 }
 </script>
 
