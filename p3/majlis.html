@@ -1185,6 +1185,7 @@ const H=2.71,XL=-3.1,XR=3.09,ZB=4.55,oL=0.35,oR=2.53,oH=2.49,sL=-2.9,sR=-1.9,DZ=
 box(scene,XL-0.15,XR+0.15,-0.02,0,DZ-0.15,ZB,floorM,1);
 for(const [a,b] of [[XL,sL],[sR,oL],[oR,XR]])box(scene,a,b,0,H,-PT,0,paint);
 for(const [a,b] of [[sL,sR],[oL,oR]])box(scene,a,b,oH,H,-PT,0,paint);
+const CD=0.45;box(scene,oR,XR,0,H,0,CD,paint); // column right of the TV opening (site photo)
 box(scene,XL-0.15,XL,0,H,0,ZB,paint);box(scene,XR,XR+0.15,0,H,0,ZB,paint);
 box(scene,DL-0.15,XR+0.15,0,H,DZ-0.15,DZ,paint);box(scene,DL-0.15,DL,0,H,DZ,-PT,paint);box(scene,XR,XR+0.15,0,H,DZ,-PT,paint);
 box(scene,sL-0.15,sR+0.15,0,H,-1.35,-1.2,M({color:0xc9bfb0}));box(scene,sL-0.15,sL,0,H,-1.2,-PT,paint);box(scene,sR,sR+0.15,0,H,-1.2,-PT,paint);
@@ -1210,10 +1211,10 @@ let cladWall=(g,L,holes)=>{const n=Math.max(1,Math.round(L/0.6)),p=L/n,G=0.004,J
  for(let i=0;i<n;i++){const a=i*p,b=a+p;
   const wood=false;
   const mat=wood?woodClad:cream;
-  for(const [u0,u1] of minus(a,b)){box(g,u0,u1,0,H,0,0.004,jointM,1);box(g,u0+G,u1-G,0.045,JY-G,0.004,0.022,mat);box(g,u0+G,u1-G,JY+G,H-0.003,0.004,0.022,mat)}
+  for(const [u0,u1] of minus(a,b)){box(g,u0,u1,0,H,0,0.004,jointM,1);box(g,u0+G,u1-G,0.045,H-0.003,0.004,0.022,mat)}
   for(const [h0,h1] of holes){const u0=Math.max(a,h0),u1=Math.min(b,h1);if(u1-u0>0.02){box(g,u0,u1,oH,H,0,0.004,jointM,1);box(g,u0+G,u1-G,oH+G,H-0.003,0.004,0.022,mat)}}}};
 const cladWall0=cladWall;cladWall=(g,L,holes)=>{cladWall0(g,L,holes);const E=0.012;box(g,0,E,0,H,0.004,0.026,jointM,1);box(g,L-E,L,0,H,0.004,0.026,jointM,1);for(const [h0,h1] of holes){box(g,h0-E,h0,0,oH+E,0.004,0.026,jointM,1);box(g,h1,h1+E,0,oH+E,0.004,0.026,jointM,1);box(g,h0-E,h1+E,oH,oH+E,0.004,0.026,jointM,1)}};
-cladWall(grp(clad,XL,0,0),XR-XL,[[sL-XL,sR-XL],[oL-XL,oR-XL]]);
+cladWall(grp(clad,XL,0,0),oR-XL,[[sL-XL,sR-XL],[oL-XL,oR-XL]]);cladWall(grp(clad,oR,CD,0),XR-oR,[]);cladWall(grp(clad,oR,0,-Math.PI/2),CD,[]);
 cladWall(grp(clad,DL,DZ,0),XR-0.45-DL,[]); // dining wall facing the TV partition (up to the coffee corner)
 
 // curtain box (oak, hidden LED) on the window at the end of the left wall + protection rail behind the sofa
@@ -1232,12 +1233,11 @@ const P=(u0,u1,y0,y1,mat,z0,z1)=>box(optB,oL+u0,oL+u1,y0,y1,z0===undefined?pz0:z
 const W2=oR-oL,FT2=0.04;
 P(0,FT2,0,oH);P(W2-FT2,W2,0,oH);P(0,W2,oH-FT2,oH,walnutH);P(FT2,W2-FT2,0,0.06,darkM,pz0+0.03,pz1-0.03);
 P(FT2,W2-FT2,0.60,0.64,walnutH);P(FT2,W2-FT2,1.65,1.69,walnutH);
-// bottom: two open shelves through both faces, LED under each
-P(FT2,W2-FT2,0.31,0.33,walnutH);
-for(const yt of [0.31,0.60]){strip(optB,oL+FT2+0.01,oR-FT2-0.01,yt-0.006,yt,pz1-0.04,pz1-0.02);strip(optB,oL+FT2+0.01,oR-FT2-0.01,yt-0.006,yt,pz0+0.02,pz0+0.04)}
-{const bk=[0xd8cfc0,0x8f806d,0xe9e3da,0x3b332d,0xb9ab97];for(let i=0;i<6;i++)box(optB,oL+0.15+i*0.035,oL+0.18+i*0.035,0.33,0.33+0.21-i*0.01,pc-0.1,pc+0.1,M({color:bk[i%5]}));
- box(optB,oR-0.55,oR-0.2,0.06,0.25,pc-0.14,pc+0.14,M({color:0xb79c78,roughness:1}));box(optB,oL+0.3,oL+0.65,0.06,0.22,pc-0.14,pc+0.14,M({color:0xcfc3b1,roughness:1}));
- cyl(optB,0.06,0.05,0.18,M({color:0x3b332d,roughness:0.5}),oR-0.45,0.33,pc)}
+// bottom: the same box in the middle as before — now open through both faces, one shelf in its middle, LED under its head
+const cb0=0.70,cb1=W2-0.70;P(cb0-0.02,cb0,0.06,0.60);P(cb1,cb1+0.02,0.06,0.60);P(cb0,cb1,0.06,0.08,walnutH);P(cb0,cb1,0.32,0.34,walnutH);
+for(const [z0,z1] of [[pz1-0.04,pz1-0.02],[pz0+0.02,pz0+0.04]]){strip(optB,oL+cb0+0.01,oL+cb1-0.01,0.594,0.6,z0,z1);strip(optB,oL+cb0+0.01,oL+cb1-0.01,0.314,0.32,z0,z1)}
+{const bk=[0xd8cfc0,0x8f806d,0xe9e3da,0x3b332d,0xb9ab97];for(let i=0;i<6;i++)box(optB,oL+cb0+0.06+i*0.035,oL+cb0+0.09+i*0.035,0.34,0.34+0.21-i*0.01,pc-0.1,pc+0.1,M({color:bk[i%5]}));
+ box(optB,oL+cb1-0.36,oL+cb1-0.06,0.08,0.26,pc-0.13,pc+0.13,M({color:0xb79c78,roughness:1}));cyl(optB,0.06,0.05,0.18,M({color:0x3b332d,roughness:0.5}),oL+cb1-0.18,0.34,pc)}
 // TV band: window 1.60 wide in the middle, open niches at the sides
 const tw0=(W2-1.60)/2,tw1=W2-tw0;P(tw0-0.04,tw0,0.64,1.65);P(tw1,tw1+0.04,0.64,1.65);
 // top: open grid 3 x 2 with LED in the top of every cell
