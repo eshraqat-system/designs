@@ -53,10 +53,18 @@ h2{font-size:22px;margin:0 0 14px}
 <button id="drw" aria-pressed="false">افتح الأدراج</button>
 <button id="xray" aria-pressed="false">شوف الهيكل الحديد</button>
 </div>
-<p id="xcap" hidden style="margin:4px 0 0;color:var(--muted);font-size:15px">بالأزرق: إطار حديد في البلوك اللي تحت، وإطار في البلوك اللي فوق متعلّق في سقف الخرسانة بـ٤ قوايم حديد بتعدّي من الجبس. والشاشة على ماسورة حديد بتلف على رولمانين.</p>
+<p id="xcap" hidden style="margin:4px 0 0;color:var(--muted);font-size:15px">بالأزرق: إطار حديد في البلوك اللي تحت، وإطار في البلوك اللي فوق متعلّق في سقف الخرسانة بـ٤ زوايا حديد بتعدّي من الجبس. الشاشة على ماسورة حديد بتلف على رولمانين، ومعاها مصدّ يخليها تلف نص لفة يمين ونص لفة شمال عشان السلك ميتلفّش. الكهربا والنت نازلين من السقف (الماسورة السودا).</p>
+<div class="ctl" role="group" aria-label="اقتراحات المصمم">
+<span style="align-self:center;color:var(--muted);font-size:15px">اقتراحات — جرّبها وقارن:</span>
+<button data-s="up" aria-pressed="false">تجويف منوّر فوق</button>
+<button data-s="fr" aria-pressed="false">بوكس أتخن ببرواز أسود</button>
+<button data-s="lt" aria-pressed="false">الإضاءة من البوكس نفسه</button>
+<button data-s="dr" aria-pressed="false">أدراج من الناحيتين</button>
+<button id="sall" aria-pressed="false">كل الاقتراحات</button>
+</div>
 <div class="ctl" role="group" aria-label="لف الشاشة">
-<label for="rot" style="align-self:center;color:var(--muted);font-size:15px">لفّ الشاشة:</label>
-<input id="rot" type="range" min="0" max="360" step="1" value="0" style="flex:1;min-width:160px;accent-color:#6f604f" aria-label="زاوية الشاشة">
+<label for="rot" style="align-self:center;color:var(--muted);font-size:15px">لفّ الشاشة (نص لفة يمين ونص لفة شمال):</label>
+<input id="rot" type="range" min="-180" max="180" step="1" value="0" style="flex:1;min-width:160px;accent-color:#6f604f" aria-label="زاوية الشاشة">
 <span id="rotv" style="align-self:center;min-width:42px;font-variant-numeric:tabular-nums">0°</span>
 <button data-a="0" aria-pressed="false">للناحية الأولى</button>
 <button data-a="180" aria-pressed="false">للناحية الثانية</button>
@@ -1171,26 +1179,45 @@ box(-W/2+PR,W/2-PR,0,PLN,-D/2+PR,D/2-PR,blk);                       // black rec
 const TR0=PLN+0.03,TR1=TB-0.03,RC=0.03,DW=(W-2*NS)/4;
 box(-W/2,-W/2+NS,PLN,TB,-D/2,D/2,wood);box(W/2-NS,W/2,PLN,TB,-D/2,D/2,wood);
 box(-W/2+NS,W/2-NS,PLN,TR0,-D/2,D/2,woodH);box(-W/2+NS,W/2-NS,TR1,TB,-D/2,D/2,woodH);
-const drw=[],inner=M({color:0xd9cdb9,roughness:0.8});
-for(let i=0;i<4;i++){const x0=-W/2+NS+i*DW+0.002,x1=x0+DW-0.004,g=new THREE.Group();root.add(g);
- const zf=D/2-RC;box(x0,x1,TR0+0.002,TR1-0.002,zf-0.018,zf,woodH,g);                  // face A: real drawer, no handle
- const z0=zf-0.018-0.40,z1=zf-0.018;box(x0+0.015,x1-0.015,TR0+0.01,TR0+0.022,z0,z1,inner,g);
- for(const xx of [x0+0.015,x1-0.027])box(xx,xx+0.012,TR0+0.01,TR1-0.03,z0,z1,inner,g);box(x0+0.015,x1-0.015,TR0+0.01,TR1-0.03,z0,z0+0.012,inner,g);drw.push(g);
- box(x0,x1,TR0+0.002,TR1-0.002,-D/2+RC,-D/2+RC+0.018,woodH)}                         // face B: same fronts (fixed)
+const inner=M({color:0xd9cdb9,roughness:0.8}),drOne=new THREE.Group(),drTwo=new THREE.Group();root.add(drOne,drTwo);drTwo.visible=false;
+const drw1=[],drw2=[];
+const drawer=(x0,x1,sd,depth,par,list)=>{const g=new THREE.Group();par.add(g);const zf=sd*(D/2-RC);
+ const zA=sd>0?[zf-0.018,zf]:[zf,zf+0.018];box(x0,x1,TR0+0.002,TR1-0.002,zA[0],zA[1],woodH,g);
+ const zi=sd>0?[zf-0.018-depth,zf-0.018]:[zf+0.018,zf+0.018+depth];
+ box(x0+0.015,x1-0.015,TR0+0.01,TR0+0.022,zi[0],zi[1],inner,g);for(const xx of [x0+0.015,x1-0.027])box(xx,xx+0.012,TR0+0.01,TR1-0.03,zi[0],zi[1],inner,g);
+ const zb=sd>0?zi[0]:zi[1]-0.012;box(x0+0.015,x1-0.015,TR0+0.01,TR1-0.03,zb,zb+0.012,inner,g);list.push([g,sd])};
+for(let i=0;i<4;i++){const x0=-W/2+NS+i*DW+0.002,x1=x0+DW-0.004;
+ drawer(x0,x1,1,0.40,drOne,drw1);box(x0,x1,TR0+0.002,TR1-0.002,-D/2+RC,-D/2+RC+0.018,woodH,drOne);   // base: 4 deep drawers on face A, fixed fronts on face B
+ drawer(x0,x1,1,0.19,drTwo,drw2);drawer(x0,x1,-1,0.19,drTwo,drw2)}                                // suggestion: 4 drawers on each face
 box(-W/2,-W/2+NS,TB,NZ1,-D/2,D/2,wood);box(W/2-NS,W/2,TB,NZ1,-D/2,D/2,wood);
 box(-W/2+NS,W/2-NS,TB,TB+0.004,-D/2,D/2,lin);box(-W/2+NS,W/2-NS,NZ1-0.004,NZ1,-D/2,D/2,lin);
 box(-W/2+NS,-W/2+NS+0.004,TB,NZ1,-D/2,D/2,lin);box(W/2-NS-0.004,W/2-NS,TB,NZ1,-D/2,D/2,lin);
 box(-W/2,W/2,NZ1,LZ,-D/2,D/2,woodH);                                // slab over the niche = bottom of the open band
 // ---------- upper block: hangs from the concrete slab, black shadow gap at the ceiling ----------
-box(-W/2,W/2,UZ,H-TOPB,-D/2,D/2,wood);
+const UN0=1.70,UN1=1.90;
+box(-W/2,W/2,UZ,UN0,-D/2,D/2,woodH);box(-W/2,W/2,UN1,H-TOPB,-D/2,D/2,wood);
+box(-W/2,-W/2+NS,UN0,UN1,-D/2,D/2,wood);box(W/2-NS,W/2,UN0,UN1,-D/2,D/2,wood);
+const upFill=box(-W/2+NS,W/2-NS,UN0,UN1,-D/2,D/2,wood);
+const upN=new THREE.Group();root.add(upN);upN.visible=false;                        // suggestion: second lit niche up top
+box(-W/2+NS,W/2-NS,UN0,UN0+0.004,-D/2,D/2,lin,upN);box(-W/2+NS,W/2-NS,UN1-0.004,UN1,-D/2,D/2,lin,upN);
+box(-W/2+NS,-W/2+NS+0.004,UN0,UN1,-D/2,D/2,lin,upN);box(W/2-NS-0.004,W/2-NS,UN0,UN1,-D/2,D/2,lin,upN);
+for(const z of [D/2-0.035,-D/2+0.023])box(-W/2+NS+0.02,W/2-NS-0.02,UN1-0.01,UN1-0.004,z,z+0.012,ledM,upN);
+[[-0.55,0.13,0],[-0.42,0.09,2],[0.1,0.05,1],[0.45,0.15,1],[0.58,0.1,0]].forEach(([x,h,m])=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.04,h,24),[M({color:0xf1ece4,roughness:0.5}),M({color:0x9d8a70,roughness:0.6}),M({color:0x3b332d,roughness:0.5})][m]);c.position.set(x,UN0+0.004+h/2,0);c.castShadow=true;upN.add(c)});
+box(-0.2,0.05,UN0+0.004,UN0+0.04,-0.1,0.1,M({color:0x8e7a63,roughness:0.8}),upN);
 box(-W/2+TOPR,W/2-TOPR,H-TOPB,H,-D/2+TOPR,D/2-TOPR,blk);
-jl(-0.0015,0.0015,UZ,H-TOPB);
+jl(-0.0015,0.0015,UN1,H-TOPB);
 // LED: under the upper block onto the TV, niche ceiling, plinth onto the floor, top gap onto the ceiling
-for(const z of [D/2-0.035,-D/2+0.023]){led(-W/2+0.03,W/2-0.03,UZ-0.006,UZ,z,z+0.012);led(-W/2+NS+0.02,W/2-NS-0.02,NZ1-0.01,NZ1-0.004,z,z+0.012)}
+const lgA=new THREE.Group();root.add(lgA);
+for(const z of [D/2-0.035,-D/2+0.023]){box(-W/2+0.03,W/2-0.03,UZ-0.006,UZ,z,z+0.012,ledM,lgA);led(-W/2+NS+0.02,W/2-NS-0.02,NZ1-0.01,NZ1-0.004,z,z+0.012)}
 for(const z of [D/2-PR-0.012,-D/2+PR+0.002])led(-W/2+PR+0.03,W/2-PR-0.03,0.004,0.012,z,z+0.01);
 for(const z of [D/2-TOPR-0.012,-D/2+TOPR+0.002])led(-W/2+TOPR+0.03,W/2-TOPR-0.03,H-TOPB,H-TOPB+0.006,z,z+0.01);
 for(const x of [-0.45,0,0.45]){const p=new THREE.PointLight(0xffc77a,0,0.8,2);p.position.set(x,NZ1-0.05,0);root.add(p);plights.push(p)}
-for(const z of [0.3,-0.3])for(const x of [-0.45,0.45]){const p=new THREE.PointLight(0xffc77a,0,1.0,2);p.position.set(x,UZ-0.05,z);root.add(p);plights.push(p)}
+for(const z of [0.3,-0.3])for(const x of [-0.45,0.45]){const p=new THREE.PointLight(0xffc77a,0,1.0,2);p.position.set(x,UZ-0.05,z);p.userData.on=()=>!sg.lt;root.add(p);plights.push(p)}
+for(const y of [UZ-0.012,LZ+0.008])for(const x of [-0.45,0.45]){const p=new THREE.PointLight(0xffc77a,0,0.9,2);p.position.set(x,y,0);p.userData.on=()=>sg.lt;root.add(p);plights.push(p)}
+for(const x of [-0.45,0,0.45]){const p=new THREE.PointLight(0xffc77a,0,0.8,2);p.position.set(x,UN1-0.05,0);p.userData.on=()=>sg.up;root.add(p);plights.push(p)}
+const sg={up:false,fr:false,lt:false,dr:false};
+// kids lock: index plunger knob on the slab, pin drops into the box at 0° and 180°
+{const k=new THREE.Mesh(new THREE.CylinderGeometry(0.014,0.014,0.014,20),blk);k.position.set(0.3,LZ+0.007,0.21);root.add(k)}
 // niche contents: soundbar + a few pieces
 box(-0.32,0.32,TB+0.004,TB+0.074,-0.05,0.05,M({color:0x222222,roughness:0.5}));
 const deco=[M({color:0xf1ece4,roughness:0.5}),M({color:0x9d8a70,roughness:0.6}),M({color:0x3b332d,roughness:0.5})];
@@ -1208,14 +1235,20 @@ const tv=new THREE.Group();root.add(tv);
 const scr=(()=>{const c=document.createElement('canvas');c.width=512;c.height=296;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,512,296);gr.addColorStop(0,'#1b2430');gr.addColorStop(0.55,'#3a3f4a');gr.addColorStop(1,'#141619');g.fillStyle=gr;g.fillRect(0,0,512,296);
  g.fillStyle='rgba(255,255,255,.06)';g.beginPath();g.moveTo(0,0);g.lineTo(300,0);g.lineTo(140,296);g.lineTo(0,296);g.fill();const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t})();
 const screenM=M({map:scr,roughness:0.15,emissive:0xffffff,emissiveMap:scr,emissiveIntensity:0.15});
-// the TV sits in a wood box that turns with it (box 149 wide → corner radius ~75, 5 cm clear each side)
-const BW=TVW+0.042,BH=TVH+0.053,BD=0.14,BY0=LZ+0.04,BT=0.018,tz=BD/2-0.008,ty=BY0+0.0265;
-const bx=(x0,x1,y0,y1,z0,z1,m)=>box(x0,x1,y0,y1,z0,z1,m,tv);
-bx(-BW/2,BW/2,BY0,BY0+BT,-BD/2,BD/2,woodH);bx(-BW/2,BW/2,BY0+BH-BT,BY0+BH,-BD/2,BD/2,woodH);
-bx(-BW/2,-BW/2+BT,BY0+BT,BY0+BH-BT,-BD/2,BD/2,wood);bx(BW/2-BT,BW/2,BY0+BT,BY0+BH-BT,-BD/2,BD/2,wood);
-bx(-BW/2+BT,BW/2-BT,BY0+BT,BY0+BH-BT,-BD/2,-BD/2+BT,wood);                              // closed wood back
-bx(-TVW/2,TVW/2,ty,ty+TVH,tz-TVD,tz-0.004,M({color:0x111111,roughness:0.4}));
-bx(-TVW/2+0.008,TVW/2-0.008,ty+0.008,ty+TVH-0.008,tz-0.004,tz,screenM);
+// the TV sits in a wood box that turns with it; vent slots top+bottom, back panel comes off for service
+const BD=0.14,tz=BD/2-0.008,ty=LZ+0.0665;
+box(-TVW/2,TVW/2,ty,ty+TVH,tz-TVD,tz-0.004,M({color:0x111111,roughness:0.4}),tv);
+box(-TVW/2+0.008,TVW/2-0.008,ty+0.008,ty+TVH-0.008,tz-0.004,tz,screenM,tv);
+const makeBox=(st,rv)=>{const g=new THREE.Group(),lb=new THREE.Group();tv.add(g);g.add(lb);lb.visible=false;
+ const hw=TVW/2+rv+st,y0=ty-rv-st,y1=ty+TVH+rv+st,b=(a,b2,c,d,e,f,m,p)=>box(a,b2,c,d,e,f,m,p||g);
+ b(-hw,hw,y0,y0+st,-BD/2,BD/2,woodH);b(-hw,hw,y1-st,y1,-BD/2,BD/2,woodH);
+ b(-hw,-hw+st,y0+st,y1-st,-BD/2,BD/2,wood);b(hw-st,hw,y0+st,y1-st,-BD/2,BD/2,wood);
+ b(-hw+st,hw-st,y0+st,y1-st,-BD/2,-BD/2+0.018,wood);
+ if(rv>0)b(-TVW/2-rv,TVW/2+rv,ty-rv,ty+TVH+rv,tz-TVD-0.01,tz-0.006,blk);                   // 1 cm black reveal round the screen
+ for(const k of [-0.45,-0.15,0.15,0.45])for(const y of [y1,y0-0.001])b(k-0.12,k+0.12,y,y+0.001,-0.025,0.005,blk);   // vent slots
+ for(const y of [y1,y0-0.006])b(-hw+0.06,hw-0.06,y,y+0.006,-0.03,0.03,ledM,lb);           // LED on the box itself (suggestion)
+ return {g,lb}};
+const boxA=makeBox(0.018,0),boxB=makeBox(0.035,0.01);boxB.g.visible=false;             // B: 3.5 cm sides + black reveal, 154 wide → radius ~77 < 80
 
 // ---------- steel structure (shown with "شوف الهيكل") ----------
 const stG=new THREE.Group();stG.visible=false;root.add(stG);
@@ -1231,6 +1264,7 @@ for(const x of [-XP,XP])for(const z of [-ZP,ZP])bar(x-0.07,x+0.07,SLAB-0.01,SLAB
 const slab=box(-1.6,1.6,SLAB,SLAB+0.15,-1.0,1.0,M({color:0x9c9a95,roughness:1,transparent:true,opacity:0.55}),stG);
 {const c=new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.025,UZ-LZ+0.16,20),steelX);c.position.set(0,(LZ+UZ)/2,0);stG.add(c)}
 for(const y of [LZ-0.06,UZ+0.04]){const b=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.04,24),blk);b.position.set(0,y,0);stG.add(b)}  // bearings
+{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,SLAB-UZ,12),M({color:0x222222}));c.position.set(0.07,(SLAB+UZ)/2,0.07);stG.add(c)}   // cables down from the ceiling
 
 // ---------- views / controls ----------
 const views={persp:[[-2.9,1.6,4.9],[0,1.4,0]],A:[[0,1.4,5.2],[0,1.4,0]],B:[[0.3,1.4,-5.2],[0,1.4,0]],niche:[[-1.1,0.95,2.3],[0,0.32,0.1]],struct:[[-3.0,1.3,3.9],[0,1.75,0]]};
@@ -1240,6 +1274,11 @@ const go=v=>{from=cam.position.clone();to=new THREE.Vector3(...views[v][0]);tFro
 document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
 let ang=0,angTo=0,night=0,nightTo=0,dOpen=0,dTo=0;
 const db=document.getElementById('drw');db.addEventListener('click',()=>{dTo=dTo?0:1;db.setAttribute('aria-pressed',!!dTo);db.textContent=dTo?'اقفل الأدراج':'افتح الأدراج';if(dTo)go('niche')});
+const sa=document.getElementById('sall');
+const apply=()=>{upN.visible=sg.up;upFill.visible=!sg.up;boxA.g.visible=!sg.fr;boxB.g.visible=sg.fr;boxA.lb.visible=boxB.lb.visible=sg.lt;lgA.visible=!sg.lt;drOne.visible=!sg.dr;drTwo.visible=sg.dr;
+ document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',sg[b.dataset.s]));sa.setAttribute('aria-pressed',Object.values(sg).every(x=>x))};
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{sg[b.dataset.s]=!sg[b.dataset.s];apply()}));
+sa.addEventListener('click',()=>{const v=!Object.values(sg).every(x=>x);for(const k in sg)sg[k]=v;apply()});
 const rng=document.getElementById('rot'),rv=document.getElementById('rotv');
 const setAng=(a,fromSlider)=>{angTo=a;if(!fromSlider)rng.value=a;rv.textContent=Math.round(a)+'°'};
 rng.addEventListener('input',()=>setAng(+rng.value,true));
@@ -1261,14 +1300,14 @@ const loop=()=>{requestAnimationFrame(loop);
  if(ang!==angTo){const d=angTo-ang;ang=reduce||Math.abs(d)<0.5?angTo:ang+d*0.08}
  tv.rotation.y=ang*Math.PI/180;
  if(dOpen!==dTo){dOpen+=Math.sign(dTo-dOpen)*(reduce?1:0.05);dOpen=Math.max(0,Math.min(1,dOpen))}
- drw.forEach((g,i)=>g.position.z=0.3*Math.max(0,Math.min(1,dOpen*1.9-i*0.3)));
+ {const L=(sg.dr?drw2:drw1).filter(d=>d[1]>0),k=sg.dr?0.16:0.3;L.forEach(([g],i)=>g.position.z=k*Math.max(0,Math.min(1,dOpen*1.9-i*0.3)))}
  if(night!==nightTo){night+=Math.sign(nightTo-night)*(reduce?1:0.04);night=Math.max(0,Math.min(1,night))}
- hemi.intensity=0.75-0.45*night;sun.intensity=0.7-0.55*night;plights.forEach(p=>p.intensity=0.1+1.4*night);glows.forEach(m=>m.opacity=0.1+0.9*night);
+ hemi.intensity=0.75-0.45*night;sun.intensity=0.7-0.55*night;plights.forEach(p=>p.intensity=(p.userData.on&&!p.userData.on()?0:1)*(0.1+1.4*night));glows.forEach(m=>m.opacity=0.1+0.9*night);
  ledM.color.setRGB(1,0.85,0.63).multiplyScalar(0.8+0.6*night);screenM.emissiveIntensity=0.15+0.35*night;scene.background.copy(bgDay).lerp(bgNight,night);
  const c=cam.position;wallL.visible=c.x>-3.1;wallR.visible=c.x<3.1;
  ctl.update();rnd.render(scene,cam)};
 loop();
-{const h=location.hash;if(h.includes('night'))nb.click();const v=(h.match(/v=(\w+)/)||[])[1];if(views[v])go(v);const a=(h.match(/a=(\d+)/)||[])[1];if(a)setAng(+a);if(h.includes('xray'))setX(true);if(h.includes('open'))db.click()}
+{const h=location.hash;if(h.includes('night'))nb.click();const v=(h.match(/v=(\w+)/)||[])[1];if(views[v])go(v);const a=(h.match(/a=(-?\d+)/)||[])[1];if(a)setAng(+a);if(h.includes('xray'))setX(true);if(h.includes('sug'))sa.click();if(h.includes('open'))db.click()}
 }
 
 </script>
