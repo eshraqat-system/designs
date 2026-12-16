@@ -60,6 +60,8 @@ h2{font-size:22px;margin:0 0 14px}
 <button data-s="fr" aria-pressed="false">بوكس أتخن ببرواز أسود</button>
 <button data-s="lt" aria-pressed="false">الإضاءة من البوكس نفسه</button>
 <button data-s="dr" aria-pressed="false">أدراج من الناحيتين</button>
+<button data-s="dk" aria-pressed="false">تجويف أسود</button>
+<button data-s="pn" aria-pressed="false">برواز غاطس حوالين الشاشة</button>
 <button id="sall" aria-pressed="false">كل الاقتراحات</button>
 </div>
 <div class="ctl" role="group" aria-label="لف الشاشة">
@@ -1192,7 +1194,14 @@ for(let i=0;i<4;i++){const x0=-W/2+NS+i*DW+0.002,x1=x0+DW-0.004;
 box(-W/2,-W/2+NS,TB,NZ1,-D/2,D/2,wood);box(W/2-NS,W/2,TB,NZ1,-D/2,D/2,wood);
 box(-W/2+NS,W/2-NS,TB,TB+0.004,-D/2,D/2,lin);box(-W/2+NS,W/2-NS,NZ1-0.004,NZ1,-D/2,D/2,lin);
 box(-W/2+NS,-W/2+NS+0.004,TB,NZ1,-D/2,D/2,lin);box(W/2-NS-0.004,W/2-NS,TB,NZ1,-D/2,D/2,lin);
-box(-W/2,W/2,NZ1,LZ,-D/2,D/2,woodH);                                // slab over the niche = bottom of the open band
+box(-W/2,W/2,NZ1,LZ,-D/2,D/2,woodH);
+// suggestion (from the reference): dark niche lining
+const dkM=M({color:0x151210,roughness:0.7}),dkG=new THREE.Group();root.add(dkG);dkG.visible=false;
+const ZE=D/2+0.0005;box(-W/2+NS,W/2-NS,TB-0.0005,TB+0.0055,-ZE,ZE,dkM,dkG);box(-W/2+NS,W/2-NS,NZ1-0.0055,NZ1+0.0005,-ZE,ZE,dkM,dkG);
+box(-W/2+NS-0.0005,-W/2+NS+0.0055,TB,NZ1,-ZE,ZE,dkM,dkG);box(W/2-NS-0.0055,W/2-NS+0.0005,TB,NZ1,-ZE,ZE,dkM,dkG);box(-W/2+NS,W/2-NS,TB,NZ1,-0.009,0.009,dkM,dkG);   // dark back in the middle → 2 dark niches, one per face
+// suggestion (from the reference): recessed-panel outline — groove at x ±70 from the drawers up to 164, closing over the TV
+const pnG=new THREE.Group();root.add(pnG);pnG.visible=false;const PT=2.02,gw=0.005;
+for(const z of [D/2,-D/2-0.003]){for(const x of [-0.70,0.70]){box(x-gw,x+gw,NZ1,LZ,z,z+0.003,blk,pnG);box(x-gw,x+gw,UZ,PT,z,z+0.003,blk,pnG)}box(-0.70-gw,0.70+gw,PT-gw,PT+gw,z,z+0.003,blk,pnG)}                                // slab over the niche = bottom of the open band
 // ---------- upper block: hangs from the concrete slab, black shadow gap at the ceiling ----------
 const UN0=1.70,UN1=1.90;
 box(-W/2,W/2,UZ,UN0,-D/2,D/2,woodH);box(-W/2,W/2,UN1,H-TOPB,-D/2,D/2,wood);
@@ -1215,13 +1224,13 @@ for(const x of [-0.45,0,0.45]){const p=new THREE.PointLight(0xffc77a,0,0.8,2);p.
 for(const z of [0.3,-0.3])for(const x of [-0.45,0.45]){const p=new THREE.PointLight(0xffc77a,0,1.0,2);p.position.set(x,UZ-0.05,z);p.userData.on=()=>!sg.lt;root.add(p);plights.push(p)}
 for(const y of [UZ-0.012,LZ+0.008])for(const x of [-0.45,0.45]){const p=new THREE.PointLight(0xffc77a,0,0.9,2);p.position.set(x,y,0);p.userData.on=()=>sg.lt;root.add(p);plights.push(p)}
 for(const x of [-0.45,0,0.45]){const p=new THREE.PointLight(0xffc77a,0,0.8,2);p.position.set(x,UN1-0.05,0);p.userData.on=()=>sg.up;root.add(p);plights.push(p)}
-const sg={up:false,fr:false,lt:false,dr:false};
+const sg={up:false,fr:false,lt:false,dr:false,dk:false,pn:false};
 // kids lock: index plunger knob on the slab, pin drops into the box at 0° and 180°
 {const k=new THREE.Mesh(new THREE.CylinderGeometry(0.014,0.014,0.014,20),blk);k.position.set(0.3,LZ+0.007,0.21);root.add(k)}
 // niche contents: soundbar + a few pieces
-box(-0.32,0.32,TB+0.004,TB+0.074,-0.05,0.05,M({color:0x222222,roughness:0.5}));
+box(-0.32,0.32,TB+0.004,TB+0.074,0.04,0.14,M({color:0x222222,roughness:0.5}));
 const deco=[M({color:0xf1ece4,roughness:0.5}),M({color:0x9d8a70,roughness:0.6}),M({color:0x3b332d,roughness:0.5})];
-[[-0.6,0.12,0],[-0.5,0.08,1],[0.52,0.14,2],[0.62,0.09,0]].forEach(([x,h,m])=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.04,h,24),deco[m]);c.position.set(x,TB+0.004+h/2,0.05);c.castShadow=true;root.add(c)});
+[[-0.6,0.12,0],[-0.5,0.08,1],[0.52,0.14,2],[0.62,0.09,0]].forEach(([x,h,m])=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.04,h,24),deco[m]);c.position.set(x,TB+0.004+h/2,0.1);c.castShadow=true;root.add(c)});
 // glows (floor + ceiling)
 const glowTex=(()=>{const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,64);gr.addColorStop(0,'rgba(255,195,120,1)');gr.addColorStop(0.35,'rgba(255,190,110,.35)');gr.addColorStop(1,'rgba(255,180,100,0)');g.fillStyle=gr;g.fillRect(0,0,256,64);
  const e=g.createLinearGradient(0,0,256,0);e.addColorStop(0,'rgba(0,0,0,1)');e.addColorStop(0.08,'rgba(0,0,0,0)');e.addColorStop(0.92,'rgba(0,0,0,0)');e.addColorStop(1,'rgba(0,0,0,1)');g.globalCompositeOperation='destination-out';g.fillStyle=e;g.fillRect(0,0,256,64);return new THREE.CanvasTexture(c)})();
@@ -1275,7 +1284,7 @@ document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>
 let ang=0,angTo=0,night=0,nightTo=0,dOpen=0,dTo=0;
 const db=document.getElementById('drw');db.addEventListener('click',()=>{dTo=dTo?0:1;db.setAttribute('aria-pressed',!!dTo);db.textContent=dTo?'اقفل الأدراج':'افتح الأدراج';if(dTo)go('niche')});
 const sa=document.getElementById('sall');
-const apply=()=>{upN.visible=sg.up;upFill.visible=!sg.up;boxA.g.visible=!sg.fr;boxB.g.visible=sg.fr;boxA.lb.visible=boxB.lb.visible=sg.lt;lgA.visible=!sg.lt;drOne.visible=!sg.dr;drTwo.visible=sg.dr;
+const apply=()=>{upN.visible=sg.up;upFill.visible=!sg.up;boxA.g.visible=!sg.fr;boxB.g.visible=sg.fr;boxA.lb.visible=boxB.lb.visible=sg.lt;lgA.visible=!sg.lt;drOne.visible=!sg.dr;drTwo.visible=sg.dr;dkG.visible=sg.dk;pnG.visible=sg.pn;
  document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',sg[b.dataset.s]));sa.setAttribute('aria-pressed',Object.values(sg).every(x=>x))};
 document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{sg[b.dataset.s]=!sg[b.dataset.s];apply()}));
 sa.addEventListener('click',()=>{const v=!Object.values(sg).every(x=>x);for(const k in sg)sg[k]=v;apply()});
@@ -1307,7 +1316,7 @@ const loop=()=>{requestAnimationFrame(loop);
  const c=cam.position;wallL.visible=c.x>-3.1;wallR.visible=c.x<3.1;
  ctl.update();rnd.render(scene,cam)};
 loop();
-{const h=location.hash;if(h.includes('night'))nb.click();const v=(h.match(/v=(\w+)/)||[])[1];if(views[v])go(v);const a=(h.match(/a=(-?\d+)/)||[])[1];if(a)setAng(+a);if(h.includes('xray'))setX(true);if(h.includes('sug'))sa.click();if(h.includes('open'))db.click()}
+{const h=location.hash;if(h.includes('night'))nb.click();const v=(h.match(/v=(\w+)/)||[])[1];if(views[v])go(v);const a=(h.match(/a=(-?\d+)/)||[])[1];if(a)setAng(+a);if(h.includes('xray'))setX(true);if(h.includes('sug'))sa.click();{const t=(h.match(/s=([a-z.]+)/)||[])[1];if(t){t.split('.').forEach(k=>{if(k in sg)sg[k]=true});apply()}}if(h.includes('open'))db.click()}
 }
 
 </script>
