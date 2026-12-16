@@ -39,7 +39,7 @@ h2{font-size:22px;margin:0 0 14px}
 <header class="band" style="padding-bottom:16px">
 <a href="index.html" style="display:inline-block;margin-bottom:10px;color:#6f604f;font-size:15px;text-decoration:none">→ كل التصاميم</a>
 <h1>بارتشن الشاشة الدوارة</h1>
-<p class="lead">تصميم مبدئي — شاشة 65 بوصة تلف 360° في فراغ مفتوح بين بلوكين خشب. حرّكه بيدك ولفّ الشاشة</p>
+<p class="lead">تصميم مبدئي — شاشة 65 بوصة في بوكس خشب يلف 360° في فراغ مفتوح بين بلوكين خشب. حرّكه بيدك ولفّ الشاشة</p>
 </header>
 <main class="band" style="padding-top:0">
 <div class="stage" id="stage"><div class="load" id="load">جاري تجهيز التصميم…</div><div class="hint" id="hint">اسحب عشان تلفّ التصميم، وقرّب بإصبعين</div></div>
@@ -1167,14 +1167,16 @@ const tabM=M({color:0xe1dbd1,roughness:0.4});box(-0.9,0.9,0.72,0.76,-3.3,-2.4,ta
 
 // ---------- lower block: plinth + built-in table + lit niche ----------
 box(-W/2+PR,W/2-PR,0,PLN,-D/2+PR,D/2-PR,blk);                       // black recessed plinth (floats)
-box(-W/2,W/2,PLN,TB,-D/2+0.02,D/2-0.02,woodH);                      // built-in table carcass, flush with the block
-// push-open drawers, no handles: 2 per face (80 wide), each 22 deep
+// table: wood frame (sides 10 = in line with the niche posts, rails 3) — 4 push-open drawers set 3 cm back inside it
+const TR0=PLN+0.03,TR1=TB-0.03,RC=0.03,DW=(W-2*NS)/4;
+box(-W/2,-W/2+NS,PLN,TB,-D/2,D/2,wood);box(W/2-NS,W/2,PLN,TB,-D/2,D/2,wood);
+box(-W/2+NS,W/2-NS,PLN,TR0,-D/2,D/2,woodH);box(-W/2+NS,W/2-NS,TR1,TB,-D/2,D/2,woodH);
 const drw=[],inner=M({color:0xd9cdb9,roughness:0.8});
-for(const s of [1,-1])for(const [x0,x1] of [[-W/2+0.002,-0.002],[0.002,W/2-0.002]]){const g=new THREE.Group();root.add(g);
- box(x0,x1,PLN+0.003,TB-0.003,s>0?D/2-0.018:-D/2,s>0?D/2:-D/2+0.018,woodH,g);
- const zi=s>0?[D/2-0.22,D/2-0.018]:[-D/2+0.018,-D/2+0.22];box(x0+0.02,x1-0.02,PLN+0.02,PLN+0.032,zi[0],zi[1],inner,g);
- for(const xx of [x0+0.02,x1-0.032])box(xx,xx+0.012,PLN+0.02,TB-0.04,zi[0],zi[1],inner,g);
- box(x0+0.02,x1-0.02,PLN+0.02,TB-0.04,s>0?zi[0]:zi[1]-0.012,s>0?zi[0]+0.012:zi[1],inner,g);drw.push([g,s])}
+for(let i=0;i<4;i++){const x0=-W/2+NS+i*DW+0.002,x1=x0+DW-0.004,g=new THREE.Group();root.add(g);
+ const zf=D/2-RC;box(x0,x1,TR0+0.002,TR1-0.002,zf-0.018,zf,woodH,g);                  // face A: real drawer, no handle
+ const z0=zf-0.018-0.40,z1=zf-0.018;box(x0+0.015,x1-0.015,TR0+0.01,TR0+0.022,z0,z1,inner,g);
+ for(const xx of [x0+0.015,x1-0.027])box(xx,xx+0.012,TR0+0.01,TR1-0.03,z0,z1,inner,g);box(x0+0.015,x1-0.015,TR0+0.01,TR1-0.03,z0,z0+0.012,inner,g);drw.push(g);
+ box(x0,x1,TR0+0.002,TR1-0.002,-D/2+RC,-D/2+RC+0.018,woodH)}                         // face B: same fronts (fixed)
 box(-W/2,-W/2+NS,TB,NZ1,-D/2,D/2,wood);box(W/2-NS,W/2,TB,NZ1,-D/2,D/2,wood);
 box(-W/2+NS,W/2-NS,TB,TB+0.004,-D/2,D/2,lin);box(-W/2+NS,W/2-NS,NZ1-0.004,NZ1,-D/2,D/2,lin);
 box(-W/2+NS,-W/2+NS+0.004,TB,NZ1,-D/2,D/2,lin);box(W/2-NS-0.004,W/2-NS,TB,NZ1,-D/2,D/2,lin);
@@ -1206,10 +1208,14 @@ const tv=new THREE.Group();root.add(tv);
 const scr=(()=>{const c=document.createElement('canvas');c.width=512;c.height=296;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,512,296);gr.addColorStop(0,'#1b2430');gr.addColorStop(0.55,'#3a3f4a');gr.addColorStop(1,'#141619');g.fillStyle=gr;g.fillRect(0,0,512,296);
  g.fillStyle='rgba(255,255,255,.06)';g.beginPath();g.moveTo(0,0);g.lineTo(300,0);g.lineTo(140,296);g.lineTo(0,296);g.fill();const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t})();
 const screenM=M({map:scr,roughness:0.15,emissive:0xffffff,emissiveMap:scr,emissiveIntensity:0.15});
-box(-TVW/2,TVW/2,TVZ0,TVZ0+TVH,FO-TVD,FO-0.004,M({color:0x111111,roughness:0.4}),tv);
-box(-TVW/2+0.008,TVW/2-0.008,TVZ0+0.008,TVZ0+TVH-0.008,FO-0.004,FO,screenM,tv);
-box(-TVW/2+0.005,TVW/2-0.005,TVZ0+0.005,TVZ0+TVH-0.005,FO-TVD-0.023,FO-TVD,woodH,tv);   // wood back cover turning with it
-box(-0.1,0.1,TVZ0+0.25,TVZ0+0.5,-0.01,FO-TVD-0.023,steel,tv);                          // VESA arm to the pole
+// the TV sits in a wood box that turns with it (box 149 wide → corner radius ~75, 5 cm clear each side)
+const BW=TVW+0.042,BH=TVH+0.053,BD=0.14,BY0=LZ+0.04,BT=0.018,tz=BD/2-0.008,ty=BY0+0.0265;
+const bx=(x0,x1,y0,y1,z0,z1,m)=>box(x0,x1,y0,y1,z0,z1,m,tv);
+bx(-BW/2,BW/2,BY0,BY0+BT,-BD/2,BD/2,woodH);bx(-BW/2,BW/2,BY0+BH-BT,BY0+BH,-BD/2,BD/2,woodH);
+bx(-BW/2,-BW/2+BT,BY0+BT,BY0+BH-BT,-BD/2,BD/2,wood);bx(BW/2-BT,BW/2,BY0+BT,BY0+BH-BT,-BD/2,BD/2,wood);
+bx(-BW/2+BT,BW/2-BT,BY0+BT,BY0+BH-BT,-BD/2,-BD/2+BT,wood);                              // closed wood back
+bx(-TVW/2,TVW/2,ty,ty+TVH,tz-TVD,tz-0.004,M({color:0x111111,roughness:0.4}));
+bx(-TVW/2+0.008,TVW/2-0.008,ty+0.008,ty+TVH-0.008,tz-0.004,tz,screenM);
 
 // ---------- steel structure (shown with "شوف الهيكل") ----------
 const stG=new THREE.Group();stG.visible=false;root.add(stG);
@@ -1255,7 +1261,7 @@ const loop=()=>{requestAnimationFrame(loop);
  if(ang!==angTo){const d=angTo-ang;ang=reduce||Math.abs(d)<0.5?angTo:ang+d*0.08}
  tv.rotation.y=ang*Math.PI/180;
  if(dOpen!==dTo){dOpen+=Math.sign(dTo-dOpen)*(reduce?1:0.05);dOpen=Math.max(0,Math.min(1,dOpen))}
- drw.forEach(([g,s],i)=>g.position.z=s>0&&i===0?0.18*s*dOpen:(s>0?0.18*s*Math.max(0,dOpen*1.6-0.6):0));
+ drw.forEach((g,i)=>g.position.z=0.3*Math.max(0,Math.min(1,dOpen*1.9-i*0.3)));
  if(night!==nightTo){night+=Math.sign(nightTo-night)*(reduce?1:0.04);night=Math.max(0,Math.min(1,night))}
  hemi.intensity=0.75-0.45*night;sun.intensity=0.7-0.55*night;plights.forEach(p=>p.intensity=0.1+1.4*night);glows.forEach(m=>m.opacity=0.1+0.9*night);
  ledM.color.setRGB(1,0.85,0.63).multiplyScalar(0.8+0.6*night);screenM.emissiveIntensity=0.15+0.35*night;scene.background.copy(bgDay).lerp(bgNight,night);
