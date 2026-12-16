@@ -39,7 +39,7 @@ h2{font-size:22px;margin:0 0 14px}
 <header class="band" style="padding-bottom:16px">
 <a href="index.html" style="display:inline-block;margin-bottom:10px;color:#6f604f;font-size:15px;text-decoration:none">→ كل التصاميم</a>
 <h1>بارتشن الشاشة الدوارة</h1>
-<p class="lead">تصميم مبدئي — حرّكه بيدك، ولفّ الشاشة وشوفها من الناحيتين</p>
+<p class="lead">تصميم مبدئي — شاشة 65 بوصة تلف 360° في فراغ مفتوح بين بلوكين خشب. حرّكه بيدك ولفّ الشاشة</p>
 </header>
 <main class="band" style="padding-top:0">
 <div class="stage" id="stage"><div class="load" id="load">جاري تجهيز التصميم…</div><div class="hint" id="hint">اسحب عشان تلفّ التصميم، وقرّب بإصبعين</div></div>
@@ -50,7 +50,9 @@ h2{font-size:22px;margin:0 0 14px}
 <button data-v="niche" aria-pressed="false">قرّب على التجويف</button>
 <span class="sep"></span>
 <button id="night" aria-pressed="false">إضاءة المساء</button>
+<button id="xray" aria-pressed="false">شوف الهيكل الحديد</button>
 </div>
+<p id="xcap" hidden style="margin:4px 0 0;color:var(--muted);font-size:15px">بالأزرق: إطار حديد في البلوك اللي تحت، وإطار في البلوك اللي فوق متعلّق في سقف الخرسانة بـ٤ قوايم حديد بتعدّي من الجبس. والشاشة على ماسورة حديد بتلف على رولمانين.</p>
 <div class="ctl" role="group" aria-label="لف الشاشة">
 <label for="rot" style="align-self:center;color:var(--muted);font-size:15px">لفّ الشاشة:</label>
 <input id="rot" type="range" min="0" max="360" step="1" value="0" style="flex:1;min-width:160px;accent-color:#6f604f" aria-label="زاوية الشاشة">
@@ -1129,63 +1131,70 @@ const sun=new THREE.DirectionalLight(0xffffff,0.7);sun.position.set(-1.6,3.6,3.0
 sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-3,right:3,top:3.2,bottom:-0.5,near:0.5,far:12});sun.shadow.bias=-0.0006;scene.add(sun);
 
 const M=(o)=>new THREE.MeshStandardMaterial(Object.assign({roughness:0.8},o));
-// NA128 — warm brown oak, vertical grain
+// NA128 — warm brown wood, vertical grain
 const woodTex=(rot)=>{const c=document.createElement('canvas');c.width=512;c.height=512;const g=c.getContext('2d');g.fillStyle='#6f4c34';g.fillRect(0,0,512,512);
  let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
  for(let i=0;i<260;i++){const x=r()*512,w=0.6+r()*2.2,a=0.05+r()*0.12;g.strokeStyle=r()<0.5?`rgba(60,34,18,${a})`:`rgba(140,100,70,${a})`;g.lineWidth=w;g.beginPath();g.moveTo(x,0);
   for(let y=0;y<=512;y+=32)g.lineTo(x+Math.sin(y/90+i)*3*r(),y);g.stroke()}
  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;if(rot){t.rotation=Math.PI/2;t.center.set(0.5,0.5)}return t};
 const wood=M({map:woodTex(false),roughness:0.62}),woodH=M({map:woodTex(true),roughness:0.62});
+// NA129 — light linen-look lining inside the niche
+const lin=(()=>{const c=document.createElement('canvas');c.width=256;c.height=256;const g=c.getContext('2d');g.fillStyle='#cdbfab';g.fillRect(0,0,256,256);
+ for(let i=0;i<256;i+=2){g.fillStyle=`rgba(255,255,255,${0.04+0.04*Math.random()})`;g.fillRect(0,i,256,1);g.fillStyle=`rgba(90,70,50,${0.03+0.04*Math.random()})`;g.fillRect(i,0,1,256)}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,1);t.encoding=THREE.sRGBEncoding;return M({map:t,roughness:0.9})})();
 const blk=M({color:0x1a1a1a,roughness:0.5}),joint=M({color:0x24160d,roughness:0.9});
-const wallM=M({color:0xf1eee8,roughness:0.95}),floorM=M({color:0xd8c9b1,roughness:0.55}),gyps=M({color:0xfbfaf7,roughness:0.9});
-const steel=M({color:0x9a9a9a,roughness:0.3,metalness:0.8});
+const wallM=M({color:0xf1eee8,roughness:0.95}),floorM=M({color:0xd8c9b1,roughness:0.55}),gyps=M({color:0xfbfaf7,roughness:0.9,side:THREE.DoubleSide});
+const steel=M({color:0x9a9a9a,roughness:0.3,metalness:0.8}),steelX=M({color:0x3d7fd1,roughness:0.4,metalness:0.3});
 const ledM=new THREE.MeshBasicMaterial({color:0xffd9a0});
 
 // metres: x across the block (centre 0), y up, z depth (face A = +z, face B = -z)
-const W=1.60,D=0.50,H=2.79,SG=0.01,PLN=0.05,PR=0.05,TB=0.30,TP=0.10,NZ1=0.50,NS=0.10,OZ0=0.58,OZ1=1.34,OX=0.62;
-const TVW=1.115,TVH=0.645,TVD=0.06,TVZ0=0.63,FO=0.07;
+const W=1.60,D=0.50,H=2.79,PLN=0.05,PR=0.05,TB=0.30,NZ1=0.50,NS=0.10,LZ=0.58,UZ=1.55,TOPB=0.05,TOPR=0.05;
+const TVW=1.45,TVH=0.837,TVD=0.06,TVZ0=0.63,FO=0.07;           // 65" TV turns in the open band LZ..UZ (needs ~146 of the 160)
 const root=new THREE.Group();scene.add(root);
 const box=(x0,x1,y0,y1,z0,z1,mat,par)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),mat);m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);m.castShadow=m.receiveShadow=true;(par||root).add(m);return m};
 const leds=[],plights=[];
 const led=(x0,x1,y0,y1,z0,z1)=>{const l=box(x0,x1,y0,y1,z0,z1,ledM);l.castShadow=false;leds.push(l)};
+const jl=(x0,x1,y0,y1)=>{for(const z of [D/2,-D/2-0.003])box(x0,x1,y0,y1,z,z+0.003,joint)};
 
-// room: floor, ceiling, a far wall on each side (cut away when the camera is behind it)
+// room
 {const f=new THREE.Mesh(new THREE.PlaneGeometry(10,10),floorM);f.rotation.x=-Math.PI/2;f.receiveShadow=true;root.add(f)}
-{const c=new THREE.Mesh(new THREE.PlaneGeometry(10,10),gyps);c.rotation.x=Math.PI/2;c.position.y=H;root.add(c)}
+const ceil=new THREE.Mesh(new THREE.PlaneGeometry(10,10),gyps);ceil.rotation.x=Math.PI/2;ceil.position.y=H;root.add(ceil);
 const wallL=box(-3.2,-3.1,0,H,-4,4,wallM),wallR=box(3.1,3.2,0,H,-4,4,wallM);
-for(const [z,s] of [[2.0,1],[-2.0,-1]]){const r=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.6),M({color:0xe9e2d6,roughness:1}));r.rotation.x=-Math.PI/2;r.position.set(0,0.003,z);r.receiveShadow=true;root.add(r)}
-// a sofa on side A, a dining table on side B (neutral shapes)
+for(const z of [2.0,-2.0]){const r=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.6),M({color:0xe9e2d6,roughness:1}));r.rotation.x=-Math.PI/2;r.position.set(0,0.003,z);r.receiveShadow=true;root.add(r)}
 const sofaM=M({color:0xcfc6b8,roughness:1});box(-1.2,1.2,0.1,0.44,2.9,3.8,sofaM);box(-1.2,1.2,0.44,0.86,3.6,3.8,sofaM);box(-1.2,-1.04,0.44,0.62,2.9,3.8,sofaM);box(1.04,1.2,0.44,0.62,2.9,3.8,sofaM);
 const tabM=M({color:0xe1dbd1,roughness:0.4});box(-0.9,0.9,0.72,0.76,-3.3,-2.4,tabM);for(const [x,z] of [[-0.84,-3.24],[0.84,-3.24],[-0.84,-2.46],[0.84,-2.46]])box(x-0.03,x+0.03,0,0.72,z-0.03,z+0.03,tabM);
 
-// ---------- the block ----------
-box(-W/2+PR,W/2-PR,0,PLN,-D/2-TP+PR,D/2+TP-PR,blk);                                  // black recessed plinth
-box(-W/2,W/2,PLN,TB,-D/2-TP,D/2+TP,woodH);                                            // the table frame (sticks out 10 each face)
-box(-W/2+0.012,W/2-0.012,PLN+0.012,TB-0.03,D/2+TP,D/2+TP+0.002,joint);box(-W/2+0.016,W/2-0.016,PLN+0.016,TB-0.034,D/2+TP+0.001,D/2+TP+0.003,woodH);
-box(-W/2+0.012,W/2-0.012,PLN+0.012,TB-0.03,-D/2-TP-0.002,-D/2-TP,joint);box(-W/2+0.016,W/2-0.016,PLN+0.016,TB-0.034,-D/2-TP-0.003,-D/2-TP-0.001,woodH);
-box(-W/2,-W/2+NS,TB,NZ1,-D/2,D/2,wood);box(W/2-NS,W/2,TB,NZ1,-D/2,D/2,wood);            // niche posts
-box(-W/2,W/2,NZ1,OZ0,-D/2,D/2,woodH);                                                 // slab over the niche
-box(-W/2,-OX,OZ0,OZ1,-D/2,D/2,wood);box(OX,W/2,OZ0,OZ1,-D/2,D/2,wood);                   // sides of the TV opening
-box(-W/2,W/2,OZ1,H-SG,-D/2,D/2,wood);                                                  // the block up to the ceiling
-for(const z of [D/2,-D/2-0.003])for(const x of [-OX,OX]){box(x-0.0015,x+0.0015,NZ1,H-SG-0.002,z,z+0.003,joint)}
-for(const z of [D/2,-D/2-0.003])box(-0.0015,0.0015,OZ1,H-SG-0.002,z,z+0.003,joint);
-// LED: niche ceiling (both faces), inside the TV opening head, plinth onto the floor
-for(const z of [D/2-0.03,-D/2+0.02]){led(-W/2+NS+0.02,W/2-NS-0.02,NZ1-0.008,NZ1-0.002,z,z+0.01);led(-OX+0.03,OX-0.03,OZ1-0.008,OZ1-0.002,z,z+0.01)}
-for(const z of [D/2+TP-PR-0.01,-D/2-TP+PR])led(-W/2+PR+0.03,W/2-PR-0.03,0.004,0.012,z,z+0.01);
-for(const x of [-0.45,0,0.45]){const p=new THREE.PointLight(0xffc77a,0,0.9,2);p.position.set(x,NZ1-0.05,0);root.add(p);plights.push(p)}
-{const p=new THREE.PointLight(0xffc77a,0,1.0,2);p.position.set(0,OZ1-0.06,0);root.add(p);plights.push(p)}
+// ---------- lower block: plinth + built-in table + lit niche ----------
+box(-W/2+PR,W/2-PR,0,PLN,-D/2+PR,D/2-PR,blk);                       // black recessed plinth (floats)
+box(-W/2,W/2,PLN,TB,-D/2,D/2,woodH);                                // built-in table, flush with the block
+jl(-0.0015,0.0015,PLN,TB);jl(-W/2,W/2,TB-0.0015,TB+0.0015);          // two push-open flaps per face
+box(-W/2,-W/2+NS,TB,NZ1,-D/2,D/2,wood);box(W/2-NS,W/2,TB,NZ1,-D/2,D/2,wood);
+box(-W/2+NS,W/2-NS,TB,TB+0.004,-D/2,D/2,lin);box(-W/2+NS,W/2-NS,NZ1-0.004,NZ1,-D/2,D/2,lin);
+box(-W/2+NS,-W/2+NS+0.004,TB,NZ1,-D/2,D/2,lin);box(W/2-NS-0.004,W/2-NS,TB,NZ1,-D/2,D/2,lin);
+box(-W/2,W/2,NZ1,LZ,-D/2,D/2,woodH);                                // slab over the niche = bottom of the open band
+// ---------- upper block: hangs from the concrete slab, black shadow gap at the ceiling ----------
+box(-W/2,W/2,UZ,H-TOPB,-D/2,D/2,wood);
+box(-W/2+TOPR,W/2-TOPR,H-TOPB,H,-D/2+TOPR,D/2-TOPR,blk);
+jl(-0.0015,0.0015,UZ,H-TOPB);
+// LED: under the upper block onto the TV, niche ceiling, plinth onto the floor, top gap onto the ceiling
+for(const z of [D/2-0.035,-D/2+0.023]){led(-W/2+0.03,W/2-0.03,UZ-0.006,UZ,z,z+0.012);led(-W/2+NS+0.02,W/2-NS-0.02,NZ1-0.01,NZ1-0.004,z,z+0.012)}
+for(const z of [D/2-PR-0.012,-D/2+PR+0.002])led(-W/2+PR+0.03,W/2-PR-0.03,0.004,0.012,z,z+0.01);
+for(const z of [D/2-TOPR-0.012,-D/2+TOPR+0.002])led(-W/2+TOPR+0.03,W/2-TOPR-0.03,H-TOPB,H-TOPB+0.006,z,z+0.01);
+for(const x of [-0.45,0,0.45]){const p=new THREE.PointLight(0xffc77a,0,0.8,2);p.position.set(x,NZ1-0.05,0);root.add(p);plights.push(p)}
+for(const z of [0.3,-0.3])for(const x of [-0.45,0.45]){const p=new THREE.PointLight(0xffc77a,0,1.0,2);p.position.set(x,UZ-0.05,z);root.add(p);plights.push(p)}
 // niche contents: soundbar + a few pieces
-box(-0.32,0.32,TB,TB+0.07,-0.05,0.05,M({color:0x222222,roughness:0.5}));
-const deco=[M({color:0xf1ece4,roughness:0.5}),M({color:0xc9b79c,roughness:0.6}),M({color:0x3b332d,roughness:0.5})];
-[[-0.6,0.12,0],[-0.5,0.08,1],[0.52,0.14,2],[0.62,0.09,0]].forEach(([x,h,m])=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.04,h,24),deco[m]);c.position.set(x,TB+h/2,0.05);c.castShadow=true;root.add(c)});
-// floor glow
+box(-0.32,0.32,TB+0.004,TB+0.074,-0.05,0.05,M({color:0x222222,roughness:0.5}));
+const deco=[M({color:0xf1ece4,roughness:0.5}),M({color:0x9d8a70,roughness:0.6}),M({color:0x3b332d,roughness:0.5})];
+[[-0.6,0.12,0],[-0.5,0.08,1],[0.52,0.14,2],[0.62,0.09,0]].forEach(([x,h,m])=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.04,h,24),deco[m]);c.position.set(x,TB+0.004+h/2,0.05);c.castShadow=true;root.add(c)});
+// glows (floor + ceiling)
 const glowTex=(()=>{const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,64);gr.addColorStop(0,'rgba(255,195,120,1)');gr.addColorStop(0.35,'rgba(255,190,110,.35)');gr.addColorStop(1,'rgba(255,180,100,0)');g.fillStyle=gr;g.fillRect(0,0,256,64);
  const e=g.createLinearGradient(0,0,256,0);e.addColorStop(0,'rgba(0,0,0,1)');e.addColorStop(0.08,'rgba(0,0,0,0)');e.addColorStop(0.92,'rgba(0,0,0,0)');e.addColorStop(1,'rgba(0,0,0,1)');g.globalCompositeOperation='destination-out';g.fillStyle=e;g.fillRect(0,0,256,64);return new THREE.CanvasTexture(c)})();
-const glows=[];for(const s of [1,-1]){const m=new THREE.MeshBasicMaterial({map:glowTex,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:0});glows.push(m);
- const p=new THREE.Mesh(new THREE.PlaneGeometry(W,0.5),m);p.rotation.x=-Math.PI/2;if(s<0)p.rotation.z=Math.PI;p.position.set(0,0.002,s*(D/2+TP-PR+0.24));root.add(p)}
+const glows=[];for(const s of [1,-1])for(const top of [0,1]){const m=new THREE.MeshBasicMaterial({map:glowTex,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:0,side:THREE.DoubleSide});glows.push(m);
+ const p=new THREE.Mesh(new THREE.PlaneGeometry(W,top?0.45:0.5),m);p.rotation.x=-Math.PI/2;if(s<0)p.rotation.z=Math.PI;
+ p.position.set(0,top?H-0.002:0.002,s*(top?(D/2-TOPR+0.22):(D/2-PR+0.24)));root.add(p)}
 
 // ---------- the TV on its steel pole (turns 360) ----------
-{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.025,OZ1-OZ0,20),steel);c.position.set(0,(OZ0+OZ1)/2,0);c.castShadow=true;root.add(c)}
+{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.025,UZ-LZ,20),steel);c.position.set(0,(LZ+UZ)/2,0);c.castShadow=true;root.add(c)}
 const tv=new THREE.Group();root.add(tv);
 const scr=(()=>{const c=document.createElement('canvas');c.width=512;c.height=296;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,512,296);gr.addColorStop(0,'#1b2430');gr.addColorStop(0.55,'#3a3f4a');gr.addColorStop(1,'#141619');g.fillStyle=gr;g.fillRect(0,0,512,296);
  g.fillStyle='rgba(255,255,255,.06)';g.beginPath();g.moveTo(0,0);g.lineTo(300,0);g.lineTo(140,296);g.lineTo(0,296);g.fill();const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t})();
@@ -1193,10 +1202,25 @@ const screenM=M({map:scr,roughness:0.15,emissive:0xffffff,emissiveMap:scr,emissi
 box(-TVW/2,TVW/2,TVZ0,TVZ0+TVH,FO-TVD,FO-0.004,M({color:0x111111,roughness:0.4}),tv);
 box(-TVW/2+0.008,TVW/2-0.008,TVZ0+0.008,TVZ0+TVH-0.008,FO-0.004,FO,screenM,tv);
 box(-TVW/2+0.005,TVW/2-0.005,TVZ0+0.005,TVZ0+TVH-0.005,FO-TVD-0.023,FO-TVD,woodH,tv);   // wood back cover turning with it
-box(-0.08,0.08,TVZ0+0.2,TVZ0+0.4,-0.01,FO-TVD-0.02,steel,tv);                          // VESA arm to the pole
+box(-0.1,0.1,TVZ0+0.25,TVZ0+0.5,-0.01,FO-TVD-0.023,steel,tv);                          // VESA arm to the pole
+
+// ---------- steel structure (shown with "شوف الهيكل") ----------
+const stG=new THREE.Group();stG.visible=false;root.add(stG);
+const bar=(x0,x1,y0,y1,z0,z1,m)=>box(x0,x1,y0,y1,z0,z1,m||steelX,stG);
+const XP=0.70,ZP=0.19,S=0.04;
+const frame=(y0,y1)=>{for(const x of [-XP,XP])for(const z of [-ZP,ZP])bar(x-S/2,x+S/2,y0,y1,z-S/2,z+S/2);
+ for(const y of [y0,y1-S])for(const z of [-ZP,ZP])bar(-XP,XP,y,y+S,z-S/2,z+S/2);
+ for(const y of [y0,y1-S])for(const x of [-XP,0,XP])bar(x-S/2,x+S/2,y,y+S,-ZP,ZP)};
+frame(PLN,LZ-0.02);frame(UZ+0.02,H-TOPB-0.01);
+const SLAB=H+0.40;                                                       // concrete slab above the gypsum ceiling (assumed ~40 cm)
+for(const x of [-XP,XP])for(const z of [-ZP,ZP])bar(x-S/2,x+S/2,H-TOPB-0.05,SLAB,z-S/2,z+S/2);   // 4 hangers through the gypsum
+for(const x of [-XP,XP])for(const z of [-ZP,ZP])bar(x-0.07,x+0.07,SLAB-0.01,SLAB,z-0.07,z+0.07,steel); // anchor plates
+const slab=box(-1.6,1.6,SLAB,SLAB+0.15,-1.0,1.0,M({color:0x9c9a95,roughness:1,transparent:true,opacity:0.55}),stG);
+{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.025,UZ-LZ+0.16,20),steelX);c.position.set(0,(LZ+UZ)/2,0);stG.add(c)}
+for(const y of [LZ-0.06,UZ+0.04]){const b=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.04,24),blk);b.position.set(0,y,0);stG.add(b)}  // bearings
 
 // ---------- views / controls ----------
-const views={persp:[[-2.4,1.7,4.0],[0,1.2,0]],A:[[0,1.35,4.6],[0,1.3,0]],B:[[0.3,1.35,-4.6],[0,1.3,0]],niche:[[-0.7,0.75,1.6],[0,0.45,0]]};
+const views={persp:[[-2.9,1.6,4.9],[0,1.4,0]],A:[[0,1.4,5.2],[0,1.4,0]],B:[[0.3,1.4,-5.2],[0,1.4,0]],niche:[[-0.7,0.75,1.6],[0,0.45,0]],struct:[[-3.0,1.3,3.9],[0,1.75,0]]};
 let from=null,to=null,tFrom=null,tTo=null,kk=1;
 const go=v=>{from=cam.position.clone();to=new THREE.Vector3(...views[v][0]);tFrom=ctl.target.clone();tTo=new THREE.Vector3(...views[v][1]);kk=reduce?1:0;if(reduce){cam.position.copy(to);ctl.target.copy(tTo)}
  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))};
@@ -1207,6 +1231,10 @@ const setAng=(a,fromSlider)=>{angTo=a;if(!fromSlider)rng.value=a;rv.textContent=
 rng.addEventListener('input',()=>setAng(+rng.value,true));
 document.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>setAng(+b.dataset.a)));
 const nb=document.getElementById('night');nb.addEventListener('click',()=>{nightTo=nightTo?0:1;nb.setAttribute('aria-pressed',!!nightTo);nb.textContent=nightTo?'إضاءة النهار':'إضاءة المساء'});
+const xb=document.getElementById('xray'),xc=document.getElementById('xcap');let xray=false;
+const setX=on=>{xray=on;for(const m of [wood,woodH,lin,gyps]){m.transparent=on;m.opacity=on?(m===gyps?0.25:0.14):1;m.depthWrite=!on;m.needsUpdate=true}
+ stG.visible=on;xb.setAttribute('aria-pressed',on);xb.textContent=on?'رجّع الخشب':'شوف الهيكل الحديد';xc.hidden=!on;if(on)go('struct')};
+xb.addEventListener('click',()=>setX(!xray));
 ctl.addEventListener('start',()=>{kk=1;document.getElementById('hint').style.opacity=0});
 const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;rnd.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<600?50:36;cam.updateProjectionMatrix()};
 new ResizeObserver(size).observe(stage);size();
@@ -1219,12 +1247,12 @@ const loop=()=>{requestAnimationFrame(loop);
  if(ang!==angTo){const d=angTo-ang;ang=reduce||Math.abs(d)<0.5?angTo:ang+d*0.08}
  tv.rotation.y=ang*Math.PI/180;
  if(night!==nightTo){night+=Math.sign(nightTo-night)*(reduce?1:0.04);night=Math.max(0,Math.min(1,night))}
- hemi.intensity=0.75-0.45*night;sun.intensity=0.7-0.55*night;plights.forEach(p=>p.intensity=0.15+1.6*night);glows.forEach(m=>m.opacity=0.1+0.9*night);
+ hemi.intensity=0.75-0.45*night;sun.intensity=0.7-0.55*night;plights.forEach(p=>p.intensity=0.1+1.4*night);glows.forEach(m=>m.opacity=0.1+0.9*night);
  ledM.color.setRGB(1,0.85,0.63).multiplyScalar(0.8+0.6*night);screenM.emissiveIntensity=0.15+0.35*night;scene.background.copy(bgDay).lerp(bgNight,night);
  const c=cam.position;wallL.visible=c.x>-3.1;wallR.visible=c.x<3.1;
  ctl.update();rnd.render(scene,cam)};
 loop();
-{const h=location.hash;if(h.includes('night'))nb.click();const v=(h.match(/v=(\w+)/)||[])[1];if(views[v])go(v);const a=(h.match(/a=(\d+)/)||[])[1];if(a)setAng(+a)}
+{const h=location.hash;if(h.includes('night'))nb.click();const v=(h.match(/v=(\w+)/)||[])[1];if(views[v])go(v);const a=(h.match(/a=(\d+)/)||[])[1];if(a)setAng(+a);if(h.includes('xray'))setX(true)}
 }
 
 </script>
