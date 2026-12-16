@@ -1183,14 +1183,16 @@ const tagM=[];const tag=(par,t,p)=>{const c=document.createElement('canvas');c.w
 // ---------- room (metres; majlis z>0, dining z<0; partition wall at z=0) ----------
 const H=2.71,XL=-3.1,XR=3.09,ZB=4.55,oL=0.35,oR=2.53,oH=2.49,sL=-2.9,sR=-1.9,DZ=-4.0,PT=0.2,DL=-0.2,UT=2.49;
 box(scene,XL-0.15,XR+0.15,-0.02,0,DZ-0.15,ZB,floorM,1);
-for(const [a,b] of [[XL,sL],[sR,oL],[oR,XR]])box(scene,a,b,0,H,-PT,0,paint);
-for(const [a,b] of [[sL,sR],[oL,oR]])box(scene,a,b,oH,H,-PT,0,paint);
-const CD=0.45;box(scene,oR,XR,0,H,0,CD,paint); // column right of the TV opening (site photo)
-box(scene,XL-0.15,XL,0,H,0,ZB,paint);box(scene,XR,XR+0.15,0,H,0,ZB,paint);
-box(scene,DL-0.15,XR+0.15,0,H,DZ-0.15,DZ,paint);box(scene,DL-0.15,DL,0,H,DZ,-PT,paint);box(scene,XR,XR+0.15,0,H,DZ,-PT,paint);
-box(scene,sL-0.15,sR+0.15,0,H,-1.35,-1.2,M({color:0xc9bfb0}));box(scene,sL-0.15,sL,0,H,-1.2,-PT,paint);box(scene,sR,sR+0.15,0,H,-1.2,-PT,paint);
+// walls that get out of the way when the camera is behind them (cut-away)
+const cutW={part:[],dinL:[],dinB:[],L:[],R:[]};
+for(const [a,b] of [[XL,sL],[sR,oL],[oR,XR]])cutW.part.push(box(scene,a,b,0,H,-PT,0,paint));
+for(const [a,b] of [[sL,sR],[oL,oR]])cutW.part.push(box(scene,a,b,oH,H,-PT,0,paint));
+const CD=0.45;cutW.part.push(box(scene,oR,XR,0,H,0,CD,paint)); // column right of the TV opening (site photo)
+cutW.L.push(box(scene,XL-0.15,XL,0,H,0,ZB,paint));cutW.R.push(box(scene,XR,XR+0.15,0,H,0,ZB,paint));
+cutW.dinB.push(box(scene,DL-0.15,XR+0.15,0,H,DZ-0.15,DZ,paint));cutW.dinL.push(box(scene,DL-0.15,DL,0,H,DZ,-PT,paint));cutW.R.push(box(scene,XR,XR+0.15,0,H,DZ,-PT,paint));
+cutW.st=[box(scene,sL-0.15,sR+0.15,0,H,-1.35,-1.2,M({color:0xc9bfb0})),box(scene,sL-0.15,sL,0,H,-1.2,-PT,paint),box(scene,sR,sR+0.15,0,H,-1.2,-PT,paint)];
 const stepM=M({color:0xe3dccf,roughness:0.4});for(let i=0;i<4;i++)box(scene,sL,sR,0,0.17*(i+1),-1.2,-0.25-0.24*i,stepM);
-box(scene,1.0,1.9,2.15,2.45,DZ+0.022,DZ+0.24,white); // AC in the dining room
+cutW.dinB.push(box(scene,1.0,1.9,2.15,2.45,DZ+0.022,DZ+0.24,white)); // AC in the dining room
 // majlis furniture
 const rug=new THREE.Mesh(new THREE.PlaneGeometry(3.0,2.2),M({color:0xd9cfc0,roughness:1}));rug.rotation.x=-Math.PI/2;rug.position.set(0.9,0.003,2.3);rug.receiveShadow=true;scene.add(rug);
 const sofa=(x0,x1,z0,z1,back)=>{box(scene,x0,x1,0.1,0.44,z0,z1,sofaM);
@@ -1214,20 +1216,21 @@ let cladWall=(g,L,holes)=>{const n=Math.max(1,Math.round(L/0.6)),p=L/n,G=0.004,J
   for(const [u0,u1] of minus(a,b)){box(g,u0,u1,0,H,0,0.004,jointM,1);box(g,u0+G,u1-G,0.045,H-0.003,0.004,0.022,mat)}
   for(const [h0,h1] of holes){const u0=Math.max(a,h0),u1=Math.min(b,h1);if(u1-u0>0.02){box(g,u0,u1,oH,H,0,0.004,jointM,1);box(g,u0+G,u1-G,oH+G,H-0.003,0.004,0.022,mat)}}}};
 const cladWall0=cladWall;cladWall=(g,L,holes)=>{cladWall0(g,L,holes);const E=0.012;box(g,0,E,0,H,0.004,0.026,jointM,1);box(g,L-E,L,0,H,0.004,0.026,jointM,1);for(const [h0,h1] of holes){box(g,h0-E,h0,0,oH+E,0.004,0.026,jointM,1);box(g,h1,h1+E,0,oH+E,0.004,0.026,jointM,1);box(g,h0-E,h1+E,oH,oH+E,0.004,0.026,jointM,1)}};
-cladWall(grp(clad,XL,0,0),oR-XL,[[sL-XL,sR-XL],[oL-XL,oR-XL]]);cladWall(grp(clad,oR,CD,0),XR-oR,[]);cladWall(grp(clad,oR,0,-Math.PI/2),CD,[]);
-cladWall(grp(clad,DL,DZ,0),XR-0.45-DL,[]); // dining wall facing the TV partition (up to the coffee corner)
+{const g1=grp(clad,XL,0,0),g2=grp(clad,oR,CD,0),g3=grp(clad,oR,0,-Math.PI/2);cladWall(g1,oR-XL,[[sL-XL,sR-XL],[oL-XL,oR-XL]]);cladWall(g2,XR-oR,[]);cladWall(g3,CD,[]);cutW.part.push(g1,g2,g3)}
+{const g=grp(clad,DL,DZ,0);cladWall(g,XR-0.45-DL,[]);cutW.dinB.push(g)} // dining wall facing the TV partition (up to the coffee corner)
 
+const curtG=new THREE.Group();scene.add(curtG);cutW.L.push(curtG);
 // curtain box (oak, hidden LED) on the window at the end of the left wall + protection rail behind the sofa
-{const z0=3.1,z1=ZB,cbx=XL+0.022;box(scene,cbx,cbx+0.22,2.48,H,z0,z1,walnutH);box(scene,cbx+0.2,cbx+0.22,2.40,2.48,z0,z1,walnutV);
- strip(scene,cbx+0.17,cbx+0.19,2.474,2.48,z0+0.03,z1-0.03);glowBack(grp(scene,cbx,z1,Math.PI/2),0.03,z1-z0-0.03,2.47,0.001,0.6,0.32);
+{const z0=3.1,z1=ZB,cbx=XL+0.022;box(curtG,cbx,cbx+0.22,2.48,H,z0,z1,walnutH);box(curtG,cbx+0.2,cbx+0.22,2.40,2.48,z0,z1,walnutV);
+ strip(curtG,cbx+0.17,cbx+0.19,2.474,2.48,z0+0.03,z1-0.03);glowBack(grp(curtG,cbx,z1,Math.PI/2),0.03,z1-z0-0.03,2.47,0.001,0.6,0.32);
  const sheer=M({color:0xf3f0ea,roughness:1,transparent:true,opacity:0.92}),drape=M({color:0xcfc3b1,roughness:1});
- for(let zz=z0+0.02,k=0;zz<z1-0.06;zz+=0.07,k++)box(scene,cbx+0.05+(k%2)*0.025,cbx+0.07+(k%2)*0.025,0.01,2.47,zz,zz+0.075,sheer);
- for(const [a0,a1] of [[z0+0.02,z0+0.38],[z1-0.38,z1-0.02]])for(let zz=a0,k=0;zz<a1-0.04;zz+=0.06,k++)box(scene,cbx+0.11+(k%2)*0.03,cbx+0.135+(k%2)*0.03,0.01,2.47,zz,zz+0.065,drape);
- plight(scene,cbx+0.3,2.2,(z0+z1)/2);
+ for(let zz=z0+0.02,k=0;zz<z1-0.06;zz+=0.07,k++)box(curtG,cbx+0.05+(k%2)*0.025,cbx+0.07+(k%2)*0.025,0.01,2.47,zz,zz+0.075,sheer);
+ for(const [a0,a1] of [[z0+0.02,z0+0.38],[z1-0.38,z1-0.02]])for(let zz=a0,k=0;zz<a1-0.04;zz+=0.06,k++)box(curtG,cbx+0.11+(k%2)*0.03,cbx+0.135+(k%2)*0.03,0.01,2.47,zz,zz+0.065,drape);
+ plight(curtG,cbx+0.3,2.2,(z0+z1)/2);
  }
 
 // ---------- option 2: fixed walnut partition filling the whole 2.18 x 2.49 opening; only the TV rotates ----------
-const optB=new THREE.Group();scene.add(optB);
+const optB=new THREE.Group();scene.add(optB);cutW.part.push(optB);
 const pz0=-PT-0.10,pz1=0.10,pc=(pz0+pz1)/2;
 const P=(u0,u1,y0,y1,mat,z0,z1)=>box(optB,oL+u0,oL+u1,y0,y1,z0===undefined?pz0:z0,z1===undefined?pz1:z1,mat||walnutV);
 const W2=oR-oL,FT2=0.04;
@@ -1292,7 +1295,7 @@ niche(0.19,1.49,true);niche(2.30,3.61,false);
 tag(cw,'130 سم',[0.84,2.35,0.75]);tag(cw,'131 سم',[2.955,2.35,0.75]);tag(cw,'ارتفاع 2.55',[1.9,2.35,0.75]);tag(cw,'سطح على 90 سم',[0.84,0.98,0.85]);
 
 // ---------- UI ----------
-const views={room:[[0.2,4.6,9.8],[0,1.1,0.8]],tvB:[[1.7,1.45,3.4],[pX,1.15,-0.1]],din:[[1.15,1.55,-3.7],[1.3,1.15,0]],cof:[[-0.27,1.5,-2.1],[XR,1.35,-2.1]]};
+const views={room:[[0.2,4.6,9.8],[0,1.1,0.8]],tvB:[[1.7,1.45,3.4],[pX,1.15,-0.1]],din:[[1.15,1.55,-3.7],[1.3,1.15,0]],cof:[[-1.1,2.05,1.5],[1.95,1.15,-2.3]]};
 let opt=1,from=null,to=null,tFrom=null,tTo=null,k=1;
 const capT={1:'الخيار 1 — الشاشة على الجدار',2:'الخيار 2 — بارتشن والشاشة تلف'};
 const cap=document.getElementById('cap');
@@ -1347,9 +1350,12 @@ const loop=()=>{requestAnimationFrame(loop);
  if(night!==nightTo){night+=Math.sign(nightTo-night)*(reduce?1:0.04);night=Math.max(0,Math.min(1,night))}
  const n=0.25+0.75*night;hemi.intensity=0.62-0.42*night;sun.intensity=0.55-0.46*night;fill.intensity=0.2-0.15*night;pl.forEach(p=>p.intensity=0.25+1.1*night);
  glows.forEach(([m,o])=>m.opacity=o*(0.35+0.85*night));ledM.color.setRGB(1,0.88,0.66).multiplyScalar(0.8+0.4*n);scene.background.copy(bgDay).lerp(bgNight,night);
- ctl.update();rnd.render(scene,cam)};
+ ctl.update();
+ {const c=cam.position,t=ctl.target;const sh=(arr,hide)=>arr.forEach(m=>m.visible=!hide);
+  sh(cutW.part,c.z>CD+0.05&&t.z<-PT);sh(cutW.dinL,c.x<DL&&t.x>DL&&t.z<0);sh(cutW.st,(c.x<sR+0.2&&t.x>sR&&t.z<0)||(c.z>0&&t.z<-1.3));sh(cutW.dinB,c.z<DZ&&t.z>DZ);sh(cutW.L,c.x<XL&&t.x>XL);sh(cutW.R,c.x>XR&&t.x<XR)}
+ rnd.render(scene,cam)};
 loop();
-{const h=location.hash;const v=(h.match(/v=(\w+)/)||[])[1];if(v)go(v);if(h.includes('open'))ob.click();if(h.includes('night'))nb.click();if(h.includes('spin'))sb.click()}
+{const h=location.hash;const v=(h.match(/v=(\w+)/)||[])[1];if(v)go(v);if(h.includes('open'))ob.click();if(h.includes('night'))nb.click();if(h.includes('spin'))sb.click();const f=(h.match(/far=([\d.]+)/)||[])[1];if(f){const d=cam.position.clone().sub(ctl.target).multiplyScalar(+f);cam.position.copy(ctl.target).add(d)}}
 }
 </script>
 
