@@ -50,6 +50,7 @@ h2{font-size:22px;margin:0 0 14px}
 <button data-v="niche" aria-pressed="false">قرّب على التجويف</button>
 <span class="sep"></span>
 <button id="night" aria-pressed="false">إضاءة المساء</button>
+<button id="drw" aria-pressed="false">افتح الأدراج</button>
 <button id="xray" aria-pressed="false">شوف الهيكل الحديد</button>
 </div>
 <p id="xcap" hidden style="margin:4px 0 0;color:var(--muted);font-size:15px">بالأزرق: إطار حديد في البلوك اللي تحت، وإطار في البلوك اللي فوق متعلّق في سقف الخرسانة بـ٤ قوايم حديد بتعدّي من الجبس. والشاشة على ماسورة حديد بتلف على رولمانين.</p>
@@ -1166,8 +1167,14 @@ const tabM=M({color:0xe1dbd1,roughness:0.4});box(-0.9,0.9,0.72,0.76,-3.3,-2.4,ta
 
 // ---------- lower block: plinth + built-in table + lit niche ----------
 box(-W/2+PR,W/2-PR,0,PLN,-D/2+PR,D/2-PR,blk);                       // black recessed plinth (floats)
-box(-W/2,W/2,PLN,TB,-D/2,D/2,woodH);                                // built-in table, flush with the block
-jl(-0.0015,0.0015,PLN,TB);jl(-W/2,W/2,TB-0.0015,TB+0.0015);          // two push-open flaps per face
+box(-W/2,W/2,PLN,TB,-D/2+0.02,D/2-0.02,woodH);                      // built-in table carcass, flush with the block
+// push-open drawers, no handles: 2 per face (80 wide), each 22 deep
+const drw=[],inner=M({color:0xd9cdb9,roughness:0.8});
+for(const s of [1,-1])for(const [x0,x1] of [[-W/2+0.002,-0.002],[0.002,W/2-0.002]]){const g=new THREE.Group();root.add(g);
+ box(x0,x1,PLN+0.003,TB-0.003,s>0?D/2-0.018:-D/2,s>0?D/2:-D/2+0.018,woodH,g);
+ const zi=s>0?[D/2-0.22,D/2-0.018]:[-D/2+0.018,-D/2+0.22];box(x0+0.02,x1-0.02,PLN+0.02,PLN+0.032,zi[0],zi[1],inner,g);
+ for(const xx of [x0+0.02,x1-0.032])box(xx,xx+0.012,PLN+0.02,TB-0.04,zi[0],zi[1],inner,g);
+ box(x0+0.02,x1-0.02,PLN+0.02,TB-0.04,s>0?zi[0]:zi[1]-0.012,s>0?zi[0]+0.012:zi[1],inner,g);drw.push([g,s])}
 box(-W/2,-W/2+NS,TB,NZ1,-D/2,D/2,wood);box(W/2-NS,W/2,TB,NZ1,-D/2,D/2,wood);
 box(-W/2+NS,W/2-NS,TB,TB+0.004,-D/2,D/2,lin);box(-W/2+NS,W/2-NS,NZ1-0.004,NZ1,-D/2,D/2,lin);
 box(-W/2+NS,-W/2+NS+0.004,TB,NZ1,-D/2,D/2,lin);box(W/2-NS-0.004,W/2-NS,TB,NZ1,-D/2,D/2,lin);
@@ -1220,12 +1227,13 @@ const slab=box(-1.6,1.6,SLAB,SLAB+0.15,-1.0,1.0,M({color:0x9c9a95,roughness:1,tr
 for(const y of [LZ-0.06,UZ+0.04]){const b=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.04,24),blk);b.position.set(0,y,0);stG.add(b)}  // bearings
 
 // ---------- views / controls ----------
-const views={persp:[[-2.9,1.6,4.9],[0,1.4,0]],A:[[0,1.4,5.2],[0,1.4,0]],B:[[0.3,1.4,-5.2],[0,1.4,0]],niche:[[-0.7,0.75,1.6],[0,0.45,0]],struct:[[-3.0,1.3,3.9],[0,1.75,0]]};
+const views={persp:[[-2.9,1.6,4.9],[0,1.4,0]],A:[[0,1.4,5.2],[0,1.4,0]],B:[[0.3,1.4,-5.2],[0,1.4,0]],niche:[[-1.1,0.95,2.3],[0,0.32,0.1]],struct:[[-3.0,1.3,3.9],[0,1.75,0]]};
 let from=null,to=null,tFrom=null,tTo=null,kk=1;
 const go=v=>{from=cam.position.clone();to=new THREE.Vector3(...views[v][0]);tFrom=ctl.target.clone();tTo=new THREE.Vector3(...views[v][1]);kk=reduce?1:0;if(reduce){cam.position.copy(to);ctl.target.copy(tTo)}
  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))};
 document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
-let ang=0,angTo=0,night=0,nightTo=0;
+let ang=0,angTo=0,night=0,nightTo=0,dOpen=0,dTo=0;
+const db=document.getElementById('drw');db.addEventListener('click',()=>{dTo=dTo?0:1;db.setAttribute('aria-pressed',!!dTo);db.textContent=dTo?'اقفل الأدراج':'افتح الأدراج';if(dTo)go('niche')});
 const rng=document.getElementById('rot'),rv=document.getElementById('rotv');
 const setAng=(a,fromSlider)=>{angTo=a;if(!fromSlider)rng.value=a;rv.textContent=Math.round(a)+'°'};
 rng.addEventListener('input',()=>setAng(+rng.value,true));
@@ -1246,13 +1254,15 @@ const loop=()=>{requestAnimationFrame(loop);
  if(kk<1&&to){kk=Math.min(1,kk+0.03);cam.position.lerpVectors(from,to,ease(kk));ctl.target.lerpVectors(tFrom,tTo,ease(kk))}
  if(ang!==angTo){const d=angTo-ang;ang=reduce||Math.abs(d)<0.5?angTo:ang+d*0.08}
  tv.rotation.y=ang*Math.PI/180;
+ if(dOpen!==dTo){dOpen+=Math.sign(dTo-dOpen)*(reduce?1:0.05);dOpen=Math.max(0,Math.min(1,dOpen))}
+ drw.forEach(([g,s],i)=>g.position.z=s>0&&i===0?0.18*s*dOpen:(s>0?0.18*s*Math.max(0,dOpen*1.6-0.6):0));
  if(night!==nightTo){night+=Math.sign(nightTo-night)*(reduce?1:0.04);night=Math.max(0,Math.min(1,night))}
  hemi.intensity=0.75-0.45*night;sun.intensity=0.7-0.55*night;plights.forEach(p=>p.intensity=0.1+1.4*night);glows.forEach(m=>m.opacity=0.1+0.9*night);
  ledM.color.setRGB(1,0.85,0.63).multiplyScalar(0.8+0.6*night);screenM.emissiveIntensity=0.15+0.35*night;scene.background.copy(bgDay).lerp(bgNight,night);
  const c=cam.position;wallL.visible=c.x>-3.1;wallR.visible=c.x<3.1;
  ctl.update();rnd.render(scene,cam)};
 loop();
-{const h=location.hash;if(h.includes('night'))nb.click();const v=(h.match(/v=(\w+)/)||[])[1];if(views[v])go(v);const a=(h.match(/a=(\d+)/)||[])[1];if(a)setAng(+a);if(h.includes('xray'))setX(true)}
+{const h=location.hash;if(h.includes('night'))nb.click();const v=(h.match(/v=(\w+)/)||[])[1];if(views[v])go(v);const a=(h.match(/a=(\d+)/)||[])[1];if(a)setAng(+a);if(h.includes('xray'))setX(true);if(h.includes('open'))db.click()}
 }
 
 </script>
